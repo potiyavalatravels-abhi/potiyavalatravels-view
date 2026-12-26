@@ -77,41 +77,66 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px;
       margin-bottom: 10px;
     }
-    .range-banner {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background: linear-gradient(90deg, rgba(12, 34, 58, 0.92), rgba(10, 26, 48, 0.92));
-      border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 14px;
-      padding: 10px 16px; margin-bottom: 14px; flex-wrap: wrap;
-    }
-    .range-banner-spacer { flex: 1 1 80px; min-width: 12px; }
-    .range-center {
-      flex: 0 1 auto; text-align: center; font-size: 13px; color: #e2e8f0; font-weight: 600;
-      display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
-    }
-    .range-dates-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 12px; border-radius: 999px;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.55);
-      color: #fde68a; font-weight: 800; letter-spacing: 0.02em;
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.16);
-    }
-    .version-gold-badge {
-      margin-left: auto;
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 13px; border-radius: 999px;
-      font-size: 12px; font-weight: 900; letter-spacing: 0.06em;
-      color: #fffbeb;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(217, 119, 6, 0.14));
-      border: 1px solid rgba(251, 191, 36, 0.72);
-      box-shadow: 0 0 16px rgba(245, 158, 11, 0.22);
-      white-space: nowrap;
-    }
     .field label {
       display: block; font-size: 11px; font-weight: 700; text-transform: uppercase;
       letter-spacing: 0.05em; color: var(--muted); margin-bottom: 5px;
     }
     .field input, .field select { width: 100%; }
+
+    /* Range Banner: Centered Highlighted Dates + Right Golden Version Badge */
+    .range-banner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(90deg, rgba(12, 34, 58, 0.94), rgba(16, 39, 68, 0.96), rgba(12, 34, 58, 0.94));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 10px 16px;
+      margin-bottom: 14px;
+    }
+    .range-center {
+      grid-column: 2;
+      text-align: center;
+      font-size: 13px;
+      color: #e2e8f0;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .range-dates-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      color: #fde68a;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.18);
+    }
+    .version-gold-badge {
+      grid-column: 3;
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #fffbeb;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(217, 119, 6, 0.16));
+      border: 1px solid rgba(251, 191, 36, 0.78);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.24);
+      white-space: nowrap;
+    }
 
     /* KPI Grid */
     .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -192,13 +217,8 @@
       border-left: 1px solid rgba(56, 189, 248, 0.35); padding: 18px; overflow: auto;
       box-shadow: -18px 0 48px rgba(0, 0, 0, 0.55);
     }
-    .kpi, .pnl-card, .seat-pill, .tabs button, tbody tr {
-      cursor: pointer;
-    }
-    tbody tr:active, .kpi:active, .pnl-card:active {
-      transform: scale(0.99);
-    }
-    .drawer-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .kpi, .pnl-card, .seat-pill, .tabs button, tbody tr { cursor: pointer; }
+    tbody tr:active, .kpi:active, .pnl-card:active { transform: scale(0.99); }
     .drawer-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .drawer-filter button.active {
       background: linear-gradient(135deg, #fbbf24, #d97706);
@@ -219,6 +239,8 @@
       .kpi-grid { grid-template-columns: 1fr; }
       .kpi.wide { grid-column: span 1; }
       .filter-card, .print-grid { grid-template-columns: 1fr 1fr; }
+      .range-banner { grid-template-columns: 1fr; justify-items: center; }
+      .range-center, .version-gold-badge { grid-column: 1; justify-self: center; }
     }
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -290,7 +312,6 @@
     </section>
 
     <div class="range-banner" id="rangeBanner">
-      <div class="range-banner-spacer" aria-hidden="true"></div>
       <div class="range-center">
         <span id="rangeBannerLabel">Showing selected dates range:</span>
         <span class="range-dates-pill" id="rangeBannerDates">2026-12-16 to 2026-12-26</span>
@@ -487,6 +508,7 @@
       document.getElementById('seatTotal').textContent = doneSeats + pendSeats;
       document.getElementById('seatDone').textContent = doneSeats;
       document.getElementById('seatPending').textContent = pendSeats;
+
       const r = getRange();
       document.getElementById('kpiRange').textContent = r.from.slice(5) + ' → ' + r.to.slice(5);
       const bannerDates = document.getElementById('rangeBannerDates');
@@ -513,7 +535,7 @@
           <div class="pnl-grid">` +
           (f.pnl.map(r => {
             const net = r.earn - r.exp;
-            return `<div class="pnl-card ${net>=0?'profit':''}">
+            return `<div class="pnl-card ${net>=0?'profit':''}" onclick="openDrawer('pnl')">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
                 <strong>${esc(r.d1)} → ${esc(r.d2)}</strong>
                 <span class="badge ${r.status==='DONE'?'badge-done':'badge-pending'}">${esc(r.status)}</span>
@@ -528,19 +550,19 @@
       } else if (currentTab === 'seats') {
         el.innerHTML = `<div class="panel-head"><h3>Seats &amp; Agents (Date-wise Status)</h3><span class="badge badge-sky">${f.tickets.length} Records</span></div>
           <div class="table-wrap"><table><thead><tr><th>Date</th><th>Agent</th><th>Seat Numbers</th><th class="num">Seats</th><th>Status</th></tr></thead><tbody>` +
-          (f.tickets.map(t => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}"><td>${esc(t.date)}</td><td><strong>${esc(t.agent)}</strong></td><td>${esc(t.seat_numbers)}</td><td class="num"><strong>${t.seats}</strong></td><td><span class="badge ${t.status==='DONE'?'badge-done':'badge-pending'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</span></td></tr>`).join('') || `<tr><td colspan="5">No tickets in selected date range.</td></tr>`) +
+          (f.tickets.map(t => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}" onclick="openDrawer('seats', ${JSON.stringify(t.agent)})"><td>${esc(t.date)}</td><td><strong>${esc(t.agent)}</strong></td><td>${esc(t.seat_numbers)}</td><td class="num"><strong>${t.seats}</strong></td><td><span class="badge ${t.status==='DONE'?'badge-done':'badge-pending'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</span></td></tr>`).join('') || `<tr><td colspan="5">No tickets in selected date range.</td></tr>`) +
           `</tbody></table></div>`;
       } else if (currentTab === 'pending') {
         const pend = f.tickets.filter(t => t.status !== 'DONE');
         el.innerHTML = `<div class="panel-head"><h3 class="c-red">Pending Dates (Unpaid Tickets)</h3><span class="badge badge-pending">${pend.reduce((s,t)=>s+t.seats,0)} Seats Pending</span></div>
           <div class="table-wrap"><table><thead><tr><th>Date</th><th>Agent</th><th>Seat Numbers</th><th class="num">Seats</th><th>Status</th></tr></thead><tbody>` +
-          (pend.map(t => `<tr class="row-pending"><td>${esc(t.date)}</td><td><strong class="c-red">${esc(t.agent)}</strong></td><td>${esc(t.seat_numbers)}</td><td class="num c-red"><strong>${t.seats}</strong></td><td><span class="badge badge-pending">PENDING</span></td></tr>`).join('') || `<tr><td colspan="5">No pending tickets in selected date range.</td></tr>`) +
+          (pend.map(t => `<tr class="row-pending" onclick="openDrawer('seats','PENDING')"><td>${esc(t.date)}</td><td><strong class="c-red">${esc(t.agent)}</strong></td><td>${esc(t.seat_numbers)}</td><td class="num c-red"><strong>${t.seats}</strong></td><td><span class="badge badge-pending">PENDING</span></td></tr>`).join('') || `<tr><td colspan="5">No pending tickets in selected date range.</td></tr>`) +
           `</tbody></table></div>`;
       } else {
         const done = f.tickets.filter(t => t.status === 'DONE');
         el.innerHTML = `<div class="panel-head"><h3 class="c-green">Received Dates (Paid Tickets)</h3><span class="badge badge-done">${done.reduce((s,t)=>s+t.seats,0)} Seats Received</span></div>
           <div class="table-wrap"><table><thead><tr><th>Date</th><th>Agent</th><th>Seat Numbers</th><th class="num">Seats</th><th>Status</th></tr></thead><tbody>` +
-          (done.map(t => `<tr class="row-done"><td>${esc(t.date)}</td><td><strong class="c-green">${esc(t.agent)}</strong></td><td>${esc(t.seat_numbers)}</td><td class="num c-green"><strong>${t.seats}</strong></td><td><span class="badge badge-done">RECEIVED</span></td></tr>`).join('') || `<tr><td colspan="5">No received tickets in selected date range.</td></tr>`) +
+          (done.map(t => `<tr class="row-done" onclick="openDrawer('seats','DONE')"><td>${esc(t.date)}</td><td><strong class="c-green">${esc(t.agent)}</strong></td><td>${esc(t.seat_numbers)}</td><td class="num c-green"><strong>${t.seats}</strong></td><td><span class="badge badge-done">RECEIVED</span></td></tr>`).join('') || `<tr><td colspan="5">No received tickets in selected date range.</td></tr>`) +
           `</tbody></table></div>`;
       }
     }
@@ -556,7 +578,7 @@
         titleEl.textContent = 'Earnings Details';
         statsEl.innerHTML = `<div class="d-card"><div class="lbl">Total Earnings</div><div class="val c-green">${fmtINR(tot)}</div></div><div class="d-card"><div class="lbl">Trips</div><div class="val c-sky">${f.earn.length}</div></div>`;
         bodyEl.innerHTML = `<table><thead><tr><th>Date</th><th>Direction</th><th class="num">Income</th></tr></thead><tbody>` +
-          f.earn.map(r => `<tr class="row-done" onclick="openDrawer('earnings')"><td>${esc(r.date)}</td><td><span class="badge badge-sky">${esc(r.direction)}</span></td><td class="num c-green"><strong>${fmtINR(r.income)}</strong></td></tr>`).join('') + `</tbody></table>`;
+          f.earn.map(r => `<tr class="row-done"><td>${esc(r.date)}</td><td><span class="badge badge-sky">${esc(r.direction)}</span></td><td class="num c-green"><strong>${fmtINR(r.income)}</strong></td></tr>`).join('') + `</tbody></table>`;
       } else if (kind === 'expenses') {
         const p = f.expPaid.reduce((s,r)=>s+r.amount,0), u = f.expUnpaid.reduce((s,r)=>s+r.amount,0);
         titleEl.textContent = 'Expenses (Paid + Unpaid)';
@@ -628,11 +650,11 @@
       const pendSeats = f.tickets.filter(t=>t.status!=='DONE').reduce((s,t)=>s+t.seats,0);
 
       const banner = `<div class="p-banner"><div style="font-size:20px;font-weight:900">Potiyavala Travels — Executive Financial Report</div>
-        <div style="font-size:12px;opacity:.92;margin-top:4px">Date Range: <strong>${esc(from)}</strong> to <strong>${esc(to)}</strong> · Updated: ${esc(DATA.last_updated)}</div></div>`;
+        <div style="font-size:12px;opacity:.92;margin-top:4px">Date Range: <strong>${esc(from)}</strong> to <strong>${esc(to)}</strong> · Updated: ${esc(DATA.last_updated)} · Version: <strong>${esc(DATA.excel_version || 'V74EXCEL2712')}</strong></div></div>`;
       const kpis = `<div class="p-kpis">
         <div class="p-kpi g"><div style="font-size:10px;text-transform:uppercase;color:#166534;font-weight:700">Earnings</div><div style="font-size:18px;font-weight:900;color:#15803d">${fmtINR(earnSum)}</div></div>
         <div class="p-kpi r"><div style="font-size:10px;text-transform:uppercase;color:#991b1b;font-weight:700">Expenses (Paid + Unpaid)</div><div style="font-size:18px;font-weight:900;color:#b91c1c">${fmtINR(expSum)}</div></div>
-        <div class="p-kpi ${earnSum-expSum>=0?'g':'r'}"><div style="font-size:10px;text-transform:uppercase;font-weight:700">Profit / Loss</div><div style="font-size:18px;font-weight:900">${fmtINR(earnSum-expSum)}</div></div>
+        <div class="p-kpi ${earnSum-expSum>=0?'g':'r'}"><div style="font-size:10px;text-transform:uppercase;color:#0f172a;font-weight:700">Profit / Loss</div><div style="font-size:18px;font-weight:900">${fmtINR(earnSum-expSum)}</div></div>
         <div class="p-kpi g"><div style="font-size:10px;text-transform:uppercase;color:#166534;font-weight:700">Paid Expenses</div><div style="font-size:16px;font-weight:800;color:#15803d">${fmtINR(paidSum)}</div></div>
         <div class="p-kpi r"><div style="font-size:10px;text-transform:uppercase;color:#991b1b;font-weight:700">Udhari / Unpaid</div><div style="font-size:16px;font-weight:800;color:#b91c1c">${fmtINR(unpaidSum)}</div></div>
         <div class="p-kpi a"><div style="font-size:10px;text-transform:uppercase;color:#92400e;font-weight:700">Seats (Total / Rec / Pend)</div><div style="font-size:16px;font-weight:800">${doneSeats+pendSeats} / ${doneSeats} / ${pendSeats}</div></div>
