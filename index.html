@@ -7,105 +7,198 @@
   <title>Potiyavala Travels — Owner Dashboard</title>
   <style>
     :root {
-      --bg: #050b16; --panel: #0d172a; --panel-2: #12203b; --border: #22365c;
-      --text: #f1f5f9; --muted: #94a3b8; --amber: #f59e0b;
-      --green: #22c55e; --green-bg: rgba(34,197,94,0.15);
-      --red: #ef4444; --red-bg: rgba(239,68,68,0.15);
-      --blue: #38bdf8; --blue-bg: rgba(56,189,248,0.14);
+      --bg: #060c18;
+      --surface: #0c162b;
+      --surface-2: #12213d;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(245, 158, 11, 0.45);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --amber: #f59e0b;
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.14);
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(245,158,11,0.22); }
-    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
-    .wrap { max-width: 1220px; margin: 0 auto; padding: 14px; }
-    .topbar {
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-      background: linear-gradient(135deg, #0d172a, #10203d); border: 1px solid var(--border);
-      border-radius: 16px; padding: 12px 16px;
+    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(245, 158, 11, 0.22); }
+    html, body {
+      margin: 0; padding: 0;
+      background: radial-gradient(circle at 15% 0%, #102347 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      min-height: 100vh;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .logo {
-      width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #fbbf24, #d97706);
-      color: #09101d; font-weight: 900; display: grid; place-items: center; font-size: 16px;
+    .container { max-width: 1240px; margin: 0 auto; padding: 16px; }
+
+    /* Top Bar */
+    .header {
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+      background: linear-gradient(135deg, rgba(16, 33, 66, 0.96), rgba(10, 20, 41, 0.96));
+      border: 1px solid var(--border); border-radius: 18px; padding: 14px 18px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
     }
-    .title { font-size: 19px; font-weight: 800; line-height: 1.2; }
-    .subtitle { font-size: 12px; color: var(--muted); }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .pill { background: var(--blue-bg); border: 1px solid rgba(56,189,248,0.35); color: #bae6fd; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
-    button, select, input { font: inherit; color: var(--text); background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
-    button:hover { border-color: var(--amber); }
-    button.primary, button.active { background: linear-gradient(135deg, #f59e0b, #d97706); color: #08101c; font-weight: 800; border-color: #f59e0b; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-    .filter-bar {
-      display: grid; grid-template-columns: 165px 165px 1fr auto; gap: 10px; align-items: end;
-      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 12px;
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-badge {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #07101e; font-weight: 900; font-size: 17px;
+      display: grid; place-items: center;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
     }
-    .range-banner {
-      margin: 8px 0 12px; padding: 10px 14px; border-radius: 12px;
-      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.4);
-      color: #e0f2fe; font-size: 13px; font-weight: 700; width: 100%;
+    .brand-title { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .status-chip {
+      background: var(--sky-soft); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
     }
-    .field label { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
+
+    /* Controls */
+    button, select, input {
+      font: inherit; color: var(--text); background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 11px; padding: 9px 13px;
+      transition: all 0.14s ease;
+    }
+    button { cursor: pointer; font-weight: 600; }
+    button:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    button.active, button.primary {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #08101c; border-color: transparent; font-weight: 800;
+    }
+
+    /* Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+
+    /* Filter Bar */
+    .filter-card {
+      display: grid; grid-template-columns: 170px 170px 1fr auto; gap: 12px; align-items: end;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--muted); margin-bottom: 5px;
+    }
     .field input, .field select { width: 100%; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+    /* KPI Grid */
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .kpi {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 15px; padding: 15px;
-      text-align: left; position: relative; overflow: hidden; transition: transform .12s ease, border-color .12s ease;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+      text-align: left; position: relative; overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     }
-    .kpi::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--blue); }
-    .kpi.k-green::before { background: var(--green); }
-    .kpi.k-red::before { background: var(--red); }
-    .kpi.k-amber::before { background: var(--amber); }
-    .kpi:hover { border-color: var(--amber); transform: translateY(-2px); }
-    .kpi-label { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
-    .kpi-val { font-size: 28px; font-weight: 900; margin: 6px 0 4px; }
-    .kpi-hint { font-size: 12px; color: var(--muted); }
-    .seat-split { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-    .seat-card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 15px; padding: 16px;
-      text-align: left; transition: transform .12s ease, border-color .12s ease;
+    .kpi::after {
+      content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--sky);
     }
-    .seat-card.tot { border-top: 4px solid var(--blue); }
-    .seat-card.done { border-top: 4px solid var(--green); background: linear-gradient(180deg, rgba(34,197,94,0.08), var(--panel)); }
-    .seat-card.pend { border-top: 4px solid var(--red); background: linear-gradient(180deg, rgba(239,68,68,0.09), var(--panel)); }
-    .seat-card:hover { transform: translateY(-2px); border-color: var(--amber); }
-    .green { color: var(--green); } .red { color: var(--red); } .amber { color: var(--amber); } .blue { color: var(--blue); }
-    .tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; text-transform: uppercase; }
-    .tag-done { background: var(--green-bg); color: #86efac; border: 1px solid rgba(34,197,94,0.45); }
-    .tag-pending { background: var(--red-bg); color: #fca5a5; border: 1px solid rgba(239,68,68,0.45); }
-    .tag-blue { background: var(--blue-bg); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); }
-    .section { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 15px; margin-top: 14px; }
-    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
-    .section h3 { margin: 0; font-size: 16px; }
+    .kpi.green-top::after { background: linear-gradient(90deg, #22c55e, #4ade80); }
+    .kpi.red-top::after { background: linear-gradient(90deg, #ef4444, #f87171); }
+    .kpi.amber-top::after { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .kpi.wide { grid-column: span 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .kpi-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+    .kpi-value { font-size: 28px; font-weight: 900; margin: 7px 0 4px; letter-spacing: -0.02em; }
+    .kpi-note { font-size: 12px; color: var(--muted); }
+
+    .seat-summary { display: flex; flex-wrap: wrap; gap: 10px; }
+    .seat-pill { padding: 10px 16px; border-radius: 12px; border: 1px solid var(--border); min-width: 132px; }
+    .seat-pill.total { background: var(--sky-soft); border-color: rgba(56, 189, 248, 0.4); }
+    .seat-pill.done { background: var(--green-soft); border-color: rgba(34, 197, 94, 0.4); }
+    .seat-pill.pend { background: var(--red-soft); border-color: rgba(239, 68, 68, 0.4); }
+
+    .c-green { color: var(--green); }
+    .c-red { color: var(--red); }
+    .c-amber { color: var(--amber); }
+    .c-sky { color: var(--sky); }
+
+    /* Sections & Tables */
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px; margin-top: 16px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    }
+    .panel-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .panel-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px;
+      font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .badge-done { background: var(--green-soft); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .badge-pending { background: var(--red-soft); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .badge-sky { background: var(--sky-soft); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 10px; border-bottom: 1px solid rgba(34,54,92,0.7); text-align: left; white-space: nowrap; }
-    th { color: #93c5fd; font-size: 11px; text-transform: uppercase; background: rgba(18,32,59,0.85); }
-    tr.row-done td { background: rgba(34,197,94,0.06); }
-    tr.row-pending td { background: rgba(239,68,68,0.07); }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    th { background: rgba(18, 33, 61, 0.9); color: #cbd5e1; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+    tr.row-done td { background: rgba(34, 197, 94, 0.05); }
+    tr.row-pending td { background: rgba(239, 68, 68, 0.06); }
     td.num, th.num { text-align: right; }
+
+    /* 2-Day P/L Cards */
     .pnl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
-    .pnl-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; border-top: 4px solid var(--red); }
-    .pnl-card.profit { border-top-color: var(--green); }
-    .pnl-card .row { display: flex; justify-content: space-between; font-size: 13px; margin: 5px 0; }
-    .print-box { display: grid; grid-template-columns: 165px 165px 1fr 180px; gap: 10px; align-items: end; margin-top: 10px; }
-    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none; justify-content: flex-end; z-index: 999; }
+    .pnl-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+      border-left: 4px solid var(--red);
+    }
+    .pnl-card.profit { border-left-color: var(--green); }
+    .pnl-row { display: flex; justify-content: space-between; font-size: 13px; margin: 6px 0; }
+
+    /* Print Bar */
+    .print-grid { display: grid; grid-template-columns: 170px 170px 1fr 180px; gap: 12px; align-items: end; }
+
+    /* Drawer */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 17, 0.72);
+      display: none; justify-content: flex-end; z-index: 999; backdrop-filter: blur(3px);
+    }
     .drawer-backdrop.open { display: flex; }
-    .drawer { width: min(650px, 100vw); height: 100%; background: linear-gradient(180deg, #0d172a, #091224); border-left: 2px solid var(--amber); padding: 18px; overflow: auto; }
-    .drawer-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border); }
-    .drawer-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .d-stat { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
-    .d-stat .lbl { font-size: 10px; text-transform: uppercase; color: var(--muted); font-weight: 800; }
-    .d-stat .val { font-size: 18px; font-weight: 900; margin-top: 4px; }
+    .drawer {
+      width: min(680px, 100vw); height: 100%;
+      background: linear-gradient(180deg, #091326, #050b17);
+      border-left: 1px solid rgba(56, 189, 248, 0.35); padding: 18px; overflow: auto;
+      box-shadow: -18px 0 48px rgba(0, 0, 0, 0.55);
+    }
+    .kpi, .pnl-card, .seat-pill, .tabs button, tbody tr {
+      cursor: pointer;
+    }
+    tbody tr:active, .kpi:active, .pnl-card:active {
+      transform: scale(0.99);
+    }
+    .drawer-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .drawer-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .drawer-filter button.active {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #08101c; border-color: transparent; font-weight: 800;
+    }
+    .drawer-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .drawer-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .d-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; }
+    .d-card .lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--muted); }
+    .d-card .val { font-size: 18px; font-weight: 900; margin-top: 4px; }
+
     .print-sheet { display: none; }
-    @media (max-width: 860px) {
-      .kpi-grid, .seat-split { grid-template-columns: 1fr; }
-      .filter-bar, .print-box { grid-template-columns: 1fr 1fr; }
+
+    @media (max-width: 880px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .kpi.wide { grid-column: span 1; }
+      .filter-card, .print-grid { grid-template-columns: 1fr 1fr; }
     }
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       body { background: #ffffff !important; color: #0f172a !important; }
       body > *:not(#printSheet) { display: none !important; }
-      #printSheet { display: block !important; padding: 16px; }
-      .p-hero { background: linear-gradient(135deg, #0f172a, #1e3a8a) !important; color: #fff !important; padding: 16px 18px; border-radius: 12px; margin-bottom: 14px; }
+      #printSheet { display: block !important; padding: 14px; }
+      .p-banner {
+        background: linear-gradient(135deg, #0f172a, #1d4ed8) !important; color: #fff !important;
+        padding: 16px 18px; border-radius: 12px; margin-bottom: 14px;
+      }
       .p-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
       .p-kpi { border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; background: #f8fafc !important; }
       .p-kpi.g { border-left: 5px solid #16a34a !important; background: #f0fdf4 !important; }
@@ -114,7 +207,7 @@
       .p-box { border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; margin-bottom: 14px; page-break-inside: avoid; }
       .p-title { margin: 0 0 8px; font-size: 14px; font-weight: 800; color: #0f172a; border-bottom: 2px solid #f59e0b; padding-bottom: 4px; }
       .p-table { width: 100%; border-collapse: collapse; font-size: 11px; }
-      .p-table th { background: #1e293b !important; color: #fff !important; padding: 6px 8px; text-align: left; }
+      .p-table th { background: #0f172a !important; color: #fff !important; padding: 6px 8px; text-align: left; }
       .p-table td { border: 1px solid #cbd5e1; padding: 6px 8px; color: #0f172a; }
       .p-done { background: #dcfce7 !important; color: #166534 !important; font-weight: 700; }
       .p-pend { background: #fee2e2 !important; color: #991b1b !important; font-weight: 700; }
@@ -123,17 +216,17 @@
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar">
+  <div class="container">
+    <header class="header">
       <div class="brand">
-        <div class="logo">PT</div>
+        <div class="brand-badge">PT</div>
         <div>
-          <div class="title" id="uiTitle">Potiyavala Travels</div>
-          <div class="subtitle" id="uiSubtitle">Owner Read-Only Dashboard · Android &amp; PC</div>
+          <div class="brand-title" id="uiTitle">Potiyavala Travels</div>
+          <div class="brand-sub" id="uiSubtitle">Owner Read-Only Dashboard · Android &amp; PC</div>
         </div>
       </div>
-      <div class="controls">
-        <span class="pill" id="uiUpdated">Updated: 27-Dec-2026 03:03 AM IST</span>
+      <div class="header-actions">
+        <span class="status-chip" id="uiUpdated">Updated: 27-Dec-2026 03:49 AM IST</span>
         <button type="button" id="btnEn" class="active" onclick="setLang('en')">EN</button>
         <button type="button" id="btnHi" onclick="setLang('hi')">हिंदी</button>
       </div>
@@ -148,7 +241,7 @@
       <button type="button" data-tab="received" onclick="switchTab('received')">Received Dates</button>
     </nav>
 
-    <section class="filter-bar">
+    <section class="filter-card">
       <div class="field">
         <label for="globalFrom">From Date</label>
         <input type="date" id="globalFrom" value="2026-12-16" onchange="syncDatesAndRender('global')" />
@@ -158,7 +251,7 @@
         <input type="date" id="globalTo" value="2026-12-26" onchange="syncDatesAndRender('global')" />
       </div>
       <div class="field">
-        <label for="searchInput">Quick Search (optional)</label>
+        <label for="searchInput">Quick Search</label>
         <input type="search" id="searchInput" placeholder="Agent, vendor, category, seat no..." oninput="renderAll()" />
       </div>
       <div class="field">
@@ -166,69 +259,69 @@
       </div>
     </section>
 
-    <div class="range-banner" id="rangeBanner">Showing selected dates range: 2026-12-16 to 2026-12-26</div>
-
     <section class="kpi-grid">
-      <button type="button" class="kpi k-green" onclick="openDrawer('earnings')">
+      <button type="button" class="kpi green-top" onclick="openDrawer('earnings')">
         <div class="kpi-label">Earnings</div>
-        <div class="kpi-val green" id="kpiEarnings">₹0.00</div>
-        <div class="kpi-hint">Date &amp; trip direction income</div>
+        <div class="kpi-value c-green" id="kpiEarnings">₹0.00</div>
+        <div class="kpi-note">Date &amp; trip direction income</div>
       </button>
-      <button type="button" class="kpi k-red" onclick="openDrawer('expenses')">
+      <button type="button" class="kpi red-top" onclick="openDrawer('expenses')">
         <div class="kpi-label">Expenses (Paid + Unpaid)</div>
-        <div class="kpi-val red" id="kpiExpenses">₹0.00</div>
-        <div class="kpi-hint">Both settled &amp; udhari highlighted</div>
+        <div class="kpi-value c-red" id="kpiExpenses">₹0.00</div>
+        <div class="kpi-note">Settled &amp; udhari highlighted</div>
       </button>
-      <button type="button" class="kpi k-amber" id="kpiPnlCard" onclick="openDrawer('pnl')">
+      <button type="button" class="kpi amber-top" id="kpiPnlCard" onclick="openDrawer('pnl')">
         <div class="kpi-label">Profit / Loss (2-Day)</div>
-        <div class="kpi-val" id="kpiPnl">₹0.00</div>
-        <div class="kpi-hint">Round-trip earnings vs expenses</div>
+        <div class="kpi-value" id="kpiPnl">₹0.00</div>
+        <div class="kpi-note">Round-trip earnings vs expenses</div>
       </button>
-      <button type="button" class="kpi k-green" onclick="openDrawer('paid')">
+      <button type="button" class="kpi green-top" onclick="openDrawer('paid')">
         <div class="kpi-label">Paid Expenses</div>
-        <div class="kpi-val green" id="kpiPaid">₹0.00</div>
-        <div class="kpi-hint">Only DONE / Yes entries with date</div>
+        <div class="kpi-value c-green" id="kpiPaid">₹0.00</div>
+        <div class="kpi-note">Only DONE / Yes entries with date</div>
       </button>
-      <button type="button" class="kpi k-red" onclick="openDrawer('udhari')">
+      <button type="button" class="kpi red-top" onclick="openDrawer('udhari')">
         <div class="kpi-label">Udhari / Unpaid</div>
-        <div class="kpi-val red" id="kpiUdhari">₹0.00</div>
-        <div class="kpi-hint">Only unpaid entries with remark</div>
+        <div class="kpi-value c-red" id="kpiUdhari">₹0.00</div>
+        <div class="kpi-note">Only unpaid entries with remark</div>
       </button>
-      <button type="button" class="kpi" onclick="openDrawer('agents_all')">
-        <div class="kpi-label">Agents Summary</div>
-        <div class="kpi-val blue" style="font-size:22px" id="kpiAgentsCount">0 Agents</div>
-        <div class="kpi-hint">Click for agent-wise ticket totals</div>
+      <button type="button" class="kpi" onclick="openDrawer('agents')">
+        <div class="kpi-label">Active Range</div>
+        <div class="kpi-value c-sky" style="font-size:21px" id="kpiRange">12-16 → 12-26</div>
+        <div class="kpi-note">All tabs &amp; PDF filtered together</div>
       </button>
-    </section>
-
-    <section class="seat-split">
-      <button type="button" class="seat-card tot" id="btnSeatTotal" onclick="openDrawer('seats_total')">
-        <div class="kpi-label">Total Tickets (Agent Wise)</div>
-        <div class="kpi-val blue" id="seatTotal">0</div>
-        <div class="kpi-hint">All booked tickets by agent (no received/pending mix)</div>
-      </button>
-      <button type="button" class="seat-card done" id="btnSeatReceived" onclick="openDrawer('seats_received')">
-        <div class="kpi-label">Received Tickets (Paid Only)</div>
-        <div class="kpi-val green" id="seatDone">0</div>
-        <div class="kpi-hint">Only agents whose payment is received</div>
-      </button>
-      <button type="button" class="seat-card pend" id="btnSeatPending" onclick="openDrawer('seats_pending')">
-        <div class="kpi-label">Pending Tickets (Unpaid Only)</div>
-        <div class="kpi-val red" id="seatPending">0</div>
-        <div class="kpi-hint">Only agents whose payment is pending</div>
-      </button>
-    </section>
-
-    <section class="section" id="mainView"></section>
-
-    <section class="section">
-      <div class="section-head">
+      <button type="button" class="kpi wide" onclick="openDrawer('seats')">
         <div>
-          <h3 id="printTitle">Colourful PDF Report</h3>
-          <div class="subtitle" id="printDesc">Generates a detailed, colour-coded PDF using your selected date range.</div>
+          <div class="kpi-label">Total Seats &amp; Ticket Payment Breakdown</div>
+          <div class="kpi-note" style="margin-top:4px">Click for date-wise agent bookings (Green = Received, Red = Pending)</div>
+        </div>
+        <div class="seat-summary" onclick="event.stopPropagation()">
+          <button type="button" class="seat-pill total" onclick="openDrawer('seats')">
+            <div class="kpi-label">Total</div>
+            <div class="kpi-value c-sky" style="margin:2px 0 0;font-size:24px" id="seatTotal">0</div>
+          </button>
+          <button type="button" class="seat-pill done" onclick="openDrawer('seats','DONE')">
+            <div class="kpi-label">Received</div>
+            <div class="kpi-value c-green" style="margin:2px 0 0;font-size:24px" id="seatDone">0</div>
+          </button>
+          <button type="button" class="seat-pill pend" onclick="openDrawer('seats','PENDING')">
+            <div class="kpi-label">Pending</div>
+            <div class="kpi-value c-red" style="margin:2px 0 0;font-size:24px" id="seatPending">0</div>
+          </button>
+        </div>
+      </button>
+    </section>
+
+    <section class="panel" id="mainView"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h3 id="printTitle">Executive PDF Report</h3>
+          <div class="brand-sub" id="printDesc">Generates a clean, colour-coded PDF for the selected date range.</div>
         </div>
       </div>
-      <div class="print-box">
+      <div class="print-grid">
         <div class="field">
           <label for="fromDate">From Date</label>
           <input type="date" id="fromDate" value="2026-12-16" onchange="syncDatesAndRender('print')" />
@@ -262,7 +355,7 @@
         <h3 id="drawerTitle" style="margin:0;color:#fbbf24">Details</h3>
         <button type="button" onclick="closeDrawer()">Close ✕</button>
       </div>
-      <div id="drawerSummary" class="drawer-summary"></div>
+      <div id="drawerStats" class="drawer-stats"></div>
       <div id="drawerBody" class="table-wrap"></div>
     </aside>
   </div>
@@ -270,7 +363,7 @@
   <div id="printSheet" class="print-sheet"></div>
 
   <script>
-    const DATA = {"last_updated": "27-Dec-2026 03:03 AM IST", "range_from": "2026-12-16", "range_to": "2026-12-26", "earnings_details": [{"date": "2026-12-16", "direction": "N → V", "income": 7550.0, "note": "Seat collections"}, {"date": "2026-12-17", "direction": "V → N", "income": 3550.0, "note": "Seat collections"}, {"date": "2026-12-18", "direction": "N → V", "income": 8150.0, "note": "Seat collections"}, {"date": "2026-12-19", "direction": "V → N", "income": 20250.0, "note": "Seat collections"}, {"date": "2026-12-20", "direction": "N → V", "income": 23300.0, "note": "Seat collections"}, {"date": "2026-12-21", "direction": "V → N", "income": 3700.0, "note": "Seat collections"}, {"date": "2026-12-22", "direction": "N → V", "income": 18200.0, "note": "Seat collections"}, {"date": "2026-12-24", "direction": "N → V", "income": 34660.0, "note": "Seat collections"}], "expenses_all": [{"date": "2026-12-16", "direction": "N → V", "category": "Fuel", "vendor": "HP Highway Pump", "amount": 28500.0, "paid": "Yes", "remark": "Full tank N→V"}, {"date": "2026-12-16", "direction": "N → V", "category": "Driver Expense", "vendor": "Ramesh Driver", "amount": 5000.0, "paid": "Yes", "remark": "Trip allowance"}, {"date": "2026-12-17", "direction": "V → N", "category": "Other Expense", "vendor": "Enroute Misc", "amount": 1160.0, "paid": "Yes", "remark": "Water & cleaning"}, {"date": "2026-12-18", "direction": "N → V", "category": "Fuel", "vendor": "IndianOil Depot", "amount": 32400.0, "paid": "No", "remark": "Udhari slip #104"}, {"date": "2026-12-18", "direction": "N → V", "category": "Driver Expense", "vendor": "Ramesh Driver", "amount": 5000.0, "paid": "Yes", "remark": "Trip allowance"}, {"date": "2026-12-19", "direction": "V → N", "category": "Urea", "vendor": "Highway Service", "amount": 4500.0, "paid": "Yes", "remark": "AdBlue 20L"}, {"date": "2026-12-20", "direction": "N → V", "category": "Fuel", "vendor": "IndianOil Depot", "amount": 38551.77, "paid": "No", "remark": "Udhari slip #112"}, {"date": "2026-12-20", "direction": "N → V", "category": "Driver Expense", "vendor": "Suresh Driver", "amount": 5000.0, "paid": "Yes", "remark": "Trip allowance"}, {"date": "2026-12-21", "direction": "V → N", "category": "Parking", "vendor": "City Bus Stand", "amount": 200.0, "paid": "Yes", "remark": "Overnight parking"}, {"date": "2026-12-22", "direction": "N → V", "category": "Fuel", "vendor": "Bharat Petroleum", "amount": 39000.0, "paid": "No", "remark": "Weekly credit bill"}, {"date": "2026-12-22", "direction": "N → V", "category": "UK Union Old", "vendor": "Union Counter", "amount": 260.0, "paid": "Yes", "remark": "Entry slip"}, {"date": "2026-12-22", "direction": "N → V", "category": "Driver Expense", "vendor": "Ramesh Driver", "amount": 5000.0, "paid": "Yes", "remark": "Trip allowance"}, {"date": "2026-12-24", "direction": "N → V", "category": "Fuel", "vendor": "IndianOil Depot", "amount": 39000.0, "paid": "No", "remark": "Udhari slip #119"}, {"date": "2026-12-24", "direction": "N → V", "category": "Driver Expense", "vendor": "Suresh Driver", "amount": 5000.0, "paid": "Yes", "remark": "Trip allowance"}, {"date": "2026-12-25", "direction": "V → N", "category": "Other Expense", "vendor": "Office / Misc", "amount": 3500.0, "paid": "Yes", "remark": "Staff & printouts"}], "pnl_details": [{"d1": "2026-12-16", "d2": "2026-12-17", "route": "N → V / V → N", "earn": 11100.0, "exp": 40321.85, "status": "DONE"}, {"d1": "2026-12-18", "d2": "2026-12-19", "route": "N → V / V → N", "earn": 28400.0, "exp": 35197.1, "status": "PENDING"}, {"d1": "2026-12-20", "d2": "2026-12-21", "route": "N → V / V → N", "earn": 27000.0, "exp": 37321.95, "status": "PENDING"}, {"d1": "2026-12-22", "d2": "2026-12-23", "route": "N → V / V → N", "earn": 18200.0, "exp": 28631.22, "status": "PENDING"}, {"d1": "2026-12-24", "d2": "2026-12-25", "route": "N → V / V → N", "earn": 34660.0, "exp": 28322.25, "status": "PENDING"}], "tickets_all": [{"date": "2026-12-16", "direction": "N → V", "agent": "Red Bus", "seat_numbers": "U1–U10, L1–L14", "seats": 52, "amount": 26000, "status": "DONE"}, {"date": "2026-12-17", "direction": "V → N", "agent": "Mohanti Babu", "seat_numbers": "L2, L4, U2–U8", "seats": 48, "amount": 24000, "status": "DONE"}, {"date": "2026-12-18", "direction": "N → V", "agent": "Red Bus", "seat_numbers": "L2, U4, U7", "seats": 16, "amount": 8800, "status": "PENDING"}, {"date": "2026-12-19", "direction": "V → N", "agent": "Red Bus", "seat_numbers": "L2, L3, U1–U6", "seats": 42, "amount": 21000, "status": "DONE"}, {"date": "2026-12-19", "direction": "V → N", "agent": "Anup", "seat_numbers": "U9, U10, L9–L14", "seats": 8, "amount": 4200, "status": "DONE"}, {"date": "2026-12-20", "direction": "N → V", "agent": "Somu", "seat_numbers": "U6, L2, L5–L10", "seats": 18, "amount": 9900, "status": "PENDING"}, {"date": "2026-12-22", "direction": "N → V", "agent": "Ashif Ahmad", "seat_numbers": "U6, L5, L1–L8", "seats": 20, "amount": 11000, "status": "PENDING"}, {"date": "2026-12-24", "direction": "N → V", "agent": "Neelu", "seat_numbers": "U1–U4, L11–L15", "seats": 15, "amount": 8250, "status": "PENDING"}]};
+    const DATA = {"last_updated": "27-Dec-2026 03:49 AM IST", "range_from": "2026-12-16", "range_to": "2026-12-26", "earnings_details": [{"date": "2026-12-16", "direction": "N → V", "income": 7550.0, "note": "Seat collections"}, {"date": "2026-12-17", "direction": "V → N", "income": 3550.0, "note": "Seat collections"}, {"date": "2026-12-18", "direction": "N → V", "income": 8150.0, "note": "Seat collections"}, {"date": "2026-12-19", "direction": "V → N", "income": 20250.0, "note": "Seat collections"}, {"date": "2026-12-20", "direction": "N → V", "income": 23300.0, "note": "Seat collections"}, {"date": "2026-12-21", "direction": "V → N", "income": 3700.0, "note": "Seat collections"}, {"date": "2026-12-22", "direction": "N → V", "income": 18200.0, "note": "Seat collections"}, {"date": "2026-12-24", "direction": "N → V", "income": 34660.0, "note": "Seat collections"}], "expenses_all": [{"date": "2026-12-16", "direction": "N → V", "category": "Fuel", "vendor": "HP Highway Pump", "amount": 28500.0, "paid": "Yes", "remark": "Full tank N→V"}, {"date": "2026-12-16", "direction": "N → V", "category": "Driver Expense", "vendor": "Ramesh Driver", "amount": 5000.0, "paid": "Yes", "remark": "Trip allowance"}, {"date": "2026-12-17", "direction": "V → N", "category": "Other Expense", "vendor": "Enroute Misc", "amount": 1160.0, "paid": "Yes", "remark": "Water & cleaning"}, {"date": "2026-12-18", "direction": "N → V", "category": "Fuel", "vendor": "IndianOil Depot", "amount": 32400.0, "paid": "No", "remark": "Udhari slip #104"}, {"date": "2026-12-18", "direction": "N → V", "category": "Driver Expense", "vendor": "Ramesh Driver", "amount": 5000.0, "paid": "Yes", "remark": "Trip allowance"}, {"date": "2026-12-19", "direction": "V → N", "category": "Urea", "vendor": "Highway Service", "amount": 4500.0, "paid": "Yes", "remark": "AdBlue 20L"}, {"date": "2026-12-20", "direction": "N → V", "category": "Fuel", "vendor": "IndianOil Depot", "amount": 38551.77, "paid": "No", "remark": "Udhari slip #112"}, {"date": "2026-12-20", "direction": "N → V", "category": "Driver Expense", "vendor": "Suresh Driver", "amount": 5000.0, "paid": "Yes", "remark": "Trip allowance"}, {"date": "2026-12-21", "direction": "V → N", "category": "Parking", "vendor": "City Bus Stand", "amount": 200.0, "paid": "Yes", "remark": "Overnight parking"}, {"date": "2026-12-22", "direction": "N → V", "category": "Fuel", "vendor": "Bharat Petroleum", "amount": 39000.0, "paid": "No", "remark": "Weekly credit bill"}, {"date": "2026-12-22", "direction": "N → V", "category": "UK Union Old", "vendor": "Union Counter", "amount": 260.0, "paid": "Yes", "remark": "Entry slip"}, {"date": "2026-12-22", "direction": "N → V", "category": "Driver Expense", "vendor": "Ramesh Driver", "amount": 5000.0, "paid": "Yes", "remark": "Trip allowance"}, {"date": "2026-12-24", "direction": "N → V", "category": "Fuel", "vendor": "IndianOil Depot", "amount": 39000.0, "paid": "No", "remark": "Udhari slip #119"}, {"date": "2026-12-24", "direction": "N → V", "category": "Driver Expense", "vendor": "Suresh Driver", "amount": 5000.0, "paid": "Yes", "remark": "Trip allowance"}, {"date": "2026-12-25", "direction": "V → N", "category": "Other Expense", "vendor": "Office / Misc", "amount": 3500.0, "paid": "Yes", "remark": "Staff & printouts"}], "pnl_details": [{"d1": "2026-12-16", "d2": "2026-12-17", "route": "N → V / V → N", "earn": 11100.0, "exp": 40321.85, "status": "DONE"}, {"d1": "2026-12-18", "d2": "2026-12-19", "route": "N → V / V → N", "earn": 28400.0, "exp": 35197.1, "status": "PENDING"}, {"d1": "2026-12-20", "d2": "2026-12-21", "route": "N → V / V → N", "earn": 27000.0, "exp": 37321.95, "status": "PENDING"}, {"d1": "2026-12-22", "d2": "2026-12-23", "route": "N → V / V → N", "earn": 18200.0, "exp": 28631.22, "status": "PENDING"}, {"d1": "2026-12-24", "d2": "2026-12-25", "route": "N → V / V → N", "earn": 34660.0, "exp": 28322.25, "status": "PENDING"}], "tickets_all": [{"date": "2026-12-16", "direction": "N → V", "agent": "Red Bus", "seat_numbers": "U1–U10, L1–L14", "seats": 52, "amount": 26000, "status": "DONE"}, {"date": "2026-12-17", "direction": "V → N", "agent": "Mohanti Babu", "seat_numbers": "L2, L4, U2–U8", "seats": 48, "amount": 24000, "status": "DONE"}, {"date": "2026-12-18", "direction": "N → V", "agent": "Red Bus", "seat_numbers": "L2, U4, U7", "seats": 16, "amount": 8800, "status": "PENDING"}, {"date": "2026-12-19", "direction": "V → N", "agent": "Red Bus", "seat_numbers": "L2, L3, U1–U6", "seats": 42, "amount": 21000, "status": "DONE"}, {"date": "2026-12-19", "direction": "V → N", "agent": "Anup", "seat_numbers": "U9, U10, L9–L14", "seats": 8, "amount": 4200, "status": "DONE"}, {"date": "2026-12-20", "direction": "N → V", "agent": "Somu", "seat_numbers": "U6, L2, L5–L10", "seats": 18, "amount": 9900, "status": "PENDING"}, {"date": "2026-12-22", "direction": "N → V", "agent": "Ashif Ahmad", "seat_numbers": "U6, L5, L1–L8", "seats": 20, "amount": 11000, "status": "PENDING"}, {"date": "2026-12-24", "direction": "N → V", "agent": "Neelu", "seat_numbers": "U1–U4, L11–L15", "seats": 15, "amount": 8250, "status": "PENDING"}]};
     let currentTab = 'overview';
 
     function fmtINR(n) {
@@ -317,7 +410,7 @@
       document.getElementById('btnHi').classList.toggle('active', lang === 'hi');
       document.getElementById('uiTitle').textContent = lang === 'hi' ? 'पोटियावाला ट्रैवल्स' : 'Potiyavala Travels';
       document.getElementById('uiSubtitle').textContent = lang === 'hi' ? 'मालिक का हिसाब (सिर्फ देखने के लिए) · Android व PC' : 'Owner Read-Only Dashboard · Android & PC';
-      document.getElementById('printTitle').textContent = lang === 'hi' ? 'रंगीन PDF रिपोर्ट' : 'Colourful PDF Report';
+      document.getElementById('printTitle').textContent = lang === 'hi' ? 'रंगीन PDF रिपोर्ट' : 'Executive PDF Report';
     }
     function switchTab(tab) {
       currentTab = tab;
@@ -333,155 +426,146 @@
       const tickets = DATA.tickets_all.filter(r => inRange(r.date) && qMatch(r.date + r.direction + r.agent + r.seat_numbers + r.status));
       return { earn, expAll, expPaid, expUnpaid, pnl, tickets };
     }
-    function groupByAgent(rows) {
-      const map = new Map();
-      rows.forEach(t => {
-        const cur = map.get(t.agent) || { agent: t.agent, seats: 0, amount: 0, entries: 0 };
-        cur.seats += Number(t.seats || 0);
-        cur.amount += Number(t.amount || 0);
-        cur.entries += 1;
-        map.set(t.agent, cur);
-      });
-      return Array.from(map.values()).sort((a, b) => b.seats - a.seats);
-    }
     function renderAll() {
       const f = getFiltered();
-      const r = getRange();
-      document.getElementById('rangeBanner').textContent = `Showing selected dates range: ${r.from} to ${r.to}`;
-
-      const earnSum = f.earn.reduce((s, x) => s + x.income, 0);
-      const expSum = f.expAll.reduce((s, x) => s + x.amount, 0);
-      const paidSum = f.expPaid.reduce((s, x) => s + x.amount, 0);
-      const unpaidSum = f.expUnpaid.reduce((s, x) => s + x.amount, 0);
+      const earnSum = f.earn.reduce((s, r) => s + r.income, 0);
+      const expSum = f.expAll.reduce((s, r) => s + r.amount, 0);
+      const paidSum = f.expPaid.reduce((s, r) => s + r.amount, 0);
+      const unpaidSum = f.expUnpaid.reduce((s, r) => s + r.amount, 0);
       const net = earnSum - expSum;
-
-      const doneTickets = f.tickets.filter(t => t.status === 'DONE');
-      const pendTickets = f.tickets.filter(t => t.status !== 'DONE');
-      const doneSeats = doneTickets.reduce((s, t) => s + t.seats, 0);
-      const pendSeats = pendTickets.reduce((s, t) => s + t.seats, 0);
+      const doneSeats = f.tickets.filter(t => t.status === 'DONE').reduce((s, t) => s + t.seats, 0);
+      const pendSeats = f.tickets.filter(t => t.status !== 'DONE').reduce((s, t) => s + t.seats, 0);
 
       document.getElementById('kpiEarnings').textContent = fmtINR(earnSum);
       document.getElementById('kpiExpenses').textContent = fmtINR(expSum);
       const pnlEl = document.getElementById('kpiPnl');
       pnlEl.textContent = fmtINR(net);
-      pnlEl.className = 'kpi-val ' + (net >= 0 ? 'green' : 'red');
-      document.getElementById('kpiPnlCard').className = 'kpi ' + (net >= 0 ? 'k-green' : 'k-red');
+      pnlEl.className = 'kpi-value ' + (net >= 0 ? 'c-green' : 'c-red');
+      document.getElementById('kpiPnlCard').className = 'kpi ' + (net >= 0 ? 'green-top' : 'red-top');
       document.getElementById('kpiPaid').textContent = fmtINR(paidSum);
       document.getElementById('kpiUdhari').textContent = fmtINR(unpaidSum);
-      document.getElementById('kpiAgentsCount').textContent = groupByAgent(f.tickets).length + ' Agents';
-
       document.getElementById('seatTotal').textContent = doneSeats + pendSeats;
       document.getElementById('seatDone').textContent = doneSeats;
       document.getElementById('seatPending').textContent = pendSeats;
+      const r = getRange();
+      document.getElementById('kpiRange').textContent = r.from.slice(5) + ' → ' + r.to.slice(5);
       renderActiveTab();
     }
     function renderActiveTab() {
       const f = getFiltered();
       const el = document.getElementById('mainView');
       if (currentTab === 'overview') {
-        el.innerHTML = `<div class="section-head"><h3>Earnings by Serial, Date &amp; Trip Direction</h3><span class="tag tag-done">${f.earn.length} Trips</span></div>
-          <div class="table-wrap"><table><thead><tr><th>Sr.</th><th>Date</th><th>Direction (From → To)</th><th class="num">Income</th><th>Note</th></tr></thead><tbody>` +
-          (f.earn.map((row, i) => `<tr class="row-done"><td>${i+1}</td><td>${esc(row.date)}</td><td><span class="tag tag-blue">${esc(row.direction)}</span></td><td class="num green"><strong>${fmtINR(row.income)}</strong></td><td>${esc(row.note)}</td></tr>`).join('') || `<tr><td colspan="5">No earnings in selected dates range.</td></tr>`) +
+        el.innerHTML = `<div class="panel-head"><h3>Earnings by Date &amp; Trip Direction</h3><span class="badge badge-done">${f.earn.length} Trips</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Date</th><th>Direction</th><th class="num">Income</th><th>Note</th></tr></thead><tbody>` +
+          (f.earn.map(r => `<tr class="row-done" onclick="openDrawer('earnings')"><td>${esc(r.date)}</td><td><span class="badge badge-sky">${esc(r.direction)}</span></td><td class="num c-green"><strong>${fmtINR(r.income)}</strong></td><td>${esc(r.note)}</td></tr>`).join('') || `<tr><td colspan="4">No earnings in selected date range.</td></tr>`) +
           `</tbody></table></div>`;
       } else if (currentTab === 'expenses') {
-        el.innerHTML = `<div class="section-head"><h3>All Expenses (Paid = Green · Unpaid/Udhari = Red)</h3><span class="tag tag-blue">${f.expAll.length} Entries</span></div>
-          <div class="table-wrap"><table><thead><tr><th>Sr.</th><th>Date</th><th>Direction</th><th>Category</th><th>Vendor</th><th class="num">Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
-          (f.expAll.map((row, i) => `<tr class="${row.paid==='Yes'?'row-done':'row-pending'}"><td>${i+1}</td><td>${esc(row.date)}</td><td>${esc(row.direction)}</td><td><strong>${esc(row.category)}</strong></td><td>${esc(row.vendor)}</td><td class="num ${row.paid==='Yes'?'green':'red'}"><strong>${fmtINR(row.amount)}</strong></td><td><span class="tag ${row.paid==='Yes'?'tag-done':'tag-pending'}">${row.paid==='Yes'?'PAID':'UNPAID'}</span></td><td>${esc(row.remark)}</td></tr>`).join('') || `<tr><td colspan="8">No expenses in selected dates range.</td></tr>`) +
+        el.innerHTML = `<div class="panel-head"><h3>All Expenses (Paid = Green · Unpaid/Udhari = Red)</h3><span class="badge badge-sky">${f.expAll.length} Entries</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Vendor</th><th class="num">Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
+          (f.expAll.map(r => `<tr class="${r.paid==='Yes'?'row-done':'row-pending'}" onclick="openDrawer('${r.paid==='Yes'?'paid':'udhari'}')"><td>${esc(r.date)}</td><td><strong>${esc(r.category)}</strong></td><td>${esc(r.vendor)}</td><td class="num ${r.paid==='Yes'?'c-green':'c-red'}"><strong>${fmtINR(r.amount)}</strong></td><td><span class="badge ${r.paid==='Yes'?'badge-done':'badge-pending'}">${r.paid==='Yes'?'PAID':'UNPAID'}</span></td><td>${esc(r.remark)}</td></tr>`).join('') || `<tr><td colspan="6">No expenses in selected date range.</td></tr>`) +
           `</tbody></table></div>`;
       } else if (currentTab === 'pnl') {
-        el.innerHTML = `<div class="section-head"><h3>2-Day Round-Trip Profit / Loss</h3><span class="tag tag-blue">${f.pnl.length} Round Trips</span></div>
+        el.innerHTML = `<div class="panel-head"><h3>2-Day Round-Trip Profit / Loss</h3><span class="badge badge-sky">${f.pnl.length} Round Trips</span></div>
           <div class="pnl-grid">` +
-          (f.pnl.map(row => {
-            const net = row.earn - row.exp;
+          (f.pnl.map(r => {
+            const net = r.earn - r.exp;
             return `<div class="pnl-card ${net>=0?'profit':''}">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-                <strong>${esc(row.d1)} → ${esc(row.d2)}</strong>
-                <span class="tag ${row.status==='DONE'?'tag-done':'tag-pending'}">${esc(row.status)}</span>
+                <strong>${esc(r.d1)} → ${esc(r.d2)}</strong>
+                <span class="badge ${r.status==='DONE'?'badge-done':'badge-pending'}">${esc(r.status)}</span>
               </div>
-              <div class="row"><span class="subtitle">Route</span><span>${esc(row.route)}</span></div>
-              <div class="row"><span class="subtitle">Earnings</span><strong class="green">${fmtINR(row.earn)}</strong></div>
-              <div class="row"><span class="subtitle">Expenses</span><strong class="red">${fmtINR(row.exp)}</strong></div>
-              <div class="row" style="border-top:1px solid #22365c;padding-top:6px;margin-top:6px">
-                <strong>Net P/L</strong><strong class="${net>=0?'green':'red'}">${fmtINR(net)}</strong>
+              <div class="pnl-row"><span class="brand-sub">Route</span><span>${esc(r.route)}</span></div>
+              <div class="pnl-row"><span class="brand-sub">Earnings</span><strong class="c-green">${fmtINR(r.earn)}</strong></div>
+              <div class="pnl-row"><span class="brand-sub">Expenses</span><strong class="c-red">${fmtINR(r.exp)}</strong></div>
+              <div class="pnl-row" style="border-top:1px solid var(--border);padding-top:6px;margin-top:6px">
+                <strong>Net P/L</strong><strong class="${net>=0?'c-green':'c-red'}">${fmtINR(net)}</strong>
               </div></div>`;
-          }).join('') || `<p>No round-trip data in selected dates range.</p>`) + `</div>`;
+          }).join('') || `<p>No round-trip data in selected date range.</p>`) + `</div>`;
       } else if (currentTab === 'seats') {
-        el.innerHTML = `<div class="section-head"><h3>Seats &amp; Agents (Full Detailed View)</h3><span class="tag tag-blue">${f.tickets.length} Records</span></div>
-          <div class="table-wrap"><table><thead><tr><th>Sr.</th><th>Date</th><th>Direction</th><th>Agent</th><th>Seat Numbers</th><th class="num">Seats</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>` +
-          (f.tickets.map((t, i) => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}"><td>${i+1}</td><td>${esc(t.date)}</td><td>${esc(t.direction)}</td><td><strong>${esc(t.agent)}</strong></td><td>${esc(t.seat_numbers)}</td><td class="num"><strong>${t.seats}</strong></td><td class="num">${fmtINR(t.amount)}</td><td><span class="tag ${t.status==='DONE'?'tag-done':'tag-pending'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</span></td></tr>`).join('') || `<tr><td colspan="8">No tickets in selected dates range.</td></tr>`) +
+        el.innerHTML = `<div class="panel-head"><h3>Seats &amp; Agents (Date-wise Status)</h3><span class="badge badge-sky">${f.tickets.length} Records</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Date</th><th>Agent</th><th>Seat Numbers</th><th class="num">Seats</th><th>Status</th></tr></thead><tbody>` +
+          (f.tickets.map(t => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}"><td>${esc(t.date)}</td><td><strong>${esc(t.agent)}</strong></td><td>${esc(t.seat_numbers)}</td><td class="num"><strong>${t.seats}</strong></td><td><span class="badge ${t.status==='DONE'?'badge-done':'badge-pending'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</span></td></tr>`).join('') || `<tr><td colspan="5">No tickets in selected date range.</td></tr>`) +
           `</tbody></table></div>`;
       } else if (currentTab === 'pending') {
         const pend = f.tickets.filter(t => t.status !== 'DONE');
-        el.innerHTML = `<div class="section-head"><h3 class="red">Pending Dates (Full Unpaid Details)</h3><span class="tag tag-pending">${pend.reduce((s,t)=>s+t.seats,0)} Seats Pending</span></div>
-          <div class="table-wrap"><table><thead><tr><th>Sr.</th><th>Date</th><th>Direction</th><th>Agent</th><th>Seat Numbers</th><th class="num">Seats</th><th class="num">Pending Amount</th><th>Status</th></tr></thead><tbody>` +
-          (pend.map((t, i) => `<tr class="row-pending"><td>${i+1}</td><td>${esc(t.date)}</td><td>${esc(t.direction)}</td><td><strong class="red">${esc(t.agent)}</strong></td><td>${esc(t.seat_numbers)}</td><td class="num red"><strong>${t.seats}</strong></td><td class="num red"><strong>${fmtINR(t.amount)}</strong></td><td><span class="tag tag-pending">PENDING</span></td></tr>`).join('') || `<tr><td colspan="8">No pending tickets in selected dates range.</td></tr>`) +
+        el.innerHTML = `<div class="panel-head"><h3 class="c-red">Pending Dates (Unpaid Tickets)</h3><span class="badge badge-pending">${pend.reduce((s,t)=>s+t.seats,0)} Seats Pending</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Date</th><th>Agent</th><th>Seat Numbers</th><th class="num">Seats</th><th>Status</th></tr></thead><tbody>` +
+          (pend.map(t => `<tr class="row-pending"><td>${esc(t.date)}</td><td><strong class="c-red">${esc(t.agent)}</strong></td><td>${esc(t.seat_numbers)}</td><td class="num c-red"><strong>${t.seats}</strong></td><td><span class="badge badge-pending">PENDING</span></td></tr>`).join('') || `<tr><td colspan="5">No pending tickets in selected date range.</td></tr>`) +
           `</tbody></table></div>`;
       } else {
         const done = f.tickets.filter(t => t.status === 'DONE');
-        el.innerHTML = `<div class="section-head"><h3 class="green">Received Dates (Full Paid Details)</h3><span class="tag tag-done">${done.reduce((s,t)=>s+t.seats,0)} Seats Received</span></div>
-          <div class="table-wrap"><table><thead><tr><th>Sr.</th><th>Date</th><th>Direction</th><th>Agent</th><th>Seat Numbers</th><th class="num">Seats</th><th class="num">Received Amount</th><th>Status</th></tr></thead><tbody>` +
-          (done.map((t, i) => `<tr class="row-done"><td>${i+1}</td><td>${esc(t.date)}</td><td>${esc(t.direction)}</td><td><strong class="green">${esc(t.agent)}</strong></td><td>${esc(t.seat_numbers)}</td><td class="num green"><strong>${t.seats}</strong></td><td class="num green"><strong>${fmtINR(t.amount)}</strong></td><td><span class="tag tag-done">RECEIVED</span></td></tr>`).join('') || `<tr><td colspan="8">No received tickets in selected dates range.</td></tr>`) +
+        el.innerHTML = `<div class="panel-head"><h3 class="c-green">Received Dates (Paid Tickets)</h3><span class="badge badge-done">${done.reduce((s,t)=>s+t.seats,0)} Seats Received</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Date</th><th>Agent</th><th>Seat Numbers</th><th class="num">Seats</th><th>Status</th></tr></thead><tbody>` +
+          (done.map(t => `<tr class="row-done"><td>${esc(t.date)}</td><td><strong class="c-green">${esc(t.agent)}</strong></td><td>${esc(t.seat_numbers)}</td><td class="num c-green"><strong>${t.seats}</strong></td><td><span class="badge badge-done">RECEIVED</span></td></tr>`).join('') || `<tr><td colspan="5">No received tickets in selected date range.</td></tr>`) +
           `</tbody></table></div>`;
       }
     }
-    function openDrawer(kind) {
+    function openDrawer(kind, filterKey) {
       const f = getFiltered();
       const titleEl = document.getElementById('drawerTitle');
-      const sumEl = document.getElementById('drawerSummary');
+      const statsEl = document.getElementById('drawerStats');
       const bodyEl = document.getElementById('drawerBody');
-
-      if (kind === 'seats_total') {
-        const grouped = groupByAgent(f.tickets);
-        titleEl.textContent = 'Total Tickets — Agent Wise All Total';
-        sumEl.innerHTML = `<div class="d-stat"><div class="lbl">Agents</div><div class="val blue">${grouped.length}</div></div><div class="d-stat"><div class="lbl">Total Seats</div><div class="val blue">${grouped.reduce((s,x)=>s+x.seats,0)}</div></div>`;
-        bodyEl.innerHTML = `<table><thead><tr><th>Sr.</th><th>Agent</th><th class="num">Entries</th><th class="num">Total Seats</th><th class="num">Total Value</th></tr></thead><tbody>` +
-          grouped.map((g, i) => `<tr><td>${i+1}</td><td><strong>${esc(g.agent)}</strong></td><td class="num">${g.entries}</td><td class="num blue"><strong>${g.seats}</strong></td><td class="num">${fmtINR(g.amount)}</td></tr>`).join('') + `</tbody></table>`;
-      } else if (kind === 'seats_received') {
-        const doneOnly = f.tickets.filter(t => t.status === 'DONE');
-        const grouped = groupByAgent(doneOnly);
-        titleEl.textContent = 'Received Tickets — Paid Agent Wise Only';
-        sumEl.innerHTML = `<div class="d-stat"><div class="lbl">Paid Agents</div><div class="val green">${grouped.length}</div></div><div class="d-stat"><div class="lbl">Received Seats</div><div class="val green">${grouped.reduce((s,x)=>s+x.seats,0)}</div></div><div class="d-stat"><div class="lbl">Received Payment</div><div class="val green">${fmtINR(grouped.reduce((s,x)=>s+x.amount,0))}</div></div>`;
-        bodyEl.innerHTML = `<table><thead><tr><th>Sr.</th><th>Agent</th><th class="num">Paid Seats</th><th class="num">Received Payment</th></tr></thead><tbody>` +
-          grouped.map((g, i) => `<tr class="row-done"><td>${i+1}</td><td><strong class="green">${esc(g.agent)}</strong></td><td class="num green"><strong>${g.seats}</strong></td><td class="num green"><strong>${fmtINR(g.amount)}</strong></td></tr>`).join('') + `</tbody></table>`;
-      } else if (kind === 'seats_pending') {
-        const pendOnly = f.tickets.filter(t => t.status !== 'DONE');
-        const grouped = groupByAgent(pendOnly);
-        titleEl.textContent = 'Pending Tickets — Unpaid Agent Wise Only';
-        sumEl.innerHTML = `<div class="d-stat"><div class="lbl">Pending Agents</div><div class="val red">${grouped.length}</div></div><div class="d-stat"><div class="lbl">Pending Seats</div><div class="val red">${grouped.reduce((s,x)=>s+x.seats,0)}</div></div><div class="d-stat"><div class="lbl">Pending Amount</div><div class="val red">${fmtINR(grouped.reduce((s,x)=>s+x.amount,0))}</div></div>`;
-        bodyEl.innerHTML = `<table><thead><tr><th>Sr.</th><th>Agent</th><th class="num">Pending Seats</th><th class="num">Pending Amount</th></tr></thead><tbody>` +
-          grouped.map((g, i) => `<tr class="row-pending"><td>${i+1}</td><td><strong class="red">${esc(g.agent)}</strong></td><td class="num red"><strong>${g.seats}</strong></td><td class="num red"><strong>${fmtINR(g.amount)}</strong></td></tr>`).join('') + `</tbody></table>`;
-      } else if (kind === 'earnings') {
+      const existingBar = document.getElementById('drawerFilterBar');
+      if (existingBar) existingBar.remove();
+      if (kind === 'earnings') {
+        const tot = f.earn.reduce((s,r)=>s+r.income,0);
         titleEl.textContent = 'Earnings Details';
-        sumEl.innerHTML = `<div class="d-stat"><div class="lbl">Total Earnings</div><div class="val green">${fmtINR(f.earn.reduce((s,r)=>s+r.income,0))}</div></div>`;
-        bodyEl.innerHTML = `<table><thead><tr><th>Sr.</th><th>Date</th><th>Direction</th><th class="num">Income</th></tr></thead><tbody>` +
-          f.earn.map((r,i) => `<tr class="row-done"><td>${i+1}</td><td>${esc(r.date)}</td><td>${esc(r.direction)}</td><td class="num green"><strong>${fmtINR(r.income)}</strong></td></tr>`).join('') + `</tbody></table>`;
+        statsEl.innerHTML = `<div class="d-card"><div class="lbl">Total Earnings</div><div class="val c-green">${fmtINR(tot)}</div></div><div class="d-card"><div class="lbl">Trips</div><div class="val c-sky">${f.earn.length}</div></div>`;
+        bodyEl.innerHTML = `<table><thead><tr><th>Date</th><th>Direction</th><th class="num">Income</th></tr></thead><tbody>` +
+          f.earn.map(r => `<tr class="row-done" onclick="openDrawer('earnings')"><td>${esc(r.date)}</td><td><span class="badge badge-sky">${esc(r.direction)}</span></td><td class="num c-green"><strong>${fmtINR(r.income)}</strong></td></tr>`).join('') + `</tbody></table>`;
       } else if (kind === 'expenses') {
+        const p = f.expPaid.reduce((s,r)=>s+r.amount,0), u = f.expUnpaid.reduce((s,r)=>s+r.amount,0);
         titleEl.textContent = 'Expenses (Paid + Unpaid)';
-        sumEl.innerHTML = `<div class="d-stat"><div class="lbl">Paid</div><div class="val green">${fmtINR(f.expPaid.reduce((s,r)=>s+r.amount,0))}</div></div><div class="d-stat"><div class="lbl">Unpaid</div><div class="val red">${fmtINR(f.expUnpaid.reduce((s,r)=>s+r.amount,0))}</div></div>`;
+        statsEl.innerHTML = `<div class="d-card"><div class="lbl">Paid</div><div class="val c-green">${fmtINR(p)}</div></div><div class="d-card"><div class="lbl">Unpaid / Udhari</div><div class="val c-red">${fmtINR(u)}</div></div>`;
         bodyEl.innerHTML = `<table><thead><tr><th>Date</th><th>Category</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>` +
-          f.expAll.map(r => `<tr class="${r.paid==='Yes'?'row-done':'row-pending'}"><td>${esc(r.date)}</td><td>${esc(r.category)}<div class="subtitle">${esc(r.remark)}</div></td><td class="num ${r.paid==='Yes'?'green':'red'}"><strong>${fmtINR(r.amount)}</strong></td><td><span class="tag ${r.paid==='Yes'?'tag-done':'tag-pending'}">${r.paid==='Yes'?'PAID':'UNPAID'}</span></td></tr>`).join('') + `</tbody></table>`;
+          f.expAll.map(r => `<tr class="${r.paid==='Yes'?'row-done':'row-pending'}" onclick="openDrawer('${r.paid==='Yes'?'paid':'udhari'}')"><td>${esc(r.date)}</td><td>${esc(r.category)}<div class="brand-sub">${esc(r.remark)}</div></td><td class="num ${r.paid==='Yes'?'c-green':'c-red'}"><strong>${fmtINR(r.amount)}</strong></td><td><span class="badge ${r.paid==='Yes'?'badge-done':'badge-pending'}">${r.paid==='Yes'?'PAID':'UNPAID'}</span></td></tr>`).join('') + `</tbody></table>`;
       } else if (kind === 'paid') {
-        titleEl.textContent = 'Paid Expenses (DONE / Yes Only)';
-        sumEl.innerHTML = `<div class="d-stat"><div class="lbl">Total Paid</div><div class="val green">${fmtINR(f.expPaid.reduce((s,r)=>s+r.amount,0))}</div></div>`;
+        const p = f.expPaid.reduce((s,r)=>s+r.amount,0);
+        titleEl.textContent = 'Paid Expenses (Only DONE / Yes)';
+        statsEl.innerHTML = `<div class="d-card"><div class="lbl">Total Paid</div><div class="val c-green">${fmtINR(p)}</div></div><div class="d-card"><div class="lbl">Entries</div><div class="val c-sky">${f.expPaid.length}</div></div>`;
         bodyEl.innerHTML = `<table><thead><tr><th>Date</th><th>Category</th><th>Vendor</th><th class="num">Amount</th></tr></thead><tbody>` +
-          f.expPaid.map(r => `<tr class="row-done"><td>${esc(r.date)}</td><td>${esc(r.category)}</td><td>${esc(r.vendor)}</td><td class="num green"><strong>${fmtINR(r.amount)}</strong></td></tr>`).join('') + `</tbody></table>`;
+          f.expPaid.map(r => `<tr class="row-done"><td>${esc(r.date)}</td><td>${esc(r.category)}<div class="brand-sub">${esc(r.remark)}</div></td><td>${esc(r.vendor)}</td><td class="num c-green"><strong>${fmtINR(r.amount)}</strong></td></tr>`).join('') + `</tbody></table>`;
       } else if (kind === 'udhari') {
+        const u = f.expUnpaid.reduce((s,r)=>s+r.amount,0);
         titleEl.textContent = 'Udhari / Unpaid Expenses';
-        sumEl.innerHTML = `<div class="d-stat"><div class="lbl">Total Udhari</div><div class="val red">${fmtINR(f.expUnpaid.reduce((s,r)=>s+r.amount,0))}</div></div>`;
+        statsEl.innerHTML = `<div class="d-card"><div class="lbl">Total Unpaid</div><div class="val c-red">${fmtINR(u)}</div></div><div class="d-card"><div class="lbl">Entries</div><div class="val c-amber">${f.expUnpaid.length}</div></div>`;
         bodyEl.innerHTML = `<table><thead><tr><th>Date</th><th>Category</th><th>Remark</th><th class="num">Amount</th></tr></thead><tbody>` +
-          f.expUnpaid.map(r => `<tr class="row-pending"><td>${esc(r.date)}</td><td>${esc(r.category)}</td><td>${esc(r.remark)}</td><td class="num red"><strong>${fmtINR(r.amount)}</strong></td></tr>`).join('') + `</tbody></table>`;
+          f.expUnpaid.map(r => `<tr class="row-pending"><td>${esc(r.date)}</td><td>${esc(r.category)}<div class="brand-sub">${esc(r.vendor)}</div></td><td>${esc(r.remark)}</td><td class="num c-red"><strong>${fmtINR(r.amount)}</strong></td></tr>`).join('') + `</tbody></table>`;
       } else if (kind === 'pnl') {
         const e = f.pnl.reduce((s,r)=>s+r.earn,0), x = f.pnl.reduce((s,r)=>s+r.exp,0);
         titleEl.textContent = '2-Day Round-Trip Profit / Loss';
-        sumEl.innerHTML = `<div class="d-stat"><div class="lbl">Net P/L</div><div class="val ${e-x>=0?'green':'red'}">${fmtINR(e-x)}</div></div>`;
+        statsEl.innerHTML = `<div class="d-card"><div class="lbl">Earnings</div><div class="val c-green">${fmtINR(e)}</div></div><div class="d-card"><div class="lbl">Expenses</div><div class="val c-red">${fmtINR(x)}</div></div><div class="d-card"><div class="lbl">Net</div><div class="val ${e-x>=0?'c-green':'c-red'}">${fmtINR(e-x)}</div></div>`;
         bodyEl.innerHTML = `<table><thead><tr><th>Dates</th><th class="num">Earn</th><th class="num">Exp</th><th class="num">Net</th></tr></thead><tbody>` +
-          f.pnl.map(r => `<tr class="${r.earn>=r.exp?'row-done':'row-pending'}"><td>${esc(r.d1)} → ${esc(r.d2)}</td><td class="num green">${fmtINR(r.earn)}</td><td class="num red">${fmtINR(r.exp)}</td><td class="num ${r.earn>=r.exp?'green':'red'}"><strong>${fmtINR(r.earn-r.exp)}</strong></td></tr>`).join('') + `</tbody></table>`;
+          f.pnl.map(r => `<tr class="${r.earn>=r.exp?'row-done':'row-pending'}"><td>${esc(r.d1)} → ${esc(r.d2)}</td><td class="num c-green">${fmtINR(r.earn)}</td><td class="num c-red">${fmtINR(r.exp)}</td><td class="num ${r.earn>=r.exp?'c-green':'c-red'}"><strong>${fmtINR(r.earn-r.exp)}</strong></td></tr>`).join('') + `</tbody></table>`;
+      } else if (kind === 'agents') {
+        const map = new Map();
+        f.tickets.forEach(t => {
+          const cur = map.get(t.agent) || { agent: t.agent, total: 0, done: 0, pend: 0, amt: 0 };
+          cur.total += t.seats;
+          cur.amt += Number(t.amount || 0);
+          if (t.status === 'DONE') cur.done += t.seats; else cur.pend += t.seats;
+          map.set(t.agent, cur);
+        });
+        const rows = Array.from(map.values()).sort((a,b) => b.total - a.total);
+        titleEl.textContent = 'Agents Summary (Tap row for tickets)';
+        statsEl.innerHTML = `<div class="d-card"><div class="lbl">Agents</div><div class="val c-sky">${rows.length}</div></div><div class="d-card"><div class="lbl">Total Seats</div><div class="val c-amber">${rows.reduce((s,r)=>s+r.total,0)}</div></div>`;
+        bodyEl.innerHTML = `<table><thead><tr><th>Agent</th><th class="num">Total</th><th class="num">Received</th><th class="num">Pending</th><th class="num">Amount</th></tr></thead><tbody>` +
+          rows.map(r => `<tr class="${r.pend===0?'row-done':'row-pending'}" onclick="openDrawer('seats', ${JSON.stringify(r.agent)})"><td><strong>${esc(r.agent)}</strong></td><td class="num">${r.total}</td><td class="num c-green">${r.done}</td><td class="num c-red">${r.pend}</td><td class="num">${fmtINR(r.amt)}</td></tr>`).join('') + `</tbody></table>`;
       } else {
-        const grouped = groupByAgent(f.tickets);
-        titleEl.textContent = 'Agents Summary';
-        sumEl.innerHTML = `<div class="d-stat"><div class="lbl">Total Agents</div><div class="val blue">${grouped.length}</div></div>`;
-        bodyEl.innerHTML = `<table><thead><tr><th>Agent</th><th class="num">Seats</th><th class="num">Amount</th></tr></thead><tbody>` +
-          grouped.map(g => `<tr><td><strong>${esc(g.agent)}</strong></td><td class="num">${g.seats}</td><td class="num">${fmtINR(g.amount)}</td></tr>`).join('') + `</tbody></table>`;
+        const list = filterKey ? f.tickets.filter(t => t.agent === filterKey || t.status === filterKey) : f.tickets;
+        const done = list.filter(t=>t.status==='DONE').reduce((s,t)=>s+t.seats,0);
+        const pend = list.filter(t=>t.status!=='DONE').reduce((s,t)=>s+t.seats,0);
+        titleEl.textContent = filterKey ? ('Seats & Tickets · ' + filterKey) : 'Seats & Agent Ticket Status';
+        statsEl.innerHTML = `<div class="d-card"><div class="lbl">Total</div><div class="val c-sky">${done+pend}</div></div><div class="d-card"><div class="lbl">Received</div><div class="val c-green">${done}</div></div><div class="d-card"><div class="lbl">Pending</div><div class="val c-red">${pend}</div></div>`;
+        const bar = document.createElement('div');
+        bar.id = 'drawerFilterBar';
+        bar.className = 'drawer-filter';
+        bar.innerHTML = `<button type="button" class="${!filterKey?'active':''}" onclick="openDrawer('seats')">All</button>
+          <button type="button" class="${filterKey==='DONE'?'active':''}" onclick="openDrawer('seats','DONE')">Received</button>
+          <button type="button" class="${filterKey==='PENDING'?'active':''}" onclick="openDrawer('seats','PENDING')">Pending</button>`;
+        statsEl.parentNode.insertBefore(bar, bodyEl);
+        bodyEl.innerHTML = `<table><thead><tr><th>Date</th><th>Agent</th><th>Seats</th><th class="num">Count</th><th>Status</th></tr></thead><tbody>` +
+          list.map(t => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}"><td>${esc(t.date)}</td><td><strong>${esc(t.agent)}</strong></td><td>${esc(t.seat_numbers)}</td><td class="num"><strong>${t.seats}</strong></td><td><span class="badge ${t.status==='DONE'?'badge-done':'badge-pending'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</span></td></tr>`).join('') + `</tbody></table>`;
       }
       document.getElementById('drawerBackdrop').classList.add('open');
     }
@@ -499,26 +583,26 @@
       const doneSeats = f.tickets.filter(t=>t.status==='DONE').reduce((s,t)=>s+t.seats,0);
       const pendSeats = f.tickets.filter(t=>t.status!=='DONE').reduce((s,t)=>s+t.seats,0);
 
-      const hero = `<div class="p-hero"><div style="font-size:20px;font-weight:900">Potiyavala Travels — Owner Financial Report</div>
-        <div style="font-size:12px;opacity:.92;margin-top:4px">Showing selected dates range: <strong>${esc(from)}</strong> to <strong>${esc(to)}</strong> · Updated: ${esc(DATA.last_updated)}</div></div>`;
+      const banner = `<div class="p-banner"><div style="font-size:20px;font-weight:900">Potiyavala Travels — Executive Financial Report</div>
+        <div style="font-size:12px;opacity:.92;margin-top:4px">Date Range: <strong>${esc(from)}</strong> to <strong>${esc(to)}</strong> · Updated: ${esc(DATA.last_updated)}</div></div>`;
       const kpis = `<div class="p-kpis">
         <div class="p-kpi g"><div style="font-size:10px;text-transform:uppercase;color:#166534;font-weight:700">Earnings</div><div style="font-size:18px;font-weight:900;color:#15803d">${fmtINR(earnSum)}</div></div>
-        <div class="p-kpi r"><div style="font-size:10px;text-transform:uppercase;color:#991b1b;font-weight:700">Expenses</div><div style="font-size:18px;font-weight:900;color:#b91c1c">${fmtINR(expSum)}</div></div>
+        <div class="p-kpi r"><div style="font-size:10px;text-transform:uppercase;color:#991b1b;font-weight:700">Expenses (Paid + Unpaid)</div><div style="font-size:18px;font-weight:900;color:#b91c1c">${fmtINR(expSum)}</div></div>
         <div class="p-kpi ${earnSum-expSum>=0?'g':'r'}"><div style="font-size:10px;text-transform:uppercase;font-weight:700">Profit / Loss</div><div style="font-size:18px;font-weight:900">${fmtINR(earnSum-expSum)}</div></div>
         <div class="p-kpi g"><div style="font-size:10px;text-transform:uppercase;color:#166534;font-weight:700">Paid Expenses</div><div style="font-size:16px;font-weight:800;color:#15803d">${fmtINR(paidSum)}</div></div>
         <div class="p-kpi r"><div style="font-size:10px;text-transform:uppercase;color:#991b1b;font-weight:700">Udhari / Unpaid</div><div style="font-size:16px;font-weight:800;color:#b91c1c">${fmtINR(unpaidSum)}</div></div>
-        <div class="p-kpi a"><div style="font-size:10px;text-transform:uppercase;color:#92400e;font-weight:700">Seats (Tot / Rec / Pend)</div><div style="font-size:16px;font-weight:800">${doneSeats+pendSeats} / ${doneSeats} / ${pendSeats}</div></div>
+        <div class="p-kpi a"><div style="font-size:10px;text-transform:uppercase;color:#92400e;font-weight:700">Seats (Total / Rec / Pend)</div><div style="font-size:16px;font-weight:800">${doneSeats+pendSeats} / ${doneSeats} / ${pendSeats}</div></div>
       </div>`;
-      const expBox = `<div class="p-box"><div class="p-title">Expenses &amp; Udhari</div><table class="p-table"><thead><tr><th>Sr.</th><th>Date</th><th>Direction</th><th>Category</th><th>Vendor</th><th>Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
-        f.expAll.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.date)}</td><td>${esc(r.direction)}</td><td>${esc(r.category)}</td><td>${esc(r.vendor)}</td><td>${fmtINR(r.amount)}</td><td class="${r.paid==='Yes'?'p-done':'p-pend'}">${r.paid==='Yes'?'PAID':'UNPAID'}</td><td>${esc(r.remark)}</td></tr>`).join('') + `</tbody></table></div>`;
+      const expBox = `<div class="p-box"><div class="p-title">Expenses &amp; Udhari (Paid = Green, Unpaid = Red)</div><table class="p-table"><thead><tr><th>Date</th><th>Category</th><th>Vendor</th><th>Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
+        f.expAll.map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.category)}</td><td>${esc(r.vendor)}</td><td>${fmtINR(r.amount)}</td><td class="${r.paid==='Yes'?'p-done':'p-pend'}">${r.paid==='Yes'?'PAID':'UNPAID'}</td><td>${esc(r.remark)}</td></tr>`).join('') + `</tbody></table></div>`;
       const pnlBox = `<div class="p-box"><div class="p-title">2-Day Round-Trip Profit / Loss</div><table class="p-table"><thead><tr><th>Dates</th><th>Route</th><th>Earnings</th><th>Expenses</th><th>Net P/L</th></tr></thead><tbody>` +
-        f.pnl.map(r=>`<tr><td>${esc(r.d1)} → ${esc(r.d2)}</td><td>${esc(r.route)}</td><td>${fmtINR(r.earn)}</td><td>${fmtINR(r.exp)}</td><td class="${r.earn>=r.exp?'p-done':'p-pend'}">${fmtINR(r.earn-r.exp)}</td></tr>`).join('') + `</tbody></table></div>`;
-      const seatBox = `<div class="p-box"><div class="p-title">Seats &amp; Agents</div><table class="p-table"><thead><tr><th>Sr.</th><th>Date</th><th>Direction</th><th>Agent</th><th>Seat Numbers</th><th>Seats</th><th>Amount</th><th>Status</th></tr></thead><tbody>` +
-        f.tickets.map((t,i)=>`<tr><td>${i+1}</td><td>${esc(t.date)}</td><td>${esc(t.direction)}</td><td>${esc(t.agent)}</td><td>${esc(t.seat_numbers)}</td><td>${t.seats}</td><td>${fmtINR(t.amount)}</td><td class="${t.status==='DONE'?'p-done':'p-pend'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</td></tr>`).join('') + `</tbody></table></div>`;
-      const pendBox = `<div class="p-box"><div class="p-title">Pending Dates</div><table class="p-table"><thead><tr><th>Sr.</th><th>Date</th><th>Direction</th><th>Agent</th><th>Seat Numbers</th><th>Seats</th><th>Amount</th></tr></thead><tbody>` +
-        f.tickets.filter(t=>t.status!=='DONE').map((t,i)=>`<tr class="p-pend"><td>${i+1}</td><td>${esc(t.date)}</td><td>${esc(t.direction)}</td><td>${esc(t.agent)}</td><td>${esc(t.seat_numbers)}</td><td>${t.seats}</td><td>${fmtINR(t.amount)}</td></tr>`).join('') + `</tbody></table></div>`;
-      const recBox = `<div class="p-box"><div class="p-title">Received Dates</div><table class="p-table"><thead><tr><th>Sr.</th><th>Date</th><th>Direction</th><th>Agent</th><th>Seat Numbers</th><th>Seats</th><th>Amount</th></tr></thead><tbody>` +
-        f.tickets.filter(t=>t.status==='DONE').map((t,i)=>`<tr class="p-done"><td>${i+1}</td><td>${esc(t.date)}</td><td>${esc(t.direction)}</td><td>${esc(t.agent)}</td><td>${esc(t.seat_numbers)}</td><td>${t.seats}</td><td>${fmtINR(t.amount)}</td></tr>`).join('') + `</tbody></table></div>`;
+        f.pnl.map(r => `<tr><td>${esc(r.d1)} → ${esc(r.d2)}</td><td>${esc(r.route)}</td><td>${fmtINR(r.earn)}</td><td>${fmtINR(r.exp)}</td><td class="${r.earn>=r.exp?'p-done':'p-pend'}">${fmtINR(r.earn-r.exp)}</td></tr>`).join('') + `</tbody></table></div>`;
+      const seatBox = `<div class="p-box"><div class="p-title">Seats &amp; Agents (Date-wise)</div><table class="p-table"><thead><tr><th>Date</th><th>Agent</th><th>Seat Numbers</th><th>Count</th><th>Status</th></tr></thead><tbody>` +
+        f.tickets.map(t => `<tr><td>${esc(t.date)}</td><td>${esc(t.agent)}</td><td>${esc(t.seat_numbers)}</td><td>${t.seats}</td><td class="${t.status==='DONE'?'p-done':'p-pend'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</td></tr>`).join('') + `</tbody></table></div>`;
+      const pendBox = `<div class="p-box"><div class="p-title">Pending Dates (Unpaid)</div><table class="p-table"><thead><tr><th>Date</th><th>Agent</th><th>Seat Numbers</th><th>Count</th></tr></thead><tbody>` +
+        f.tickets.filter(t=>t.status!=='DONE').map(t => `<tr class="p-pend"><td>${esc(t.date)}</td><td>${esc(t.agent)}</td><td>${esc(t.seat_numbers)}</td><td>${t.seats}</td></tr>`).join('') + `</tbody></table></div>`;
+      const recBox = `<div class="p-box"><div class="p-title">Received Dates (Paid)</div><table class="p-table"><thead><tr><th>Date</th><th>Agent</th><th>Seat Numbers</th><th>Count</th></tr></thead><tbody>` +
+        f.tickets.filter(t=>t.status==='DONE').map(t => `<tr class="p-done"><td>${esc(t.date)}</td><td>${esc(t.agent)}</td><td>${esc(t.seat_numbers)}</td><td>${t.seats}</td></tr>`).join('') + `</tbody></table></div>`;
 
       let body = '';
       if (section === 'overview') body = kpis;
@@ -528,7 +612,7 @@
       else if (section === 'pending_dates') body = pendBox;
       else if (section === 'received_dates') body = recBox;
       else body = kpis + expBox + pnlBox + '<div class="p-break"></div>' + seatBox + pendBox + recBox;
-      document.getElementById('printSheet').innerHTML = hero + body;
+      document.getElementById('printSheet').innerHTML = banner + body;
     }
 
     renderAll();
