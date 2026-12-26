@@ -7,94 +7,117 @@
   <title>Potiyavala Travels — Owner Dashboard</title>
   <style>
     :root {
-      --bg: #070d19;
-      --panel: #0e182d;
-      --panel-2: #12203b;
-      --border: #203255;
-      --text: #eef4ff;
-      --muted: #93a7c8;
-      --accent: #f59e0b;
-      --green: #22c55e;
-      --red: #ef4444;
-      --blue: #38bdf8;
+      --bg: #050b16; --panel: #0d172a; --panel-2: #12203b; --border: #22365c;
+      --text: #f1f5f9; --muted: #94a3b8; --amber: #f59e0b;
+      --green: #22c55e; --green-bg: rgba(34,197,94,0.15);
+      --red: #ef4444; --red-bg: rgba(239,68,68,0.15);
+      --blue: #38bdf8; --blue-bg: rgba(56,189,248,0.14);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(245,158,11,0.22); }
     html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 14px; }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 14px; }
     .topbar {
       display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
+      background: linear-gradient(135deg, #0d172a, #10203d); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px 16px;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .logo {
-      width: 42px; height: 42px; border-radius: 11px; background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: #0b1120; font-weight: 800; display: grid; place-items: center; font-size: 16px;
+      width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #09101d; font-weight: 900; display: grid; place-items: center; font-size: 16px;
     }
-    .title { font-size: 18px; font-weight: 700; line-height: 1.2; }
+    .title { font-size: 19px; font-weight: 800; line-height: 1.2; }
     .subtitle { font-size: 12px; color: var(--muted); }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .pill {
-      background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
-      padding: 6px 10px; border-radius: 999px; font-size: 12px;
-    }
-    button, select, input {
-      font: inherit; color: var(--text); background: var(--panel-2);
-      border: 1px solid var(--border); border-radius: 9px; padding: 8px 12px; cursor: pointer;
-    }
-    button.primary { background: var(--accent); color: #09101d; font-weight: 700; border-color: var(--accent); }
-    button.active { background: var(--accent); color: #09101d; font-weight: 700; border-color: var(--accent); }
+    .pill { background: var(--blue-bg); border: 1px solid rgba(56,189,248,0.35); color: #bae6fd; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    button, select, input { font: inherit; color: var(--text); background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+    button:hover { border-color: var(--amber); }
+    button.primary, button.active { background: linear-gradient(135deg, #f59e0b, #d97706); color: #08101c; font-weight: 800; border-color: #f59e0b; }
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-    .notice {
-      display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center;
-      background: #141c2e; border: 1px solid #354a73; border-radius: 10px; padding: 9px 12px; font-size: 13px; color: #dbeafe;
+    .filter-bar {
+      display: grid; grid-template-columns: 165px 165px 1fr auto; gap: 10px; align-items: end;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 12px;
     }
-    .badge { background: #1e293b; color: #fbbf24; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
-    .search-row { display: grid; grid-template-columns: 1fr 220px; gap: 10px; margin: 12px 0; }
+    .range-banner {
+      margin: 8px 0 12px; padding: 10px 14px; border-radius: 12px;
+      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.4);
+      color: #e0f2fe; font-size: 13px; font-weight: 700; width: 100%;
+    }
+    .field label { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
+    .field input, .field select { width: 100%; }
     .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .kpi {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 15px; padding: 15px;
+      text-align: left; position: relative; overflow: hidden; transition: transform .12s ease, border-color .12s ease;
+    }
+    .kpi::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--blue); }
+    .kpi.k-green::before { background: var(--green); }
+    .kpi.k-red::before { background: var(--red); }
+    .kpi.k-amber::before { background: var(--amber); }
+    .kpi:hover { border-color: var(--amber); transform: translateY(-2px); }
+    .kpi-label { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
+    .kpi-val { font-size: 28px; font-weight: 900; margin: 6px 0 4px; }
+    .kpi-hint { font-size: 12px; color: var(--muted); }
+    .seat-split { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .seat-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 15px; padding: 16px;
       text-align: left; transition: transform .12s ease, border-color .12s ease;
     }
-    .kpi:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .kpi-label { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-    .kpi-val { font-size: 28px; font-weight: 800; margin: 6px 0 4px; }
-    .kpi-hint { font-size: 12px; color: var(--muted); }
-    .green { color: var(--green); }
-    .red { color: var(--red); }
-    .amber { color: var(--accent); }
-    .section { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-top: 14px; }
-    .section h3 { margin: 0 0 10px; font-size: 16px; }
+    .seat-card.tot { border-top: 4px solid var(--blue); }
+    .seat-card.done { border-top: 4px solid var(--green); background: linear-gradient(180deg, rgba(34,197,94,0.08), var(--panel)); }
+    .seat-card.pend { border-top: 4px solid var(--red); background: linear-gradient(180deg, rgba(239,68,68,0.09), var(--panel)); }
+    .seat-card:hover { transform: translateY(-2px); border-color: var(--amber); }
+    .green { color: var(--green); } .red { color: var(--red); } .amber { color: var(--amber); } .blue { color: var(--blue); }
+    .tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+    .tag-done { background: var(--green-bg); color: #86efac; border: 1px solid rgba(34,197,94,0.45); }
+    .tag-pending { background: var(--red-bg); color: #fca5a5; border: 1px solid rgba(239,68,68,0.45); }
+    .tag-blue { background: var(--blue-bg); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); }
+    .section { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 15px; margin-top: 14px; }
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .section h3 { margin: 0; font-size: 16px; }
+    .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+    th, td { padding: 10px; border-bottom: 1px solid rgba(34,54,92,0.7); text-align: left; white-space: nowrap; }
+    th { color: #93c5fd; font-size: 11px; text-transform: uppercase; background: rgba(18,32,59,0.85); }
+    tr.row-done td { background: rgba(34,197,94,0.06); }
+    tr.row-pending td { background: rgba(239,68,68,0.07); }
     td.num, th.num { text-align: right; }
-    .print-box {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; margin-top: 10px;
-    }
-    .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; font-weight: 700; }
-    .field input, .field select { width: 100%; }
-    .drawer-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none; justify-content: flex-end; z-index: 999;
-    }
+    .pnl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+    .pnl-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; border-top: 4px solid var(--red); }
+    .pnl-card.profit { border-top-color: var(--green); }
+    .pnl-card .row { display: flex; justify-content: space-between; font-size: 13px; margin: 5px 0; }
+    .print-box { display: grid; grid-template-columns: 165px 165px 1fr 180px; gap: 10px; align-items: end; margin-top: 10px; }
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none; justify-content: flex-end; z-index: 999; }
     .drawer-backdrop.open { display: flex; }
-    .drawer {
-      width: min(560px, 100vw); height: 100%; background: var(--panel); border-left: 1px solid var(--border);
-      padding: 16px; overflow: auto;
-    }
-    .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .print-sheet { display: none; background: #fff; color: #111827; padding: 20px; }
-    @media (max-width: 820px) {
-      .kpi-grid { grid-template-columns: 1fr; }
-      .search-row { grid-template-columns: 1fr; }
-      .print-box { grid-template-columns: 1fr 1fr; }
+    .drawer { width: min(650px, 100vw); height: 100%; background: linear-gradient(180deg, #0d172a, #091224); border-left: 2px solid var(--amber); padding: 18px; overflow: auto; }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .drawer-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .d-stat { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    .d-stat .lbl { font-size: 10px; text-transform: uppercase; color: var(--muted); font-weight: 800; }
+    .d-stat .val { font-size: 18px; font-weight: 900; margin-top: 4px; }
+    .print-sheet { display: none; }
+    @media (max-width: 860px) {
+      .kpi-grid, .seat-split { grid-template-columns: 1fr; }
+      .filter-bar, .print-box { grid-template-columns: 1fr 1fr; }
     }
     @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
       body > *:not(#printSheet) { display: none !important; }
-      #printSheet { display: block !important; background: #fff !important; color: #000 !important; }
-      .p-box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-bottom: 14px; }
-      .p-title { margin: 0 0 8px; font-size: 16px; }
-      .p-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-      .p-table th, .p-table td { border: 1px solid #cbd5e1; padding: 6px 8px; color: #000; }
+      #printSheet { display: block !important; padding: 16px; }
+      .p-hero { background: linear-gradient(135deg, #0f172a, #1e3a8a) !important; color: #fff !important; padding: 16px 18px; border-radius: 12px; margin-bottom: 14px; }
+      .p-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+      .p-kpi { border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; background: #f8fafc !important; }
+      .p-kpi.g { border-left: 5px solid #16a34a !important; background: #f0fdf4 !important; }
+      .p-kpi.r { border-left: 5px solid #dc2626 !important; background: #fef2f2 !important; }
+      .p-kpi.a { border-left: 5px solid #d97706 !important; background: #fffbeb !important; }
+      .p-box { border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; margin-bottom: 14px; page-break-inside: avoid; }
+      .p-title { margin: 0 0 8px; font-size: 14px; font-weight: 800; color: #0f172a; border-bottom: 2px solid #f59e0b; padding-bottom: 4px; }
+      .p-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+      .p-table th { background: #1e293b !important; color: #fff !important; padding: 6px 8px; text-align: left; }
+      .p-table td { border: 1px solid #cbd5e1; padding: 6px 8px; color: #0f172a; }
+      .p-done { background: #dcfce7 !important; color: #166534 !important; font-weight: 700; }
+      .p-pend { background: #fee2e2 !important; color: #991b1b !important; font-weight: 700; }
       .p-break { page-break-after: always; }
     }
   </style>
@@ -110,10 +133,9 @@
         </div>
       </div>
       <div class="controls">
-        <span class="pill" id="uiUpdated">Updated: 27-Dec-2026 02:18 AM IST</span>
+        <span class="pill" id="uiUpdated">Updated: 27-Dec-2026 03:03 AM IST</span>
         <button type="button" id="btnEn" class="active" onclick="setLang('en')">EN</button>
         <button type="button" id="btnHi" onclick="setLang('hi')">हिंदी</button>
-        <button type="button" id="btnPreview" onclick="openDrawer('preview')">Preview JSON / CSV</button>
       </div>
     </header>
 
@@ -126,81 +148,109 @@
       <button type="button" data-tab="received" onclick="switchTab('received')">Received Dates</button>
     </nav>
 
-    <div class="notice">
-      <span id="uiNote">Note: Data will change once pending items are cleared. (नोट: पेंडिंग क्लियर होने के बाद डेटा बदल जाएगा)</span>
-      <span class="badge">Ready</span>
-    </div>
+    <section class="filter-bar">
+      <div class="field">
+        <label for="globalFrom">From Date</label>
+        <input type="date" id="globalFrom" value="2026-12-16" onchange="syncDatesAndRender('global')" />
+      </div>
+      <div class="field">
+        <label for="globalTo">To Date</label>
+        <input type="date" id="globalTo" value="2026-12-26" onchange="syncDatesAndRender('global')" />
+      </div>
+      <div class="field">
+        <label for="searchInput">Quick Search (optional)</label>
+        <input type="search" id="searchInput" placeholder="Agent, vendor, category, seat no..." oninput="renderAll()" />
+      </div>
+      <div class="field">
+        <button type="button" onclick="resetDateFilter()">All Dates</button>
+      </div>
+    </section>
 
-    <div class="search-row">
-      <input type="search" id="searchInput" placeholder="Search date, trip, agent, seat no, category, vendor..." oninput="renderActiveTab()" />
-      <select id="statusFilter" onchange="renderActiveTab()">
-        <option value="ALL">All Status</option>
-        <option value="DONE">DONE / Paid</option>
-        <option value="PENDING">PENDING / Udhari</option>
-      </select>
-    </div>
+    <div class="range-banner" id="rangeBanner">Showing selected dates range: 2026-12-16 to 2026-12-26</div>
 
-    <section class="kpi-grid" id="kpiGrid">
-      <button type="button" class="kpi" onclick="openDrawer('earnings')">
+    <section class="kpi-grid">
+      <button type="button" class="kpi k-green" onclick="openDrawer('earnings')">
         <div class="kpi-label">Earnings</div>
-        <div class="kpi-val green" id="kpiEarnings">₹1,19,360.00</div>
-        <div class="kpi-hint">Date, trip direction &amp; total income</div>
+        <div class="kpi-val green" id="kpiEarnings">₹0.00</div>
+        <div class="kpi-hint">Date &amp; trip direction income</div>
       </button>
-      <button type="button" class="kpi" onclick="openDrawer('expenses')">
-        <div class="kpi-label">Expenses</div>
-        <div class="kpi-val red" id="kpiExpenses">₹2,12,071.77</div>
-        <div class="kpi-hint">Paid + Unpaid (incl. Road Tax &amp; Insurance)</div>
+      <button type="button" class="kpi k-red" onclick="openDrawer('expenses')">
+        <div class="kpi-label">Expenses (Paid + Unpaid)</div>
+        <div class="kpi-val red" id="kpiExpenses">₹0.00</div>
+        <div class="kpi-hint">Both settled &amp; udhari highlighted</div>
       </button>
-      <button type="button" class="kpi" onclick="openDrawer('pnl')">
-        <div class="kpi-label">Profit / Loss</div>
-        <div class="kpi-val red" id="kpiPnl">-₹92,711.77</div>
-        <div class="kpi-hint">2-Day Round-Trip income vs expenses</div>
+      <button type="button" class="kpi k-amber" id="kpiPnlCard" onclick="openDrawer('pnl')">
+        <div class="kpi-label">Profit / Loss (2-Day)</div>
+        <div class="kpi-val" id="kpiPnl">₹0.00</div>
+        <div class="kpi-hint">Round-trip earnings vs expenses</div>
       </button>
-      <button type="button" class="kpi" onclick="openDrawer('paid')">
+      <button type="button" class="kpi k-green" onclick="openDrawer('paid')">
         <div class="kpi-label">Paid Expenses</div>
-        <div class="kpi-val green" id="kpiPaid">₹67,061.85</div>
-        <div class="kpi-hint">Settled expense entries</div>
+        <div class="kpi-val green" id="kpiPaid">₹0.00</div>
+        <div class="kpi-hint">Only DONE / Yes entries with date</div>
       </button>
-      <button type="button" class="kpi" onclick="openDrawer('udhari')">
+      <button type="button" class="kpi k-red" onclick="openDrawer('udhari')">
         <div class="kpi-label">Udhari / Unpaid</div>
-        <div class="kpi-val amber" id="kpiUdhari">₹1,45,009.92</div>
-        <div class="kpi-hint">Pending vendor / fuel payables</div>
+        <div class="kpi-val red" id="kpiUdhari">₹0.00</div>
+        <div class="kpi-hint">Only unpaid entries with remark</div>
       </button>
-      <button type="button" class="kpi" onclick="openDrawer('seats')">
-        <div class="kpi-label">Total Seats (219)</div>
-        <div class="kpi-val" id="kpiSeats">150 / 69</div>
-        <div class="kpi-hint">Done (150) · Pending (69)</div>
+      <button type="button" class="kpi" onclick="openDrawer('agents_all')">
+        <div class="kpi-label">Agents Summary</div>
+        <div class="kpi-val blue" style="font-size:22px" id="kpiAgentsCount">0 Agents</div>
+        <div class="kpi-hint">Click for agent-wise ticket totals</div>
+      </button>
+    </section>
+
+    <section class="seat-split">
+      <button type="button" class="seat-card tot" id="btnSeatTotal" onclick="openDrawer('seats_total')">
+        <div class="kpi-label">Total Tickets (Agent Wise)</div>
+        <div class="kpi-val blue" id="seatTotal">0</div>
+        <div class="kpi-hint">All booked tickets by agent (no received/pending mix)</div>
+      </button>
+      <button type="button" class="seat-card done" id="btnSeatReceived" onclick="openDrawer('seats_received')">
+        <div class="kpi-label">Received Tickets (Paid Only)</div>
+        <div class="kpi-val green" id="seatDone">0</div>
+        <div class="kpi-hint">Only agents whose payment is received</div>
+      </button>
+      <button type="button" class="seat-card pend" id="btnSeatPending" onclick="openDrawer('seats_pending')">
+        <div class="kpi-label">Pending Tickets (Unpaid Only)</div>
+        <div class="kpi-val red" id="seatPending">0</div>
+        <div class="kpi-hint">Only agents whose payment is pending</div>
       </button>
     </section>
 
     <section class="section" id="mainView"></section>
 
-    <section class="section" id="printSectionCard">
-      <h3 id="printTitle">Print Report</h3>
-      <div class="subtitle" id="printDesc">Select From &amp; To dates for a clean white-background PDF report.</div>
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h3 id="printTitle">Colourful PDF Report</h3>
+          <div class="subtitle" id="printDesc">Generates a detailed, colour-coded PDF using your selected date range.</div>
+        </div>
+      </div>
       <div class="print-box">
         <div class="field">
-          <label for="fromDate" id="lblFrom">From Date</label>
-          <input type="date" id="fromDate" value="2026-12-16" />
+          <label for="fromDate">From Date</label>
+          <input type="date" id="fromDate" value="2026-12-16" onchange="syncDatesAndRender('print')" />
         </div>
         <div class="field">
-          <label for="toDate" id="lblTo">To Date</label>
-          <input type="date" id="toDate" value="2026-12-26" />
+          <label for="toDate">To Date</label>
+          <input type="date" id="toDate" value="2026-12-26" onchange="syncDatesAndRender('print')" />
         </div>
         <div class="field">
-          <label for="reportSectionSelect" id="lblSection">Report Section</label>
+          <label for="reportSectionSelect">Report Section</label>
           <select id="reportSectionSelect">
+            <option value="all">All Data (Full Colour Report)</option>
             <option value="overview">Overview</option>
             <option value="expenses_udhari">Expenses &amp; Udhari</option>
             <option value="pnl_2day">Profit / Loss (2-Day)</option>
             <option value="seats_agents">Seats &amp; Agents</option>
-            <option value="pending_dates">Pending Dates</option>
-            <option value="received_dates">Received Dates</option>
-            <option value="all">All Data</option>
+            <option value="pending_dates">Pending Dates (Red)</option>
+            <option value="received_dates">Received Dates (Green)</option>
           </select>
         </div>
         <div class="field">
-          <button type="button" class="primary" style="width:100%" id="printBtn" onclick="buildPrintReport(); window.print();">Print PDF</button>
+          <button type="button" class="primary" style="width:100%" onclick="buildPrintReport(); window.print();">Print PDF</button>
         </div>
       </div>
     </section>
@@ -209,229 +259,279 @@
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="if(event.target===this) closeDrawer();">
     <aside class="drawer" role="dialog" aria-modal="true">
       <div class="drawer-head">
-        <h3 id="drawerTitle" style="margin:0">Details</h3>
-        <button type="button" onclick="closeDrawer()">Close</button>
+        <h3 id="drawerTitle" style="margin:0;color:#fbbf24">Details</h3>
+        <button type="button" onclick="closeDrawer()">Close ✕</button>
       </div>
-      <div id="drawerBody"></div>
+      <div id="drawerSummary" class="drawer-summary"></div>
+      <div id="drawerBody" class="table-wrap"></div>
     </aside>
   </div>
 
   <div id="printSheet" class="print-sheet"></div>
 
   <script>
-    const DATA = {"last_updated": "27-Dec-2026 02:18 AM IST", "range_from": "2026-12-16", "range_to": "2026-12-26", "earnings_total": 119360.0, "expenses_total": 212071.77, "paid_expenses": 67061.85, "udhari_expenses": 145009.92, "seats_done": 150, "seats_pending": 69, "expenses_breakdown": [{"category": "Fuel", "count": 7, "amount": 177451.77, "paid": "Mixed"}, {"category": "Driver Expense", "count": 5, "amount": 25000.0, "paid": "Mixed"}, {"category": "Other Expense", "count": 4, "amount": 4660.0, "paid": "Mixed"}, {"category": "Urea", "count": 1, "amount": 4500.0, "paid": "Mixed"}, {"category": "UK Union Old", "count": 2, "amount": 260.0, "paid": "Mixed"}, {"category": "Parking", "count": 1, "amount": 200.0, "paid": "Mixed"}, {"category": "Toll Tax", "count": 0, "amount": 0.0, "paid": "Yes"}, {"category": "Repair", "count": 0, "amount": 0.0, "paid": "Yes"}, {"category": "Service", "count": 0, "amount": 0.0, "paid": "Yes"}, {"category": "Tyre", "count": 0, "amount": 0.0, "paid": "Yes"}, {"category": "Road Tax", "count": 0, "amount": 0.0, "paid": "Yes"}, {"category": "Insurance", "count": 0, "amount": 0.0, "paid": "Yes"}], "earnings_details": [{"date": "2026-12-16", "direction": "N -> V", "income": 7550.0, "note": "Seat collections"}, {"date": "2026-12-17", "direction": "V -> N", "income": 3550.0, "note": "Seat collections"}, {"date": "2026-12-18", "direction": "N -> V", "income": 8150.0, "note": "Seat collections"}, {"date": "2026-12-19", "direction": "V -> N", "income": 20250.0, "note": "Seat collections"}, {"date": "2026-12-20", "direction": "N -> V", "income": 23300.0, "note": "Seat collections"}, {"date": "2026-12-21", "direction": "V -> N", "income": 3700.0, "note": "Seat collections"}, {"date": "2026-12-22", "direction": "N -> V", "income": 18200.0, "note": "Seat collections"}, {"date": "2026-12-24", "direction": "N -> V", "income": 34660.0, "note": "Seat collections"}], "pnl_details": [{"d1": "2026-12-16", "d2": "2026-12-17", "route": "N -> V / V -> N", "earn": 11100.0, "exp": 40321.85, "status": "DONE"}, {"d1": "2026-12-18", "d2": "2026-12-19", "route": "N -> V / V -> N", "earn": 28400.0, "exp": 35197.1, "status": "PENDING"}, {"d1": "2026-12-20", "d2": "2026-12-21", "route": "N -> V / V -> N", "earn": 27000.0, "exp": 37321.95, "status": "PENDING"}, {"d1": "2026-12-22", "d2": "2026-12-23", "route": "N -> V / V -> N", "earn": 18200.0, "exp": 28631.22, "status": "PENDING"}, {"d1": "2026-12-24", "d2": "2026-12-25", "route": "N -> V / V -> N", "earn": 34660.0, "exp": 28322.25, "status": "PENDING"}], "agents_summary": [{"agent": "Red Bus", "seats": 84, "status": "DONE"}, {"agent": "Mohanti Babu", "seats": 48, "status": "DONE"}, {"agent": "Ashif Ahmad", "seats": 34, "status": "PENDING"}, {"agent": "Neelu", "seats": 22, "status": "PENDING"}, {"agent": "Somu", "seats": 18, "status": "PENDING"}, {"agent": "Anup", "seats": 8, "status": "DONE"}, {"agent": "Sohel", "seats": 5, "status": "PENDING"}], "pending_dates": [{"date": "2026-12-18", "agent": "Red Bus", "seat_numbers": "L2, U4", "seats": 16, "status": "PENDING"}, {"date": "2026-12-20", "agent": "Somu", "seat_numbers": "U6, L2", "seats": 18, "status": "PENDING"}, {"date": "2026-12-22", "agent": "Ashif Ahmad", "seat_numbers": "U6, L5", "seats": 20, "status": "PENDING"}, {"date": "2026-12-24", "agent": "Neelu", "seat_numbers": "U1-U4", "seats": 15, "status": "PENDING"}], "received_dates": [{"date": "2026-12-16", "agent": "Red Bus", "seat_numbers": "U3, L1", "seats": 52, "status": "DONE"}, {"date": "2026-12-17", "agent": "Mohanti Babu", "seat_numbers": "L2, L4", "seats": 48, "status": "DONE"}, {"date": "2026-12-19", "agent": "Red Bus", "seat_numbers": "L2, L3", "seats": 50, "status": "DONE"}]};
+    const DATA = {"last_updated": "27-Dec-2026 03:03 AM IST", "range_from": "2026-12-16", "range_to": "2026-12-26", "earnings_details": [{"date": "2026-12-16", "direction": "N → V", "income": 7550.0, "note": "Seat collections"}, {"date": "2026-12-17", "direction": "V → N", "income": 3550.0, "note": "Seat collections"}, {"date": "2026-12-18", "direction": "N → V", "income": 8150.0, "note": "Seat collections"}, {"date": "2026-12-19", "direction": "V → N", "income": 20250.0, "note": "Seat collections"}, {"date": "2026-12-20", "direction": "N → V", "income": 23300.0, "note": "Seat collections"}, {"date": "2026-12-21", "direction": "V → N", "income": 3700.0, "note": "Seat collections"}, {"date": "2026-12-22", "direction": "N → V", "income": 18200.0, "note": "Seat collections"}, {"date": "2026-12-24", "direction": "N → V", "income": 34660.0, "note": "Seat collections"}], "expenses_all": [{"date": "2026-12-16", "direction": "N → V", "category": "Fuel", "vendor": "HP Highway Pump", "amount": 28500.0, "paid": "Yes", "remark": "Full tank N→V"}, {"date": "2026-12-16", "direction": "N → V", "category": "Driver Expense", "vendor": "Ramesh Driver", "amount": 5000.0, "paid": "Yes", "remark": "Trip allowance"}, {"date": "2026-12-17", "direction": "V → N", "category": "Other Expense", "vendor": "Enroute Misc", "amount": 1160.0, "paid": "Yes", "remark": "Water & cleaning"}, {"date": "2026-12-18", "direction": "N → V", "category": "Fuel", "vendor": "IndianOil Depot", "amount": 32400.0, "paid": "No", "remark": "Udhari slip #104"}, {"date": "2026-12-18", "direction": "N → V", "category": "Driver Expense", "vendor": "Ramesh Driver", "amount": 5000.0, "paid": "Yes", "remark": "Trip allowance"}, {"date": "2026-12-19", "direction": "V → N", "category": "Urea", "vendor": "Highway Service", "amount": 4500.0, "paid": "Yes", "remark": "AdBlue 20L"}, {"date": "2026-12-20", "direction": "N → V", "category": "Fuel", "vendor": "IndianOil Depot", "amount": 38551.77, "paid": "No", "remark": "Udhari slip #112"}, {"date": "2026-12-20", "direction": "N → V", "category": "Driver Expense", "vendor": "Suresh Driver", "amount": 5000.0, "paid": "Yes", "remark": "Trip allowance"}, {"date": "2026-12-21", "direction": "V → N", "category": "Parking", "vendor": "City Bus Stand", "amount": 200.0, "paid": "Yes", "remark": "Overnight parking"}, {"date": "2026-12-22", "direction": "N → V", "category": "Fuel", "vendor": "Bharat Petroleum", "amount": 39000.0, "paid": "No", "remark": "Weekly credit bill"}, {"date": "2026-12-22", "direction": "N → V", "category": "UK Union Old", "vendor": "Union Counter", "amount": 260.0, "paid": "Yes", "remark": "Entry slip"}, {"date": "2026-12-22", "direction": "N → V", "category": "Driver Expense", "vendor": "Ramesh Driver", "amount": 5000.0, "paid": "Yes", "remark": "Trip allowance"}, {"date": "2026-12-24", "direction": "N → V", "category": "Fuel", "vendor": "IndianOil Depot", "amount": 39000.0, "paid": "No", "remark": "Udhari slip #119"}, {"date": "2026-12-24", "direction": "N → V", "category": "Driver Expense", "vendor": "Suresh Driver", "amount": 5000.0, "paid": "Yes", "remark": "Trip allowance"}, {"date": "2026-12-25", "direction": "V → N", "category": "Other Expense", "vendor": "Office / Misc", "amount": 3500.0, "paid": "Yes", "remark": "Staff & printouts"}], "pnl_details": [{"d1": "2026-12-16", "d2": "2026-12-17", "route": "N → V / V → N", "earn": 11100.0, "exp": 40321.85, "status": "DONE"}, {"d1": "2026-12-18", "d2": "2026-12-19", "route": "N → V / V → N", "earn": 28400.0, "exp": 35197.1, "status": "PENDING"}, {"d1": "2026-12-20", "d2": "2026-12-21", "route": "N → V / V → N", "earn": 27000.0, "exp": 37321.95, "status": "PENDING"}, {"d1": "2026-12-22", "d2": "2026-12-23", "route": "N → V / V → N", "earn": 18200.0, "exp": 28631.22, "status": "PENDING"}, {"d1": "2026-12-24", "d2": "2026-12-25", "route": "N → V / V → N", "earn": 34660.0, "exp": 28322.25, "status": "PENDING"}], "tickets_all": [{"date": "2026-12-16", "direction": "N → V", "agent": "Red Bus", "seat_numbers": "U1–U10, L1–L14", "seats": 52, "amount": 26000, "status": "DONE"}, {"date": "2026-12-17", "direction": "V → N", "agent": "Mohanti Babu", "seat_numbers": "L2, L4, U2–U8", "seats": 48, "amount": 24000, "status": "DONE"}, {"date": "2026-12-18", "direction": "N → V", "agent": "Red Bus", "seat_numbers": "L2, U4, U7", "seats": 16, "amount": 8800, "status": "PENDING"}, {"date": "2026-12-19", "direction": "V → N", "agent": "Red Bus", "seat_numbers": "L2, L3, U1–U6", "seats": 42, "amount": 21000, "status": "DONE"}, {"date": "2026-12-19", "direction": "V → N", "agent": "Anup", "seat_numbers": "U9, U10, L9–L14", "seats": 8, "amount": 4200, "status": "DONE"}, {"date": "2026-12-20", "direction": "N → V", "agent": "Somu", "seat_numbers": "U6, L2, L5–L10", "seats": 18, "amount": 9900, "status": "PENDING"}, {"date": "2026-12-22", "direction": "N → V", "agent": "Ashif Ahmad", "seat_numbers": "U6, L5, L1–L8", "seats": 20, "amount": 11000, "status": "PENDING"}, {"date": "2026-12-24", "direction": "N → V", "agent": "Neelu", "seat_numbers": "U1–U4, L11–L15", "seats": 15, "amount": 8250, "status": "PENDING"}]};
     let currentTab = 'overview';
-    let currentLang = 'en';
-
-    const I18N = {
-      en: {
-        title: 'Potiyavala Travels',
-        subtitle: 'Owner Read-Only Dashboard · Android & PC',
-        updated: 'Updated:',
-        preview: 'JSON / CSV',
-        note: 'Note: Data will change once pending items are cleared.',
-        printTitle: 'Print Report',
-        printDesc: 'Select From & To dates for a clean white-background PDF report.',
-        fromDate: 'From Date',
-        toDate: 'To Date',
-        reportSection: 'Report Section',
-        printBtn: 'Print PDF'
-      },
-      hi: {
-        title: 'पोटियावाला ट्रैवल्स',
-        subtitle: 'मालिक का हिसाब (सिर्फ देखने के लिए) · Android व PC',
-        updated: 'अपडेट:',
-        preview: 'JSON / CSV देखें',
-        note: 'नोट: पेंडिंग क्लियर होने के बाद डेटा बदल जाएगा।',
-        printTitle: 'प्रिंट रिपोर्ट',
-        printDesc: 'तारीख और सेक्शन चुनें और साफ़ सफ़ेद PDF रिपोर्ट प्रिंट करें।',
-        fromDate: 'कब से',
-        toDate: 'कब तक',
-        reportSection: 'रिपोर्ट सेक्शन',
-        printBtn: 'प्रिंट PDF'
-      }
-    };
 
     function fmtINR(n) {
       const num = Number(n || 0);
-      const sign = num < 0 ? '-' : '';
-      return sign + '₹' + Math.abs(num).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return (num < 0 ? '-' : '') + '₹' + Math.abs(num).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
-
     function esc(s) {
       return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
-
+    function getRange() {
+      return {
+        from: document.getElementById('globalFrom').value || '2000-01-01',
+        to: document.getElementById('globalTo').value || '2099-12-31'
+      };
+    }
+    function inRange(d) {
+      const r = getRange();
+      return !d || (d >= r.from && d <= r.to);
+    }
+    function qMatch(s) {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      return !q || String(s || '').toLowerCase().includes(q);
+    }
+    function syncDatesAndRender(src) {
+      if (src === 'global') {
+        document.getElementById('fromDate').value = document.getElementById('globalFrom').value;
+        document.getElementById('toDate').value = document.getElementById('globalTo').value;
+      } else {
+        document.getElementById('globalFrom').value = document.getElementById('fromDate').value;
+        document.getElementById('globalTo').value = document.getElementById('toDate').value;
+      }
+      renderAll();
+    }
+    function resetDateFilter() {
+      document.getElementById('globalFrom').value = DATA.range_from;
+      document.getElementById('globalTo').value = DATA.range_to;
+      document.getElementById('fromDate').value = DATA.range_from;
+      document.getElementById('toDate').value = DATA.range_to;
+      document.getElementById('searchInput').value = '';
+      renderAll();
+    }
     function setLang(lang) {
-      currentLang = lang;
-      const t = I18N[lang] || I18N.en;
       document.getElementById('btnEn').classList.toggle('active', lang === 'en');
       document.getElementById('btnHi').classList.toggle('active', lang === 'hi');
-      document.getElementById('uiTitle').textContent = t.title;
-      document.getElementById('uiSubtitle').textContent = t.subtitle;
-      document.getElementById('uiUpdated').textContent = t.updated + ' ' + DATA.last_updated;
-      document.getElementById('btnPreview').textContent = t.preview;
-      document.getElementById('uiNote').textContent = t.note;
-      document.getElementById('printTitle').textContent = t.printTitle;
-      document.getElementById('printDesc').textContent = t.printDesc;
-      document.getElementById('lblFrom').textContent = t.fromDate;
-      document.getElementById('lblTo').textContent = t.toDate;
-      document.getElementById('lblSection').textContent = t.reportSection;
-      document.getElementById('printBtn').textContent = t.printBtn;
+      document.getElementById('uiTitle').textContent = lang === 'hi' ? 'पोटियावाला ट्रैवल्स' : 'Potiyavala Travels';
+      document.getElementById('uiSubtitle').textContent = lang === 'hi' ? 'मालिक का हिसाब (सिर्फ देखने के लिए) · Android व PC' : 'Owner Read-Only Dashboard · Android & PC';
+      document.getElementById('printTitle').textContent = lang === 'hi' ? 'रंगीन PDF रिपोर्ट' : 'Colourful PDF Report';
     }
-
     function switchTab(tab) {
       currentTab = tab;
-      document.querySelectorAll('#tabBar button').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tab);
-      });
+      document.querySelectorAll('#tabBar button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       renderActiveTab();
     }
-
-    function matchesSearch(text) {
-      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      if (!q) return true;
-      return String(text || '').toLowerCase().includes(q);
+    function getFiltered() {
+      const earn = DATA.earnings_details.filter(r => inRange(r.date) && qMatch(r.date + r.direction + r.note));
+      const expAll = DATA.expenses_all.filter(r => inRange(r.date) && qMatch(r.date + r.direction + r.category + r.vendor + r.remark + r.paid));
+      const expPaid = expAll.filter(r => r.paid === 'Yes');
+      const expUnpaid = expAll.filter(r => r.paid !== 'Yes');
+      const pnl = DATA.pnl_details.filter(r => (inRange(r.d1) || inRange(r.d2)) && qMatch(r.d1 + r.d2 + r.route + r.status));
+      const tickets = DATA.tickets_all.filter(r => inRange(r.date) && qMatch(r.date + r.direction + r.agent + r.seat_numbers + r.status));
+      return { earn, expAll, expPaid, expUnpaid, pnl, tickets };
     }
+    function groupByAgent(rows) {
+      const map = new Map();
+      rows.forEach(t => {
+        const cur = map.get(t.agent) || { agent: t.agent, seats: 0, amount: 0, entries: 0 };
+        cur.seats += Number(t.seats || 0);
+        cur.amount += Number(t.amount || 0);
+        cur.entries += 1;
+        map.set(t.agent, cur);
+      });
+      return Array.from(map.values()).sort((a, b) => b.seats - a.seats);
+    }
+    function renderAll() {
+      const f = getFiltered();
+      const r = getRange();
+      document.getElementById('rangeBanner').textContent = `Showing selected dates range: ${r.from} to ${r.to}`;
 
+      const earnSum = f.earn.reduce((s, x) => s + x.income, 0);
+      const expSum = f.expAll.reduce((s, x) => s + x.amount, 0);
+      const paidSum = f.expPaid.reduce((s, x) => s + x.amount, 0);
+      const unpaidSum = f.expUnpaid.reduce((s, x) => s + x.amount, 0);
+      const net = earnSum - expSum;
+
+      const doneTickets = f.tickets.filter(t => t.status === 'DONE');
+      const pendTickets = f.tickets.filter(t => t.status !== 'DONE');
+      const doneSeats = doneTickets.reduce((s, t) => s + t.seats, 0);
+      const pendSeats = pendTickets.reduce((s, t) => s + t.seats, 0);
+
+      document.getElementById('kpiEarnings').textContent = fmtINR(earnSum);
+      document.getElementById('kpiExpenses').textContent = fmtINR(expSum);
+      const pnlEl = document.getElementById('kpiPnl');
+      pnlEl.textContent = fmtINR(net);
+      pnlEl.className = 'kpi-val ' + (net >= 0 ? 'green' : 'red');
+      document.getElementById('kpiPnlCard').className = 'kpi ' + (net >= 0 ? 'k-green' : 'k-red');
+      document.getElementById('kpiPaid').textContent = fmtINR(paidSum);
+      document.getElementById('kpiUdhari').textContent = fmtINR(unpaidSum);
+      document.getElementById('kpiAgentsCount').textContent = groupByAgent(f.tickets).length + ' Agents';
+
+      document.getElementById('seatTotal').textContent = doneSeats + pendSeats;
+      document.getElementById('seatDone').textContent = doneSeats;
+      document.getElementById('seatPending').textContent = pendSeats;
+      renderActiveTab();
+    }
     function renderActiveTab() {
-      const status = document.getElementById('statusFilter').value;
+      const f = getFiltered();
       const el = document.getElementById('mainView');
-
       if (currentTab === 'overview') {
-        const rows = DATA.earnings_details.filter(r => matchesSearch(r.date + ' ' + r.direction + ' ' + r.note));
-        el.innerHTML = '<h3>Earnings by Date &amp; Trip Direction</h3><table><thead><tr><th>Date</th><th>Direction</th><th class="num">Income</th><th>Note</th></tr></thead><tbody>' +
-          rows.map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.direction)}</td><td class="num green">${fmtINR(r.income)}</td><td>${esc(r.note)}</td></tr>`).join('') +
-          '</tbody></table>';
+        el.innerHTML = `<div class="section-head"><h3>Earnings by Serial, Date &amp; Trip Direction</h3><span class="tag tag-done">${f.earn.length} Trips</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Sr.</th><th>Date</th><th>Direction (From → To)</th><th class="num">Income</th><th>Note</th></tr></thead><tbody>` +
+          (f.earn.map((row, i) => `<tr class="row-done"><td>${i+1}</td><td>${esc(row.date)}</td><td><span class="tag tag-blue">${esc(row.direction)}</span></td><td class="num green"><strong>${fmtINR(row.income)}</strong></td><td>${esc(row.note)}</td></tr>`).join('') || `<tr><td colspan="5">No earnings in selected dates range.</td></tr>`) +
+          `</tbody></table></div>`;
       } else if (currentTab === 'expenses') {
-        const rows = DATA.expenses_breakdown.filter(r => matchesSearch(r.category + ' ' + r.paid));
-        el.innerHTML = '<h3>Expenses Breakdown (12 Categories)</h3><table><thead><tr><th>Category</th><th class="num">Count</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>' +
-          rows.map(r => `<tr><td>${esc(r.category)}</td><td class="num">${r.count}</td><td class="num red">${fmtINR(r.amount)}</td><td>${esc(r.paid)}</td></tr>`).join('') +
-          '</tbody></table>';
+        el.innerHTML = `<div class="section-head"><h3>All Expenses (Paid = Green · Unpaid/Udhari = Red)</h3><span class="tag tag-blue">${f.expAll.length} Entries</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Sr.</th><th>Date</th><th>Direction</th><th>Category</th><th>Vendor</th><th class="num">Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
+          (f.expAll.map((row, i) => `<tr class="${row.paid==='Yes'?'row-done':'row-pending'}"><td>${i+1}</td><td>${esc(row.date)}</td><td>${esc(row.direction)}</td><td><strong>${esc(row.category)}</strong></td><td>${esc(row.vendor)}</td><td class="num ${row.paid==='Yes'?'green':'red'}"><strong>${fmtINR(row.amount)}</strong></td><td><span class="tag ${row.paid==='Yes'?'tag-done':'tag-pending'}">${row.paid==='Yes'?'PAID':'UNPAID'}</span></td><td>${esc(row.remark)}</td></tr>`).join('') || `<tr><td colspan="8">No expenses in selected dates range.</td></tr>`) +
+          `</tbody></table></div>`;
       } else if (currentTab === 'pnl') {
-        const rows = DATA.pnl_details.filter(r => (status === 'ALL' || r.status === status) && matchesSearch(r.d1 + ' ' + r.d2 + ' ' + r.route));
-        el.innerHTML = '<h3>2-Day Round-Trip Profit / Loss</h3><table><thead><tr><th>Dates</th><th>Route</th><th class="num">Earnings</th><th class="num">Expenses</th><th class="num">Net P/L</th><th>Status</th></tr></thead><tbody>' +
-          rows.map(r => {
-            const net = r.earn - r.exp;
-            return `<tr><td>${esc(r.d1)} → ${esc(r.d2)}</td><td>${esc(r.route)}</td><td class="num green">${fmtINR(r.earn)}</td><td class="num red">${fmtINR(r.exp)}</td><td class="num ${net>=0?'green':'red'}">${fmtINR(net)}</td><td>${esc(r.status)}</td></tr>`;
-          }).join('') + '</tbody></table>';
+        el.innerHTML = `<div class="section-head"><h3>2-Day Round-Trip Profit / Loss</h3><span class="tag tag-blue">${f.pnl.length} Round Trips</span></div>
+          <div class="pnl-grid">` +
+          (f.pnl.map(row => {
+            const net = row.earn - row.exp;
+            return `<div class="pnl-card ${net>=0?'profit':''}">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <strong>${esc(row.d1)} → ${esc(row.d2)}</strong>
+                <span class="tag ${row.status==='DONE'?'tag-done':'tag-pending'}">${esc(row.status)}</span>
+              </div>
+              <div class="row"><span class="subtitle">Route</span><span>${esc(row.route)}</span></div>
+              <div class="row"><span class="subtitle">Earnings</span><strong class="green">${fmtINR(row.earn)}</strong></div>
+              <div class="row"><span class="subtitle">Expenses</span><strong class="red">${fmtINR(row.exp)}</strong></div>
+              <div class="row" style="border-top:1px solid #22365c;padding-top:6px;margin-top:6px">
+                <strong>Net P/L</strong><strong class="${net>=0?'green':'red'}">${fmtINR(net)}</strong>
+              </div></div>`;
+          }).join('') || `<p>No round-trip data in selected dates range.</p>`) + `</div>`;
       } else if (currentTab === 'seats') {
-        const rows = DATA.agents_summary.filter(r => (status === 'ALL' || r.status === status) && matchesSearch(r.agent));
-        el.innerHTML = '<h3>Agents Seat Summary</h3><table><thead><tr><th>Agent</th><th class="num">Seats</th><th>Status</th></tr></thead><tbody>' +
-          rows.map(r => `<tr><td>${esc(r.agent)}</td><td class="num">${r.seats}</td><td>${esc(r.status)}</td></tr>`).join('') + '</tbody></table>';
+        el.innerHTML = `<div class="section-head"><h3>Seats &amp; Agents (Full Detailed View)</h3><span class="tag tag-blue">${f.tickets.length} Records</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Sr.</th><th>Date</th><th>Direction</th><th>Agent</th><th>Seat Numbers</th><th class="num">Seats</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>` +
+          (f.tickets.map((t, i) => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}"><td>${i+1}</td><td>${esc(t.date)}</td><td>${esc(t.direction)}</td><td><strong>${esc(t.agent)}</strong></td><td>${esc(t.seat_numbers)}</td><td class="num"><strong>${t.seats}</strong></td><td class="num">${fmtINR(t.amount)}</td><td><span class="tag ${t.status==='DONE'?'tag-done':'tag-pending'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</span></td></tr>`).join('') || `<tr><td colspan="8">No tickets in selected dates range.</td></tr>`) +
+          `</tbody></table></div>`;
       } else if (currentTab === 'pending') {
-        const rows = DATA.pending_dates.filter(r => matchesSearch(r.date + ' ' + r.agent + ' ' + r.seat_numbers));
-        el.innerHTML = '<h3>Pending Dates</h3><table><thead><tr><th>Date</th><th>Agent</th><th>Seats</th><th class="num">Count</th></tr></thead><tbody>' +
-          rows.map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.agent)}</td><td>${esc(r.seat_numbers)}</td><td class="num">${r.seats}</td></tr>`).join('') + '</tbody></table>';
+        const pend = f.tickets.filter(t => t.status !== 'DONE');
+        el.innerHTML = `<div class="section-head"><h3 class="red">Pending Dates (Full Unpaid Details)</h3><span class="tag tag-pending">${pend.reduce((s,t)=>s+t.seats,0)} Seats Pending</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Sr.</th><th>Date</th><th>Direction</th><th>Agent</th><th>Seat Numbers</th><th class="num">Seats</th><th class="num">Pending Amount</th><th>Status</th></tr></thead><tbody>` +
+          (pend.map((t, i) => `<tr class="row-pending"><td>${i+1}</td><td>${esc(t.date)}</td><td>${esc(t.direction)}</td><td><strong class="red">${esc(t.agent)}</strong></td><td>${esc(t.seat_numbers)}</td><td class="num red"><strong>${t.seats}</strong></td><td class="num red"><strong>${fmtINR(t.amount)}</strong></td><td><span class="tag tag-pending">PENDING</span></td></tr>`).join('') || `<tr><td colspan="8">No pending tickets in selected dates range.</td></tr>`) +
+          `</tbody></table></div>`;
       } else {
-        const rows = DATA.received_dates.filter(r => matchesSearch(r.date + ' ' + r.agent + ' ' + r.seat_numbers));
-        el.innerHTML = '<h3>Received Dates</h3><table><thead><tr><th>Date</th><th>Agent</th><th>Seats</th><th class="num">Count</th></tr></thead><tbody>' +
-          rows.map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.agent)}</td><td>${esc(r.seat_numbers)}</td><td class="num">${r.seats}</td></tr>`).join('') + '</tbody></table>';
+        const done = f.tickets.filter(t => t.status === 'DONE');
+        el.innerHTML = `<div class="section-head"><h3 class="green">Received Dates (Full Paid Details)</h3><span class="tag tag-done">${done.reduce((s,t)=>s+t.seats,0)} Seats Received</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Sr.</th><th>Date</th><th>Direction</th><th>Agent</th><th>Seat Numbers</th><th class="num">Seats</th><th class="num">Received Amount</th><th>Status</th></tr></thead><tbody>` +
+          (done.map((t, i) => `<tr class="row-done"><td>${i+1}</td><td>${esc(t.date)}</td><td>${esc(t.direction)}</td><td><strong class="green">${esc(t.agent)}</strong></td><td>${esc(t.seat_numbers)}</td><td class="num green"><strong>${t.seats}</strong></td><td class="num green"><strong>${fmtINR(t.amount)}</strong></td><td><span class="tag tag-done">RECEIVED</span></td></tr>`).join('') || `<tr><td colspan="8">No received tickets in selected dates range.</td></tr>`) +
+          `</tbody></table></div>`;
       }
     }
-
     function openDrawer(kind) {
+      const f = getFiltered();
       const titleEl = document.getElementById('drawerTitle');
+      const sumEl = document.getElementById('drawerSummary');
       const bodyEl = document.getElementById('drawerBody');
-      if (kind === 'preview') {
-        titleEl.textContent = 'Preview JSON / CSV';
-        const csvLines = ['Category,Count,Amount'].concat(DATA.expenses_breakdown.map(x => `"${x.category}",${x.count},${x.amount}`));
-        bodyEl.innerHTML = '<p class="subtitle">CSV Summary</p><pre style="white-space:pre-wrap;font-size:12px">' + esc(csvLines.join('\n')) + '</pre>';
-      } else if (kind === 'expenses' || kind === 'paid' || kind === 'udhari') {
-        titleEl.textContent = 'Expenses & Udhari Details';
-        bodyEl.innerHTML = '<table><thead><tr><th>Category</th><th class="num">Amount</th></tr></thead><tbody>' +
-          DATA.expenses_breakdown.map(x => `<tr><td>${esc(x.category)}</td><td class="num">${fmtINR(x.amount)}</td></tr>`).join('') + '</tbody></table>';
-      } else if (kind === 'pnl') {
-        titleEl.textContent = '2-Day Round-Trip Profit / Loss';
-        bodyEl.innerHTML = '<table><thead><tr><th>Dates</th><th class="num">Net</th></tr></thead><tbody>' +
-          DATA.pnl_details.map(x => `<tr><td>${esc(x.d1)} → ${esc(x.d2)}</td><td class="num">${fmtINR(x.earn - x.exp)}</td></tr>`).join('') + '</tbody></table>';
-      } else if (kind === 'seats') {
-        titleEl.textContent = 'Seats Summary';
-        bodyEl.innerHTML = '<table><thead><tr><th>Agent</th><th class="num">Seats</th></tr></thead><tbody>' +
-          DATA.agents_summary.map(x => `<tr><td>${esc(x.agent)}</td><td class="num">${x.seats}</td></tr>`).join('') + '</tbody></table>';
-      } else {
+
+      if (kind === 'seats_total') {
+        const grouped = groupByAgent(f.tickets);
+        titleEl.textContent = 'Total Tickets — Agent Wise All Total';
+        sumEl.innerHTML = `<div class="d-stat"><div class="lbl">Agents</div><div class="val blue">${grouped.length}</div></div><div class="d-stat"><div class="lbl">Total Seats</div><div class="val blue">${grouped.reduce((s,x)=>s+x.seats,0)}</div></div>`;
+        bodyEl.innerHTML = `<table><thead><tr><th>Sr.</th><th>Agent</th><th class="num">Entries</th><th class="num">Total Seats</th><th class="num">Total Value</th></tr></thead><tbody>` +
+          grouped.map((g, i) => `<tr><td>${i+1}</td><td><strong>${esc(g.agent)}</strong></td><td class="num">${g.entries}</td><td class="num blue"><strong>${g.seats}</strong></td><td class="num">${fmtINR(g.amount)}</td></tr>`).join('') + `</tbody></table>`;
+      } else if (kind === 'seats_received') {
+        const doneOnly = f.tickets.filter(t => t.status === 'DONE');
+        const grouped = groupByAgent(doneOnly);
+        titleEl.textContent = 'Received Tickets — Paid Agent Wise Only';
+        sumEl.innerHTML = `<div class="d-stat"><div class="lbl">Paid Agents</div><div class="val green">${grouped.length}</div></div><div class="d-stat"><div class="lbl">Received Seats</div><div class="val green">${grouped.reduce((s,x)=>s+x.seats,0)}</div></div><div class="d-stat"><div class="lbl">Received Payment</div><div class="val green">${fmtINR(grouped.reduce((s,x)=>s+x.amount,0))}</div></div>`;
+        bodyEl.innerHTML = `<table><thead><tr><th>Sr.</th><th>Agent</th><th class="num">Paid Seats</th><th class="num">Received Payment</th></tr></thead><tbody>` +
+          grouped.map((g, i) => `<tr class="row-done"><td>${i+1}</td><td><strong class="green">${esc(g.agent)}</strong></td><td class="num green"><strong>${g.seats}</strong></td><td class="num green"><strong>${fmtINR(g.amount)}</strong></td></tr>`).join('') + `</tbody></table>`;
+      } else if (kind === 'seats_pending') {
+        const pendOnly = f.tickets.filter(t => t.status !== 'DONE');
+        const grouped = groupByAgent(pendOnly);
+        titleEl.textContent = 'Pending Tickets — Unpaid Agent Wise Only';
+        sumEl.innerHTML = `<div class="d-stat"><div class="lbl">Pending Agents</div><div class="val red">${grouped.length}</div></div><div class="d-stat"><div class="lbl">Pending Seats</div><div class="val red">${grouped.reduce((s,x)=>s+x.seats,0)}</div></div><div class="d-stat"><div class="lbl">Pending Amount</div><div class="val red">${fmtINR(grouped.reduce((s,x)=>s+x.amount,0))}</div></div>`;
+        bodyEl.innerHTML = `<table><thead><tr><th>Sr.</th><th>Agent</th><th class="num">Pending Seats</th><th class="num">Pending Amount</th></tr></thead><tbody>` +
+          grouped.map((g, i) => `<tr class="row-pending"><td>${i+1}</td><td><strong class="red">${esc(g.agent)}</strong></td><td class="num red"><strong>${g.seats}</strong></td><td class="num red"><strong>${fmtINR(g.amount)}</strong></td></tr>`).join('') + `</tbody></table>`;
+      } else if (kind === 'earnings') {
         titleEl.textContent = 'Earnings Details';
-        bodyEl.innerHTML = '<table><thead><tr><th>Date</th><th>Direction</th><th class="num">Income</th></tr></thead><tbody>' +
-          DATA.earnings_details.map(x => `<tr><td>${esc(x.date)}</td><td>${esc(x.direction)}</td><td class="num">${fmtINR(x.income)}</td></tr>`).join('') + '</tbody></table>';
+        sumEl.innerHTML = `<div class="d-stat"><div class="lbl">Total Earnings</div><div class="val green">${fmtINR(f.earn.reduce((s,r)=>s+r.income,0))}</div></div>`;
+        bodyEl.innerHTML = `<table><thead><tr><th>Sr.</th><th>Date</th><th>Direction</th><th class="num">Income</th></tr></thead><tbody>` +
+          f.earn.map((r,i) => `<tr class="row-done"><td>${i+1}</td><td>${esc(r.date)}</td><td>${esc(r.direction)}</td><td class="num green"><strong>${fmtINR(r.income)}</strong></td></tr>`).join('') + `</tbody></table>`;
+      } else if (kind === 'expenses') {
+        titleEl.textContent = 'Expenses (Paid + Unpaid)';
+        sumEl.innerHTML = `<div class="d-stat"><div class="lbl">Paid</div><div class="val green">${fmtINR(f.expPaid.reduce((s,r)=>s+r.amount,0))}</div></div><div class="d-stat"><div class="lbl">Unpaid</div><div class="val red">${fmtINR(f.expUnpaid.reduce((s,r)=>s+r.amount,0))}</div></div>`;
+        bodyEl.innerHTML = `<table><thead><tr><th>Date</th><th>Category</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>` +
+          f.expAll.map(r => `<tr class="${r.paid==='Yes'?'row-done':'row-pending'}"><td>${esc(r.date)}</td><td>${esc(r.category)}<div class="subtitle">${esc(r.remark)}</div></td><td class="num ${r.paid==='Yes'?'green':'red'}"><strong>${fmtINR(r.amount)}</strong></td><td><span class="tag ${r.paid==='Yes'?'tag-done':'tag-pending'}">${r.paid==='Yes'?'PAID':'UNPAID'}</span></td></tr>`).join('') + `</tbody></table>`;
+      } else if (kind === 'paid') {
+        titleEl.textContent = 'Paid Expenses (DONE / Yes Only)';
+        sumEl.innerHTML = `<div class="d-stat"><div class="lbl">Total Paid</div><div class="val green">${fmtINR(f.expPaid.reduce((s,r)=>s+r.amount,0))}</div></div>`;
+        bodyEl.innerHTML = `<table><thead><tr><th>Date</th><th>Category</th><th>Vendor</th><th class="num">Amount</th></tr></thead><tbody>` +
+          f.expPaid.map(r => `<tr class="row-done"><td>${esc(r.date)}</td><td>${esc(r.category)}</td><td>${esc(r.vendor)}</td><td class="num green"><strong>${fmtINR(r.amount)}</strong></td></tr>`).join('') + `</tbody></table>`;
+      } else if (kind === 'udhari') {
+        titleEl.textContent = 'Udhari / Unpaid Expenses';
+        sumEl.innerHTML = `<div class="d-stat"><div class="lbl">Total Udhari</div><div class="val red">${fmtINR(f.expUnpaid.reduce((s,r)=>s+r.amount,0))}</div></div>`;
+        bodyEl.innerHTML = `<table><thead><tr><th>Date</th><th>Category</th><th>Remark</th><th class="num">Amount</th></tr></thead><tbody>` +
+          f.expUnpaid.map(r => `<tr class="row-pending"><td>${esc(r.date)}</td><td>${esc(r.category)}</td><td>${esc(r.remark)}</td><td class="num red"><strong>${fmtINR(r.amount)}</strong></td></tr>`).join('') + `</tbody></table>`;
+      } else if (kind === 'pnl') {
+        const e = f.pnl.reduce((s,r)=>s+r.earn,0), x = f.pnl.reduce((s,r)=>s+r.exp,0);
+        titleEl.textContent = '2-Day Round-Trip Profit / Loss';
+        sumEl.innerHTML = `<div class="d-stat"><div class="lbl">Net P/L</div><div class="val ${e-x>=0?'green':'red'}">${fmtINR(e-x)}</div></div>`;
+        bodyEl.innerHTML = `<table><thead><tr><th>Dates</th><th class="num">Earn</th><th class="num">Exp</th><th class="num">Net</th></tr></thead><tbody>` +
+          f.pnl.map(r => `<tr class="${r.earn>=r.exp?'row-done':'row-pending'}"><td>${esc(r.d1)} → ${esc(r.d2)}</td><td class="num green">${fmtINR(r.earn)}</td><td class="num red">${fmtINR(r.exp)}</td><td class="num ${r.earn>=r.exp?'green':'red'}"><strong>${fmtINR(r.earn-r.exp)}</strong></td></tr>`).join('') + `</tbody></table>`;
+      } else {
+        const grouped = groupByAgent(f.tickets);
+        titleEl.textContent = 'Agents Summary';
+        sumEl.innerHTML = `<div class="d-stat"><div class="lbl">Total Agents</div><div class="val blue">${grouped.length}</div></div>`;
+        bodyEl.innerHTML = `<table><thead><tr><th>Agent</th><th class="num">Seats</th><th class="num">Amount</th></tr></thead><tbody>` +
+          grouped.map(g => `<tr><td><strong>${esc(g.agent)}</strong></td><td class="num">${g.seats}</td><td class="num">${fmtINR(g.amount)}</td></tr>`).join('') + `</tbody></table>`;
       }
       document.getElementById('drawerBackdrop').classList.add('open');
     }
-
-    function closeDrawer() {
-      document.getElementById('drawerBackdrop').classList.remove('open');
-    }
-
+    function closeDrawer() { document.getElementById('drawerBackdrop').classList.remove('open'); }
     function buildPrintReport() {
-      const from = document.getElementById('fromDate').value || DATA.range_from;
-      const to = document.getElementById('toDate').value || DATA.range_to;
-      const section = document.getElementById('reportSectionSelect').value || 'overview';
-      const inRange = d => !d || (d >= from && d <= to);
+      syncDatesAndRender('print');
+      const f = getFiltered();
+      const from = document.getElementById('fromDate').value;
+      const to = document.getElementById('toDate').value;
+      const section = document.getElementById('reportSectionSelect').value || 'all';
+      const earnSum = f.earn.reduce((s,r)=>s+r.income,0);
+      const expSum = f.expAll.reduce((s,r)=>s+r.amount,0);
+      const paidSum = f.expPaid.reduce((s,r)=>s+r.amount,0);
+      const unpaidSum = f.expUnpaid.reduce((s,r)=>s+r.amount,0);
+      const doneSeats = f.tickets.filter(t=>t.status==='DONE').reduce((s,t)=>s+t.seats,0);
+      const pendSeats = f.tickets.filter(t=>t.status!=='DONE').reduce((s,t)=>s+t.seats,0);
 
-      const earn = DATA.earnings_details.filter(r => inRange(r.date));
-      const earnSum = earn.reduce((s, r) => s + Number(r.income || 0), 0);
-      const sectionLabels = {
-        overview: 'Overview',
-        expenses_udhari: 'Expenses & Udhari',
-        pnl_2day: 'Profit / Loss (2-Day)',
-        seats_agents: 'Seats & Agents',
-        pending_dates: 'Pending Dates',
-        received_dates: 'Received Dates',
-        all: 'All Data'
-      };
+      const hero = `<div class="p-hero"><div style="font-size:20px;font-weight:900">Potiyavala Travels — Owner Financial Report</div>
+        <div style="font-size:12px;opacity:.92;margin-top:4px">Showing selected dates range: <strong>${esc(from)}</strong> to <strong>${esc(to)}</strong> · Updated: ${esc(DATA.last_updated)}</div></div>`;
+      const kpis = `<div class="p-kpis">
+        <div class="p-kpi g"><div style="font-size:10px;text-transform:uppercase;color:#166534;font-weight:700">Earnings</div><div style="font-size:18px;font-weight:900;color:#15803d">${fmtINR(earnSum)}</div></div>
+        <div class="p-kpi r"><div style="font-size:10px;text-transform:uppercase;color:#991b1b;font-weight:700">Expenses</div><div style="font-size:18px;font-weight:900;color:#b91c1c">${fmtINR(expSum)}</div></div>
+        <div class="p-kpi ${earnSum-expSum>=0?'g':'r'}"><div style="font-size:10px;text-transform:uppercase;font-weight:700">Profit / Loss</div><div style="font-size:18px;font-weight:900">${fmtINR(earnSum-expSum)}</div></div>
+        <div class="p-kpi g"><div style="font-size:10px;text-transform:uppercase;color:#166534;font-weight:700">Paid Expenses</div><div style="font-size:16px;font-weight:800;color:#15803d">${fmtINR(paidSum)}</div></div>
+        <div class="p-kpi r"><div style="font-size:10px;text-transform:uppercase;color:#991b1b;font-weight:700">Udhari / Unpaid</div><div style="font-size:16px;font-weight:800;color:#b91c1c">${fmtINR(unpaidSum)}</div></div>
+        <div class="p-kpi a"><div style="font-size:10px;text-transform:uppercase;color:#92400e;font-weight:700">Seats (Tot / Rec / Pend)</div><div style="font-size:16px;font-weight:800">${doneSeats+pendSeats} / ${doneSeats} / ${pendSeats}</div></div>
+      </div>`;
+      const expBox = `<div class="p-box"><div class="p-title">Expenses &amp; Udhari</div><table class="p-table"><thead><tr><th>Sr.</th><th>Date</th><th>Direction</th><th>Category</th><th>Vendor</th><th>Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
+        f.expAll.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.date)}</td><td>${esc(r.direction)}</td><td>${esc(r.category)}</td><td>${esc(r.vendor)}</td><td>${fmtINR(r.amount)}</td><td class="${r.paid==='Yes'?'p-done':'p-pend'}">${r.paid==='Yes'?'PAID':'UNPAID'}</td><td>${esc(r.remark)}</td></tr>`).join('') + `</tbody></table></div>`;
+      const pnlBox = `<div class="p-box"><div class="p-title">2-Day Round-Trip Profit / Loss</div><table class="p-table"><thead><tr><th>Dates</th><th>Route</th><th>Earnings</th><th>Expenses</th><th>Net P/L</th></tr></thead><tbody>` +
+        f.pnl.map(r=>`<tr><td>${esc(r.d1)} → ${esc(r.d2)}</td><td>${esc(r.route)}</td><td>${fmtINR(r.earn)}</td><td>${fmtINR(r.exp)}</td><td class="${r.earn>=r.exp?'p-done':'p-pend'}">${fmtINR(r.earn-r.exp)}</td></tr>`).join('') + `</tbody></table></div>`;
+      const seatBox = `<div class="p-box"><div class="p-title">Seats &amp; Agents</div><table class="p-table"><thead><tr><th>Sr.</th><th>Date</th><th>Direction</th><th>Agent</th><th>Seat Numbers</th><th>Seats</th><th>Amount</th><th>Status</th></tr></thead><tbody>` +
+        f.tickets.map((t,i)=>`<tr><td>${i+1}</td><td>${esc(t.date)}</td><td>${esc(t.direction)}</td><td>${esc(t.agent)}</td><td>${esc(t.seat_numbers)}</td><td>${t.seats}</td><td>${fmtINR(t.amount)}</td><td class="${t.status==='DONE'?'p-done':'p-pend'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</td></tr>`).join('') + `</tbody></table></div>`;
+      const pendBox = `<div class="p-box"><div class="p-title">Pending Dates</div><table class="p-table"><thead><tr><th>Sr.</th><th>Date</th><th>Direction</th><th>Agent</th><th>Seat Numbers</th><th>Seats</th><th>Amount</th></tr></thead><tbody>` +
+        f.tickets.filter(t=>t.status!=='DONE').map((t,i)=>`<tr class="p-pend"><td>${i+1}</td><td>${esc(t.date)}</td><td>${esc(t.direction)}</td><td>${esc(t.agent)}</td><td>${esc(t.seat_numbers)}</td><td>${t.seats}</td><td>${fmtINR(t.amount)}</td></tr>`).join('') + `</tbody></table></div>`;
+      const recBox = `<div class="p-box"><div class="p-title">Received Dates</div><table class="p-table"><thead><tr><th>Sr.</th><th>Date</th><th>Direction</th><th>Agent</th><th>Seat Numbers</th><th>Seats</th><th>Amount</th></tr></thead><tbody>` +
+        f.tickets.filter(t=>t.status==='DONE').map((t,i)=>`<tr class="p-done"><td>${i+1}</td><td>${esc(t.date)}</td><td>${esc(t.direction)}</td><td>${esc(t.agent)}</td><td>${esc(t.seat_numbers)}</td><td>${t.seats}</td><td>${fmtINR(t.amount)}</td></tr>`).join('') + `</tbody></table></div>`;
 
-      const headerBox = `<div class="p-box"><h1 style="margin:0 0 6px;font-size:20px">Potiyavala Travels — Owner PDF Report</h1>
-        <div>Section: ${esc(sectionLabels[section] || section)} · Range: ${esc(from)} to ${esc(to)} · Updated: ${esc(DATA.last_updated)}</div>
-        <div style="margin-top:4px;font-size:12px">Note: Data will change once pending items are cleared. (नोट: पेंडिंग क्लियर होने के बाद डेटा बदल जाएगा।)</div></div>`;
-
-      const overviewHtml = `<div class="p-box"><h2 class="p-title">Overview Summary</h2><table class="p-table"><thead><tr>
-        <th>Earnings</th><th>Expenses</th><th>Profit / Loss</th><th>Paid</th><th>Udhari</th><th>Seats (Total / Done / Pending)</th>
-        </tr></thead><tbody><tr>
-        <td>${fmtINR(earnSum || DATA.earnings_total)}</td>
-        <td>${fmtINR(DATA.expenses_total)}</td>
-        <td>${fmtINR(DATA.earnings_total - DATA.expenses_total)}</td>
-        <td>${fmtINR(DATA.paid_expenses)}</td>
-        <td>${fmtINR(DATA.udhari_expenses)}</td>
-        <td>${DATA.seats_done + DATA.seats_pending} / ${DATA.seats_done} / ${DATA.seats_pending}</td>
-        </tr></tbody></table></div>`;
-
-      const expensesHtml = `<div class="p-box"><h2 class="p-title">Expenses &amp; Udhari</h2><table class="p-table"><thead><tr>
-        <th>Category</th><th>Count</th><th>Amount</th><th>Status</th></tr></thead><tbody>` +
-        DATA.expenses_breakdown.map(r => `<tr><td>${esc(r.category)}</td><td>${r.count}</td><td>${fmtINR(r.amount)}</td><td>${esc(r.paid)}</td></tr>`).join('') +
-        `</tbody></table></div>`;
-
-      const pnlHtml = `<div class="p-box"><h2 class="p-title">Profit / Loss (2-Day)</h2><table class="p-table"><thead><tr>
-        <th>Dates</th><th>Route</th><th>Earnings</th><th>Expenses</th><th>Net</th></tr></thead><tbody>` +
-        DATA.pnl_details.map(r => `<tr><td>${esc(r.d1)} → ${esc(r.d2)}</td><td>${esc(r.route)}</td><td>${fmtINR(r.earn)}</td><td>${fmtINR(r.exp)}</td><td>${fmtINR(r.earn - r.exp)}</td></tr>`).join('') +
-        `</tbody></table></div>`;
-
-      const seatsAgentsHtml = `<div class="p-box"><h2 class="p-title">Seats &amp; Agents</h2><table class="p-table"><thead><tr>
-        <th>Agent</th><th>Seats</th><th>Status</th></tr></thead><tbody>` +
-        DATA.agents_summary.map(r => `<tr><td>${esc(r.agent)}</td><td>${r.seats}</td><td>${esc(r.status)}</td></tr>`).join('') +
-        `</tbody></table></div>`;
-
-      const pendingHtml = `<div class="p-box"><h2 class="p-title">Pending Dates</h2><table class="p-table"><thead><tr>
-        <th>Date</th><th>Agent</th><th>Seats</th><th>Count</th></tr></thead><tbody>` +
-        DATA.pending_dates.filter(r => inRange(r.date)).map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.agent)}</td><td>${esc(r.seat_numbers)}</td><td>${r.seats}</td></tr>`).join('') +
-        `</tbody></table></div>`;
-
-      const receivedHtml = `<div class="p-box"><h2 class="p-title">Received Dates</h2><table class="p-table"><thead><tr>
-        <th>Date</th><th>Agent</th><th>Seats</th><th>Count</th></tr></thead><tbody>` +
-        DATA.received_dates.filter(r => inRange(r.date)).map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.agent)}</td><td>${esc(r.seat_numbers)}</td><td>${r.seats}</td></tr>`).join('') +
-        `</tbody></table></div>`;
-
-      let bodyHtml = '';
-      if (section === 'overview') bodyHtml = overviewHtml;
-      else if (section === 'expenses_udhari') bodyHtml = expensesHtml;
-      else if (section === 'pnl_2day') bodyHtml = pnlHtml;
-      else if (section === 'seats_agents') bodyHtml = seatsAgentsHtml;
-      else if (section === 'pending_dates') bodyHtml = pendingHtml;
-      else if (section === 'received_dates') bodyHtml = receivedHtml;
-      else bodyHtml = overviewHtml + '<div class="p-break"></div>' + expensesHtml + pnlHtml + '<div class="p-break"></div>' + seatsAgentsHtml + pendingHtml + receivedHtml;
-
-      document.getElementById('printSheet').innerHTML = headerBox + bodyHtml;
+      let body = '';
+      if (section === 'overview') body = kpis;
+      else if (section === 'expenses_udhari') body = expBox;
+      else if (section === 'pnl_2day') body = pnlBox;
+      else if (section === 'seats_agents') body = seatBox;
+      else if (section === 'pending_dates') body = pendBox;
+      else if (section === 'received_dates') body = recBox;
+      else body = kpis + expBox + pnlBox + '<div class="p-break"></div>' + seatBox + pendBox + recBox;
+      document.getElementById('printSheet').innerHTML = hero + body;
     }
 
-    renderActiveTab();
+    renderAll();
   </script>
 </body>
 </html>
