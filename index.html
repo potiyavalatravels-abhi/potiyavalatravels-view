@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Potiyavala Travels — Owner Dashboard</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & RESET (Zero external dependencies, Android + PC)
+       ===================================================================== */
+    :root {
+      --bg-0: #070c17;
+      --bg-1: #0d1526;
+      --bg-2: #131f36;
+      --card: rgba(17, 27, 46, 0.94);
+      --card-hover: rgba(24, 38, 64, 0.98);
+      --line: rgba(148, 163, 184, 0.18);
+      --line-strong: rgba(148, 163, 184, 0.34);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.15);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.14);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: rgba(245, 158, 11, 0.22);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 20% 0%, #11203b 0%, var(--bg-0) 58%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      background: none;
+      color: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =====================================================================
+       HEADER & STICKY TABS
+       ===================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(7, 12, 23, 0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #090d16;
+      font-weight: 900;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--bg-1);
+      font-size: 12px;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .chip-sky {
+      border-color: rgba(56, 189, 248, 0.35);
+      background: var(--sky-soft);
+      color: #bae6fd;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-1);
+      padding: 2px;
+    }
+
+    .lang-btn {
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .lang-btn.active {
+      background: var(--amber);
+      color: #090d16;
+    }
+
+    .upload-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: var(--amber-soft);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tabs-wrap {
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      background: rgba(9, 15, 29, 0.96);
+    }
+
+    .tabs-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 0;
+      scrollbar-width: none;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      border: 1px solid transparent;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #090d16;
+      font-weight: 800;
+    }
+
+    /* =====================================================================
+       NOTICE & FILTER BAR
+       ===================================================================== */
+    .notice-bar {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.11);
+      color: #fde68a;
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .input, .select {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-1);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .input { flex: 1 1 220px; min-width: 0; }
+    .input:focus, .select:focus { border-color: var(--amber); }
+
+    /* =====================================================================
+       KPI GRID (Exact 3-Row Order)
+       ===================================================================== */
+    .kpi-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 112px;
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      background: var(--card);
+      border: 1px solid var(--line);
+      text-align: left;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .kpi-card:hover, .kpi-card:active {
+      background: var(--card-hover);
+      border-color: var(--amber);
+      transform: translateY(-1px);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-value {
+      margin-top: 8px;
+      font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .kpi-hint {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .c-green { color: var(--green); }
+    .c-amber { color: var(--amber); }
+    .c-red { color: var(--red); }
+    .c-sky { color: var(--sky); }
+
+    /* =====================================================================
+       PANELS, TABLES & 2-DAY ROUND-TRIP P&L BLOCKS
+       ===================================================================== */
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .panel.active { display: block; }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 10px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: rgba(9, 15, 29, 0.65);
+    }
+
+    .num { text-align: right; }
+    .center { text-align: center; }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .pill-done { background: var(--green-soft); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .pill-pending { background: var(--red-soft); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.35); }
+
+    .pnl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .pnl-block {
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg-1);
+    }
+
+    .pnl-leg {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .pnl-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 12px 14px;
+      background: rgba(7, 12, 23, 0.7);
+    }
+
+    .agent-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .agent-card {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg-1);
+    }
+
+    .cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .cat-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg-1);
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .cat-btn.active {
+      background: var(--sky-soft);
+      border-color: var(--sky);
+      color: #e0f2fe;
+    }
+
+    /* =====================================================================
+       BOTTOM PRINT REPORT SECTION (Not inside tabs)
+       ===================================================================== */
+    .print-section-box {
+      margin: 22px 0 36px;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      background: var(--card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .print-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .print-btn {
+      padding: 11px 18px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #090d16;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    /* =====================================================================
+       DETAIL DRAWER (Bottom Sheet on Mobile, Right Slide-Over on PC)
+       ===================================================================== */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.78);
+    }
+    .drawer-backdrop.open {
+      display: flex;
+      justify-content: flex-end;
+      align-items: stretch;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 680px;
+      background: var(--bg-1);
+      border-left: 1px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      max-height: 100vh;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-0);
+    }
+
+    .drawer-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-2);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .drawer-body {
+      padding: 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+
+    /* =====================================================================
+       MOBILE BREAKPOINTS (360px - 430px Android)
+       ===================================================================== */
+    @media (max-width: 680px) {
+      .kpi-row-2, .kpi-row-3 {
+        grid-template-columns: 1fr;
+      }
+      .print-controls, .print-controls > div, .print-controls .input, .print-controls .select, .print-btn {
+        width: 100%;
+        min-width: 0;
+      }
+      .drawer-backdrop.open {
+        align-items: flex-end;
+      }
+      .drawer-panel {
+        max-width: 100%;
+        height: 86vh;
+        border-left: 0;
+        border-top: 1px solid var(--line-strong);
+        border-radius: 20px 20px 0 0;
+      }
+    }
+
+    /* =====================================================================
+       PRINT STYLES (Clean White Multi-Section PDF Report)
+       ===================================================================== */
+    #printSheet { display: none; }
+
+    @media print {
+      .no-print, .app-header, .notice-bar, .filter-bar, .drawer-backdrop, main {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 10.5pt;
+      }
+      #printSheet {
+        display: block !important;
+        padding: 12px;
+        background: #ffffff;
+        color: #0f172a;
+      }
+      .p-box {
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin-bottom: 14px;
+        page-break-inside: avoid;
+      }
+      .p-title {
+        margin: 0 0 8px;
+        font-size: 13pt;
+        font-weight: 800;
+        color: #0f172a;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 4px;
+      }
+      .p-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9.5pt;
+      }
+      .p-table th, .p-table td {
+        border: 1px solid #cbd5e1;
+        padding: 5px 7px;
+      }
+      .p-table th {
+        background: #0f172a;
+        color: #ffffff;
+      }
+      .p-break { page-break-before: always; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Embedded v74 Data Payload -->
+  <script id="v74-data" type="application/json">
+  {
+    "last_updated": "27-Dec-2026 01:06 AM IST",
+    "date_range": { "from": "16-Dec-2026", "to": "31-Dec-2028" },
+    "kpis": {
+      "earnings": 119360,
+      "expenses": 212071.77,
+      "profit_loss": -92711.77,
+      "udhari_unpaid": 145009.92,
+      "paid_expenses": 67061.85,
+      "total_seats": 219,
+      "seats_done": 150,
+      "seats_pending": 69
+    },
+    "earnings_details": [
+      { "date": "2026-12-16", "trip_direction": "Narayanpur → Visakhapatnam", "income": 7550, "seats": 11 },
+      { "date": "2026-12-17", "trip_direction": "Visakhapatnam → Narayanpur", "income": 3550, "seats": 12 },
+      { "date": "2026-12-18", "trip_direction": "Narayanpur → Visakhapatnam", "income": 8150, "seats": 9 },
+      { "date": "2026-12-19", "trip_direction": "Visakhapatnam → Narayanpur", "income": 20250, "seats": 27 },
+      { "date": "2026-12-20", "trip_direction": "Narayanpur → Visakhapatnam", "income": 26900, "seats": 43 },
+      { "date": "2026-12-21", "trip_direction": "Visakhapatnam → Narayanpur", "income": 7100, "seats": 17 },
+      { "date": "2026-12-22", "trip_direction": "Narayanpur → Visakhapatnam", "income": 28960, "seats": 34 },
+      { "date": "2026-12-23", "trip_direction": "Visakhapatnam → Narayanpur", "income": 3500, "seats": 6 },
+      { "date": "2026-12-24", "trip_direction": "Narayanpur → Visakhapatnam", "income": 7300, "seats": 36 },
+      { "date": "2026-12-25", "trip_direction": "Visakhapatnam → Narayanpur", "income": 6100, "seats": 12 },
+      { "date": "2026-12-26", "trip_direction": "Narayanpur → Visakhapatnam", "income": 0, "seats": 12 }
+    ],
+    "expenses_all": [
+      { "date": "2026-12-16", "category": "Fuel", "vendor": "Diesel 200 ltr", "amount": 20598.00, "paid": "Yes", "notes": "" },
+      { "date": "2026-12-16", "category": "Fuel", "vendor": "Diesel 115 ltr", "amount": 11843.85, "paid": "Yes", "notes": "" },
+      { "date": "2026-12-16", "category": "Driver", "vendor": "Driver Bhatta", "amount": 5000.00, "paid": "Yes", "notes": "" },
+      { "date": "2026-12-16", "category": "Other", "vendor": "Trip Misc", "amount": 2880.00, "paid": "Yes", "notes": "" },
+      { "date": "2026-12-18", "category": "Fuel", "vendor": "AMBEY FUEL", "amount": 29867.10, "paid": "No", "notes": "AMBEY FUEL ME UDHARI HAI 18dec 290LTR" },
+      { "date": "2026-12-18", "category": "Driver", "vendor": "Driver Bhatta", "amount": 5000.00, "paid": "Yes", "notes": "" },
+      { "date": "2026-12-18", "category": "Parking", "vendor": "Bus Stand", "amount": 200.00, "paid": "Yes", "notes": "" },
+      { "date": "2026-12-18", "category": "UK Union old", "vendor": "Union Fee", "amount": 130.00, "paid": "Yes", "notes": "" },
+      { "date": "2026-12-20", "category": "Fuel", "vendor": "AMBEY FUEL", "amount": 31411.95, "paid": "No", "notes": "AMBEY FUEL ME UDHARI HAI 20 dec 305LTR" },
+      { "date": "2026-12-20", "category": "Other", "vendor": "Trip Misc", "amount": 780.00, "paid": "Yes", "notes": "" },
+      { "date": "2026-12-20", "category": "UK Union old", "vendor": "Union Fee", "amount": 130.00, "paid": "Yes", "notes": "" },
+      { "date": "2026-12-20", "category": "Driver", "vendor": "Driver Bhatta", "amount": 5000.00, "paid": "Yes", "notes": "" },
+      { "date": "2026-12-22", "category": "Fuel", "vendor": "AMBEY FUEL", "amount": 28631.22, "paid": "No", "notes": "AMBEY FUEL ME UDHARI HAI 22 dec 278LTR" },
+      { "date": "2026-12-22", "category": "Driver", "vendor": "Driver Bhatta", "amount": 5000.00, "paid": "Yes", "notes": "" },
+      { "date": "2026-12-22", "category": "Other", "vendor": "Trip Misc", "amount": 500.00, "paid": "Yes", "notes": "" },
+      { "date": "2026-12-24", "category": "Fuel", "vendor": "Diesel 200+75 ltr", "amount": 28322.25, "paid": "No", "notes": "AMBEY FUEL ME UDHARI HAI 24 dec" },
+      { "date": "2026-12-24", "category": "Driver", "vendor": "Driver + Conductor", "amount": 5000.00, "paid": "Yes", "notes": "done" },
+      { "date": "2026-12-24", "category": "Other", "vendor": "Parking / Toll", "amount": 500.00, "paid": "Yes", "notes": "done" },
+      { "date": "2026-12-26", "category": "Fuel", "vendor": "Diesel 200+60 ltr", "amount": 26777.40, "paid": "No", "notes": "AMBEY FUEL ME UDHARI HAI 26 dec" },
+      { "date": "2026-12-26", "category": "Urea", "vendor": "3 Balti Urea", "amount": 4500.00, "paid": "Yes", "notes": "purana1+new2 balti" },
+      { "date": "2026-12-26", "category": "Road Tax", "vendor": "Road Tax Slot", "amount": 0.00, "paid": "Yes", "notes": "v74 category enabled" },
+      { "date": "2026-12-26", "category": "Insurance", "vendor": "Insurance Slot", "amount": 0.00, "paid": "Yes", "notes": "v74 category enabled" }
+    ],
+    "pnl_details": [
+      { "trip": "TRIP 1", "d1": "2026-12-16", "r1": "N → V", "inc1": 7550, "d2": "2026-12-17", "r2": "V → N", "inc2": 3550, "expense": 40321.85 },
+      { "trip": "TRIP 2", "d1": "2026-12-18", "r1": "N → V", "inc1": 8150, "d2": "2026-12-19", "r2": "V → N", "inc2": 20250, "expense": 35197.10 },
+      { "trip": "TRIP 3", "d1": "2026-12-20", "r1": "N → V", "inc1": 26900, "d2": "2026-12-21", "r2": "V → N", "inc2": 7100, "expense": 37321.95 },
+      { "trip": "TRIP 4", "d1": "2026-12-22", "r1": "N → V", "inc1": 28960, "d2": "2026-12-23", "r2": "V → N", "inc2": 3500, "expense": 34131.22 },
+      { "trip": "TRIP 5", "d1": "2026-12-24", "r1": "N → V", "inc1": 7300, "d2": "2026-12-25", "r2": "V → N", "inc2": 6100, "expense": 33822.25 },
+      { "trip": "TRIP 6", "d1": "2026-12-26", "r1": "N → V", "inc1": 0, "d2": "", "r2": "", "inc2": 0, "expense": 31277.40 }
+    ],
+    "tickets_all": [
+      { "date": "2026-12-16", "agent": "ANUP", "seats": 1, "seat_numbers": "U2", "status": "DONE" },
+      { "date": "2026-12-16", "agent": "MOHANTI BABU", "seats": 9, "seat_numbers": "L1A, L1B, L3, U4A, U4B, U5A, U5B, U6A, U6B", "status": "DONE" },
+      { "date": "2026-12-16", "agent": "RED BUS", "seats": 1, "seat_numbers": "U3", "status": "PENDING" },
+      { "date": "2026-12-17", "agent": "ILIYAS", "seats": 1, "seat_numbers": "L5", "status": "DONE" },
+      { "date": "2026-12-17", "agent": "MOHANTI BABU", "seats": 2, "seat_numbers": "U2A, U2B", "status": "DONE" },
+      { "date": "2026-12-17", "agent": "NEELU", "seats": 3, "seat_numbers": "L2", "status": "PENDING" },
+      { "date": "2026-12-17", "agent": "RED BUS", "seats": 5, "seat_numbers": "L4", "status": "PENDING" },
+      { "date": "2026-12-17", "agent": "SHAHRUKH", "seats": 1, "seat_numbers": "L1", "status": "DONE" },
+      { "date": "2026-12-18", "agent": "ANUP", "seats": 1, "seat_numbers": "U2", "status": "DONE" },
+      { "date": "2026-12-18", "agent": "MOHANTI BABU", "seats": 4, "seat_numbers": "L2, L3, L5, U3", "status": "DONE" },
+      { "date": "2026-12-18", "agent": "NEELU", "seats": 3, "seat_numbers": "L1A, L1B, L4", "status": "DONE" },
+      { "date": "2026-12-18", "agent": "SOMU", "seats": 1, "seat_numbers": "L1", "status": "DONE" },
+      { "date": "2026-12-19", "agent": "ANUP", "seats": 15, "seat_numbers": "L1A-L4B, U2-U4B", "status": "DONE" },
+      { "date": "2026-12-19", "agent": "LOCAL", "seats": 4, "seat_numbers": "LOCAL", "status": "DONE" },
+      { "date": "2026-12-19", "agent": "MOHANTI BABU", "seats": 6, "seat_numbers": "L1, L5A, L5B, U1A, U1B", "status": "DONE" },
+      { "date": "2026-12-19", "agent": "RED BUS", "seats": 2, "seat_numbers": "L2, L3", "status": "PENDING" },
+      { "date": "2026-12-20", "agent": "ANUP", "seats": 1, "seat_numbers": "U1", "status": "DONE" },
+      { "date": "2026-12-20", "agent": "ILIYAS", "seats": 9, "seat_numbers": "L2A, L2B, U3-U5B", "status": "DONE" },
+      { "date": "2026-12-20", "agent": "LOCAL", "seats": 7, "seat_numbers": "LOCAL", "status": "DONE" },
+      { "date": "2026-12-20", "agent": "MOHANTI BABU", "seats": 19, "seat_numbers": "L1-L6B, U2-U3B", "status": "DONE" },
+      { "date": "2026-12-20", "agent": "RED BUS", "seats": 3, "seat_numbers": "L5, U1A, U1B", "status": "PENDING" },
+      { "date": "2026-12-20", "agent": "SOMU", "seats": 4, "seat_numbers": "L2, U6, U6A, U6B", "status": "DONE" },
+      { "date": "2026-12-21", "agent": "LOCAL", "seats": 1, "seat_numbers": "LOCAL", "status": "DONE" },
+      { "date": "2026-12-21", "agent": "MOHANTI BABU", "seats": 5, "seat_numbers": "L1A, L1B, U3A, U3B", "status": "DONE" },
+      { "date": "2026-12-21", "agent": "NEELU", "seats": 4, "seat_numbers": "L3A-L4B", "status": "DONE" },
+      { "date": "2026-12-21", "agent": "RED BUS", "seats": 7, "seat_numbers": "U3, L3, U1B-U4B", "status": "PENDING" },
+      { "date": "2026-12-22", "agent": "ANUP", "seats": 1, "seat_numbers": "L2", "status": "DONE" },
+      { "date": "2026-12-22", "agent": "ASHIF AHMAD", "seats": 17, "seat_numbers": "U6, L5A-U6B", "status": "DONE" },
+      { "date": "2026-12-22", "agent": "LOCAL", "seats": 1, "seat_numbers": "LOCAL", "status": "DONE" },
+      { "date": "2026-12-22", "agent": "MOHANTI BABU", "seats": 13, "seat_numbers": "L3-U5, L1A-L3B", "status": "DONE" },
+      { "date": "2026-12-22", "agent": "RED BUS", "seats": 2, "seat_numbers": "L4A, L4B", "status": "PENDING" },
+      { "date": "2026-12-23", "agent": "MOHANTI BABU", "seats": 2, "seat_numbers": "L4A, L4B", "status": "DONE" },
+      { "date": "2026-12-23", "agent": "RED BUS", "seats": 2, "seat_numbers": "L2A, L2B", "status": "PENDING" },
+      { "date": "2026-12-23", "agent": "SOHEL", "seats": 2, "seat_numbers": "L3A, L3B", "status": "DONE" },
+      { "date": "2026-12-24", "agent": "ANUP", "seats": 1, "seat_numbers": "L1", "status": "PENDING" },
+      { "date": "2026-12-24", "agent": "MOHANTI BABU", "seats": 10, "seat_numbers": "L1A-L5B", "status": "DONE" },
+      { "date": "2026-12-24", "agent": "NEELU", "seats": 5, "seat_numbers": "U1, U1A, U1B, U2, U4", "status": "PENDING" },
+      { "date": "2026-12-24", "agent": "RED BUS", "seats": 20, "seat_numbers": "L2-U6B", "status": "PENDING" },
+      { "date": "2026-12-25", "agent": "ILIYAS", "seats": 5, "seat_numbers": "L3, L3A-L4B", "status": "DONE" },
+      { "date": "2026-12-25", "agent": "MOHANTI BABU", "seats": 1, "seat_numbers": "L1", "status": "PENDING" },
+      { "date": "2026-12-25", "agent": "NARESH VJK", "seats": 1, "seat_numbers": "U2", "status": "DONE" },
+      { "date": "2026-12-25", "agent": "RED BUS", "seats": 5, "seat_numbers": "L2, L1A-L2B", "status": "PENDING" },
+      { "date": "2026-12-26", "agent": "MOHANTI BABU", "seats": 2, "seat_numbers": "L2A, L2B", "status": "PENDING" },
+      { "date": "2026-12-26", "agent": "NEELU", "seats": 2, "seat_numbers": "L4A, L4B", "status": "PENDING" },
+      { "date": "2026-12-26", "agent": "RED BUS", "seats": 8, "seat_numbers": "L3-U3B", "status": "PENDING" }
+    ]
+  }
+  </script>
+
+  <!-- Sticky Header & Tabs -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-badge">PT</div>
+          <div>
+            <h1 class="brand-title" data-i18n="title">Potiyavala Travels</h1>
+            <p class="brand-sub" data-i18n="subtitle">Owner Read-Only Dashboard · Android &amp; PC</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <span class="chip chip-sky">
+            <span data-i18n="updated">Updated:</span>
+            <strong id="lastUpdatedText" class="tabular">27-Dec-2026 01:06 AM IST</strong>
+          </span>
+
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+          </div>
+
+          <label for="fileUpload" class="upload-btn">
+            <span data-i18n="previewFile">Preview JSON / CSV</span>
+          </label>
+          <input id="fileUpload" type="file" accept=".json,.csv,text/csv,application/json" style="display:none;" />
+        </div>
+      </div>
+
+      <div class="tabs-wrap">
+        <div class="container">
+          <div class="tabs-bar" id="tabsBar" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="overview" data-i18n="tabOverview">Overview</button>
+            <button type="button" class="tab-btn" data-tab="expenses" data-i18n="tabExpenses">Expenses &amp; Udhari</button>
+            <button type="button" class="tab-btn" data-tab="pnl" data-i18n="tabPnl">Profit / Loss (2-Day)</button>
+            <button type="button" class="tab-btn" data-tab="seats" data-i18n="tabSeats">Seats &amp; Agents</button>
+            <button type="button" class="tab-btn" data-tab="pending" data-i18n="tabPending">Pending Dates</button>
+            <button type="button" class="tab-btn" data-tab="received" data-i18n="tabReceived">Received Dates</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Note Banner -->
+    <div class="notice-bar">
+      <span id="noteBanner">Note: Data will change once pending items are cleared. (नोट: पेंडिंग क्लियर होने के बाद डेटा बदल जाएगा)</span>
+      <span id="statusMsg" class="tabular" style="color:#86efac;font-weight:700;">Ready</span>
+    </div>
+
+    <!-- Search & Filter -->
+    <div class="filter-bar">
+      <input id="searchBox" class="input" type="search" placeholder="Search date, trip, agent, seat no, category, vendor..." />
+      <select id="statusSelect" class="select">
+        <option value="ALL">All Status</option>
+        <option value="DONE">DONE / PAID</option>
+        <option value="PENDING">PENDING / UNPAID</option>
+      </select>
+    </div>
+
+    <!-- OVERVIEW PANEL (Exact 3-Row KPI Order) -->
+    <main>
+      <section id="panel-overview" class="panel active" style="background:none;border:0;padding:0;">
+        <!-- Row 1 -->
+        <div class="kpi-row-2">
+          <button type="button" class="kpi-card" data-kpi="earnings" style="border-color:rgba(34,197,94,0.35);">
+            <div class="kpi-label"><span class="c-green" data-i18n="kpiEarnings">Earnings</span><span>↗</span></div>
+            <div class="kpi-value c-green tabular" id="kpi-earnings">₹1,19,360.00</div>
+            <div class="kpi-hint" data-i18n="hintEarnings">Date, Trip Direction &amp; Total Income</div>
+          </button>
+
+          <button type="button" class="kpi-card" data-kpi="expenses" style="border-color:rgba(245,158,11,0.35);">
+            <div class="kpi-label"><span class="c-amber" data-i18n="kpiExpenses">Expenses</span><span>↗</span></div>
+            <div class="kpi-value c-amber tabular" id="kpi-expenses">₹2,12,071.77</div>
+            <div class="kpi-hint" data-i18n="hintExpenses">Paid + Unpaid (incl. Road Tax &amp; Insurance)</div>
+          </button>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="kpi-row-2">
+          <button type="button" class="kpi-card" data-kpi="pnl" style="border-color:rgba(248,113,113,0.35);">
+            <div class="kpi-label"><span class="c-red" data-i18n="kpiPnl">Profit / Loss</span><span>↗</span></div>
+            <div class="kpi-value c-red tabular" id="kpi-pnl">-₹92,711.77</div>
+            <div class="kpi-hint" data-i18n="hintPnl">2-Day Round-Trip Income vs Expenses</div>
+          </button>
+
+          <button type="button" class="kpi-card" data-kpi="paid" style="border-color:rgba(56,189,248,0.35);">
+            <div class="kpi-label"><span class="c-sky" data-i18n="kpiPaid">Paid Expenses</span><span>↗</span></div>
+            <div class="kpi-value c-sky tabular" id="kpi-paid">₹67,061.85</div>
+            <div class="kpi-hint" data-i18n="hintPaid">Settled expense entries</div>
+          </button>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="kpi-row-3">
+          <button type="button" class="kpi-card" data-kpi="seats_total" style="border-color:rgba(148,163,184,0.45);">
+            <div class="kpi-label"><span><span class="c-red" data-i18n="kpiUdhari">Udhari / Unpaid</span> · <span data-i18n="kpiTotalSeats">Total Seats</span></span><span>↗</span></div>
+            <div class="kpi-value tabular" id="kpi-seats-total">219</div>
+            <div class="kpi-hint tabular"><span class="c-red" id="kpi-udhari-sub">Udhari: ₹1,45,009.92</span> · <span data-i18n="hintSeats">Agent summary</span></div>
+          </button>
+
+          <button type="button" class="kpi-card" data-kpi="seats_done" style="border-color:rgba(34,197,94,0.35);">
+            <div class="kpi-label"><span class="c-green" data-i18n="kpiSeatsDone">Seats Done</span><span>↗</span></div>
+            <div class="kpi-value c-green tabular" id="kpi-seats-done">150</div>
+            <div class="kpi-hint" data-i18n="hintDone">Agent, Date &amp; Seat Numbers</div>
+          </button>
+
+          <button type="button" class="kpi-card" data-kpi="seats_pending" style="border-color:rgba(248,113,113,0.35);">
+            <div class="kpi-label"><span class="c-red" data-i18n="kpiSeatsPending">Seats Pending</span><span>↗</span></div>
+            <div class="kpi-value c-red tabular" id="kpi-seats-pending">69</div>
+            <div class="kpi-hint" data-i18n="hintPending">Agent, Date &amp; Seat Numbers</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- EXPENSES & UDHARI PANEL -->
+      <section id="panel-expenses" class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="tabExpenses">Expenses &amp; Udhari</h2>
+          <span class="pill pill-pending tabular" id="udhariSummaryPill">Udhari: ₹1,45,009.92</span>
+        </div>
+        <div class="cat-chips" id="categoryChips"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Vendor / Notes</th>
+                <th class="center">Status</th>
+                <th class="num">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="expensesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PROFIT / LOSS (2-DAY ROUND TRIP) PANEL -->
+      <section id="panel-pnl" class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="tabPnl">Profit / Loss (2-Day)</h2>
+          <span class="pill pill-pending tabular">-₹92,711.77</span>
+        </div>
+        <div class="pnl-grid" id="pnlGrid"></div>
+      </section>
+
+      <!-- SEATS & AGENTS PANEL -->
+      <section id="panel-seats" class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="tabSeats">Seats &amp; Agents</h2>
+          <span class="tabular" style="font-size:13px;color:var(--muted);">Done Green · Pending Red</span>
+        </div>
+        <div class="agent-grid" id="agentGrid"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Agent</th>
+                <th>Seat Numbers</th>
+                <th class="num">Seats</th>
+                <th class="center">Status</th>
+              </tr>
+            </thead>
+            <tbody id="seatsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PENDING DATES PANEL -->
+      <section id="panel-pending" class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title c-red" data-i18n="tabPending">Pending Dates</h2>
+          <span class="pill pill-pending tabular">69 Seats</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Agent</th>
+                <th>Seat Numbers</th>
+                <th class="num">Seats</th>
+              </tr>
+            </thead>
+            <tbody id="pendingBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- RECEIVED DATES PANEL -->
+      <section id="panel-received" class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title c-green" data-i18n="tabReceived">Received Dates</h2>
+          <span class="pill pill-done tabular">150 Seats</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Agent</th>
+                <th>Seat Numbers</th>
+                <th class="num">Seats</th>
+              </tr>
+            </thead>
+            <tbody id="receivedBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- DEDICATED BOTTOM PRINT REPORT SECTION -->
+    <section class="print-section-box no-print" aria-label="Print Report">
+      <div>
+        <div class="pill pill-done" style="margin-bottom:6px;">PDF EXPORT</div>
+        <h2 class="panel-title" style="margin:0;" data-i18n="printTitle">Print Report</h2>
+        <p class="brand-sub" data-i18n="printDesc">Select From &amp; To dates for a clean white-background PDF report.</p>
+      </div>
+      <div class="print-controls">
+        <div>
+          <label class="field-label" for="fromDate" data-i18n="fromDate">From Date</label>
+          <input id="fromDate" class="input" type="date" value="2026-12-16" style="min-width:150px;" />
+        </div>
+        <div>
+          <label class="field-label" for="toDate" data-i18n="toDate">To Date</label>
+          <input id="toDate" class="input" type="date" value="2026-12-26" style="min-width:150px;" />
+        </div>
+        <div>
+          <label class="field-label" for="reportSectionSelect" data-i18n="reportSection">Report Section</label>
+          <select id="reportSectionSelect" class="select" style="min-width:190px;">
+            <option value="overview" data-i18n="tabOverview">Overview</option>
+            <option value="expenses_udhari" data-i18n="tabExpenses">Expenses &amp; Udhari</option>
+            <option value="pnl_2day" data-i18n="tabPnl">Profit / Loss (2-Day)</option>
+            <option value="seats_agents" data-i18n="tabSeats">Seats &amp; Agents</option>
+            <option value="pending_dates" data-i18n="tabPending">Pending Dates</option>
+            <option value="received_dates" data-i18n="tabReceived">Received Dates</option>
+            <option value="all" data-i18n="reportAll">All Data</option>
+          </select>
+        </div>
+        <button type="button" id="printPdfBtn" class="print-btn" data-i18n="printBtn">Print PDF</button>
+      </div>
+    </section>
+  </div>
+<!-- ... existing ... -->
+          printTitle: 'Print Report',
+          printDesc: 'Select From & To dates for a clean white-background PDF report.',
+          fromDate: 'From Date',
+          toDate: 'To Date',
+          reportSection: 'Report Section',
+          reportAll: 'All Data',
+          printBtn: 'Print PDF'
+        },
+        hi: {
+          title: 'पोटियावाला ट्रैवल्स',
+          subtitle: 'मालिक का हिसाब (सिर्फ देखने के लिए) · Android व PC',
+          updated: 'अपडेट:',
+          previewFile: 'JSON / CSV देखें',
+          tabOverview: 'मुख्य सारांश',
+          tabExpenses: 'खर्च व उधारी',
+          tabPnl: 'लाभ / हानि (2-दिन)',
+          tabSeats: 'सीटें व एजेंट',
+          tabPending: 'पेंडिंग तारीखें',
+          tabReceived: 'प्राप्त तारीखें',
+          note: 'नोट: पेंडिंग क्लियर होने के बाद डेटा बदल जाएगा।',
+          kpiEarnings: 'कमाई',
+          kpiExpenses: 'कुल खर्च',
+          kpiPnl: 'लाभ / हानि',
+          kpiPaid: 'जमा खर्च',
+          kpiUdhari: 'उधारी / बाकी',
+          kpiTotalSeats: 'कुल सीटें',
+          kpiSeatsDone: 'सीटें जमा',
+          kpiSeatsPending: 'सीटें बाकी',
+          hintEarnings: 'तारीख, ट्रिप दिशा और कुल कमाई',
+          hintExpenses: 'जमा व बाकी (रोड टैक्स व बीमा सहित)',
+          hintPnl: '2-दिन राउंड-ट्रिप कमाई बनाम खर्च',
+          hintPaid: 'भुगतान हो चुके खर्च',
+          hintSeats: 'एजेंट सारांश',
+          hintDone: 'एजेंट, तारीख व सीट नंबर',
+          hintPending: 'एजेंट, तारीख व सीट नंबर',
+          printTitle: 'प्रिंट रिपोर्ट',
+          printDesc: 'तारीख और सेक्शन चुनें और साफ़ सफ़ेद PDF रिपोर्ट प्रिंट करें।',
+          fromDate: 'कब से',
+          toDate: 'कब तक',
+          reportSection: 'रिपोर्ट सेक्शन',
+          reportAll: 'पूरा डेटा (All)',
+          printBtn: 'प्रिंट PDF'
+        }
+      };
+<!-- ... existing ... -->
+      function buildPrintReport() {
+        const from = document.getElementById('fromDate').value || '2026-12-16';
+        const to = document.getElementById('toDate').value || '2026-12-26';
+        const section = document.getElementById('reportSectionSelect').value || 'overview';
+        const inRange = (d) => !d || (d >= from && d <= to);
+
+        const earn = (DATA.earnings_details || []).filter((r) => inRange(r.date));
+        const exp = (DATA.expenses_all || []).filter((r) => inRange(r.date));
+        const tickets = (DATA.tickets_all || []).filter((r) => inRange(r.date));
+        const pnlBlocks = (DATA.pnl_details || []).filter((b) =>
+          (b.d1 && inRange(b.d1)) || (b.d2 && inRange(b.d2))
+        );
+
+        const earnSum = earn.reduce((s, r) => s + Number(r.income || 0), 0);
+        const expSum = exp.reduce((s, r) => s + Number(r.amount || 0), 0);
+        const paidRows = exp.filter((r) => r.paid === 'Yes');
+        const unpaidRows = exp.filter((r) => r.paid === 'No');
+        const paidSum = paidRows.reduce((s, r) => s + Number(r.amount || 0), 0);
+        const udhariSum = unpaidRows.reduce((s, r) => s + Number(r.amount || 0), 0);
+        const doneTickets = tickets.filter((t) => t.status === 'DONE');
+        const pendingTickets = tickets.filter((t) => t.status === 'PENDING');
+        const doneSeats = doneTickets.reduce((s, t) => s + Number(t.seats || 0), 0);
+        const pendingSeats = pendingTickets.reduce((s, t) => s + Number(t.seats || 0), 0);
+
+        const sectionLabels = {
+          overview: 'Overview',
+          expenses_udhari: 'Expenses & Udhari',
+          pnl_2day: 'Profit / Loss (2-Day)',
+          seats_agents: 'Seats & Agents',
+          pending_dates: 'Pending Dates',
+          received_dates: 'Received Dates',
+          all: 'All Data'
+        };
+
+        const headerBox = `
+          <div class="p-box">
+            <h1 style="margin:0;font-size:18pt;">Potiyavala Travels — Owner PDF Report</h1>
+            <div style="font-size:10pt;color:#334155;margin-top:4px;">
+              Section: <strong>${esc(sectionLabels[section] || section)}</strong> · Range: <strong>${esc(from)}</strong> to <strong>${esc(to)}</strong> · Updated: <strong>${esc(DATA.last_updated)}</strong>
+            </div>
+            <div style="font-size:9.5pt;color:#92400e;margin-top:4px;">
+              Note: Data will change once pending items are cleared. (नोट: पेंडिंग क्लियर होने के बाद डेटा बदल जाएगा)
+            </div>
+          </div>
+        `;
+
+        const overviewHtml = `
+          <div class="p-box">
+            <h2 class="p-title">Overview Summary</h2>
+            <table class="p-table">
+              <thead><tr><th>Earnings</th><th>Expenses</th><th>Profit / Loss</th><th>Paid</th><th>Udhari</th><th>Seats (Total / Done / Pending)</th></tr></thead>
+              <tbody><tr>
+                <td>${fmtINR(earnSum, 2)}</td>
+                <td>${fmtINR(expSum, 2)}</td>
+                <td>${fmtINR(earnSum - expSum, 2)}</td>
+                <td>${fmtINR(paidSum, 2)}</td>
+                <td>${fmtINR(udhariSum, 2)}</td>
+                <td>${doneSeats + pendingSeats} / ${doneSeats} / ${pendingSeats}</td>
+              </tr></tbody>
+            </table>
+          </div>
+          <div class="p-box">
+            <h2 class="p-title">Earnings by Date &amp; Trip Direction</h2>
+            <table class="p-table"><thead><tr><th>Date</th><th>Trip Direction</th><th class="num">Seats</th><th class="num">Income</th></tr></thead><tbody>
+              ${earn.map((r) => `<tr><td>${esc(r.date)}</td><td>${esc(r.trip_direction)}</td><td class="num">${r.seats}</td><td class="num">${fmtINR(r.income, 0)}</td></tr>`).join('') || '<tr><td colspan="4">No earnings in selected range</td></tr>'}
+            </tbody></table>
+          </div>
+        `;
+
+        const expensesHtml = `
+          <div class="p-box">
+            <h2 class="p-title">Expenses &amp; Udhari (Paid &amp; Unpaid · incl. Road Tax &amp; Insurance)</h2>
+            <table class="p-table"><thead><tr><th>Date</th><th>Category</th><th>Vendor / Notes</th><th>Status</th><th class="num">Amount</th></tr></thead><tbody>
+              ${exp.map((r) => `<tr><td>${esc(r.date)}</td><td>${esc(r.category)}</td><td>${esc(r.vendor)}${r.notes ? ' — ' + esc(r.notes) : ''}</td><td>${r.paid === 'No' ? 'UNPAID' : 'PAID'}</td><td class="num">${fmtINR(r.amount, 2)}</td></tr>`).join('') || '<tr><td colspan="5">No expenses in selected range</td></tr>'}
+            </tbody></table>
+          </div>
+        `;
+
+        const pnlHtml = `
+          <div class="p-box">
+            <h2 class="p-title">Profit / Loss (2-Day Round-Trip)</h2>
+            <table class="p-table"><thead><tr><th>Trip</th><th>Day 1 &amp; Route</th><th class="num">Inc 1</th><th>Day 2 &amp; Route</th><th class="num">Inc 2</th><th class="num">2-Day Expense</th><th class="num">2-Day P/L</th></tr></thead><tbody>
+              ${pnlBlocks.map((b) => {
+                const net = (Number(b.inc1 || 0) + Number(b.inc2 || 0)) - Number(b.expense || 0);
+                return `<tr>
+                  <td>${esc(b.trip)}</td>
+                  <td>${esc(b.d1)} (${esc(b.r1)})</td>
+                  <td class="num">${fmtINR(b.inc1, 0)}</td>
+                  <td>${b.d2 ? esc(b.d2) + ' (' + esc(b.r2) + ')' : '-'}</td>
+                  <td class="num">${b.d2 ? fmtINR(b.inc2, 0) : '-'}</td>
+                  <td class="num">-${fmtINR(b.expense, 2)}</td>
+                  <td class="num">${net >= 0 ? '+' : '-'}${fmtINR(Math.abs(net), 2)}</td>
+                </tr>`;
+              }).join('') || '<tr><td colspan="7">No 2-day trips in selected range</td></tr>'}
+            </tbody></table>
+          </div>
+        `;
+
+        const agentMap = {};
+        tickets.forEach((t) => {
+          if (!agentMap[t.agent]) agentMap[t.agent] = { done: 0, pending: 0 };
+          if (t.status === 'DONE') agentMap[t.agent].done += Number(t.seats || 0);
+          else agentMap[t.agent].pending += Number(t.seats || 0);
+        });
+
+        const seatsAgentsHtml = `
+          <div class="p-box">
+            <h2 class="p-title">Seats &amp; Agents Summary</h2>
+            <table class="p-table" style="margin-bottom:10px;"><thead><tr><th>Agent</th><th class="num">DONE Seats</th><th class="num">PENDING Seats</th><th class="num">Total</th></tr></thead><tbody>
+              ${Object.keys(agentMap).sort().map((a) => `<tr><td>${esc(a)}</td><td class="num">${agentMap[a].done}</td><td class="num">${agentMap[a].pending}</td><td class="num">${agentMap[a].done + agentMap[a].pending}</td></tr>`).join('') || '<tr><td colspan="4">No agent data</td></tr>'}
+            </tbody></table>
+            <table class="p-table"><thead><tr><th>Date</th><th>Agent</th><th>Seat Numbers</th><th class="num">Seats</th><th>Status</th></tr></thead><tbody>
+              ${tickets.map((t) => `<tr><td>${esc(t.date)}</td><td>${esc(t.agent)}</td><td>${esc(t.seat_numbers)}</td><td class="num">${t.seats}</td><td>${t.status}</td></tr>`).join('') || '<tr><td colspan="5">No tickets in selected range</td></tr>'}
+            </tbody></table>
+          </div>
+        `;
+
+        const pendingHtml = `
+          <div class="p-box">
+            <h2 class="p-title">Pending Dates</h2>
+            <table class="p-table"><thead><tr><th>Date</th><th>Agent</th><th>Seat Numbers</th><th class="num">Seats</th></tr></thead><tbody>
+              ${pendingTickets.map((t) => `<tr><td>${esc(t.date)}</td><td>${esc(t.agent)}</td><td>${esc(t.seat_numbers)}</td><td class="num">${t.seats}</td></tr>`).join('') || '<tr><td colspan="4">No pending seats in selected range</td></tr>'}
+            </tbody></table>
+          </div>
+        `;
+
+        const receivedHtml = `
+          <div class="p-box">
+            <h2 class="p-title">Received Dates</h2>
+            <table class="p-table"><thead><tr><th>Date</th><th>Agent</th><th>Seat Numbers</th><th class="num">Seats</th></tr></thead><tbody>
+              ${doneTickets.map((t) => `<tr><td>${esc(t.date)}</td><td>${esc(t.agent)}</td><td>${esc(t.seat_numbers)}</td><td class="num">${t.seats}</td></tr>`).join('') || '<tr><td colspan="4">No received seats in selected range</td></tr>'}
+            </tbody></table>
+          </div>
+        `;
+
+        let bodyHtml = '';
+        if (section === 'overview') bodyHtml = overviewHtml;
+        else if (section === 'expenses_udhari') bodyHtml = expensesHtml;
+        else if (section === 'pnl_2day') bodyHtml = pnlHtml;
+        else if (section === 'seats_agents') bodyHtml = seatsAgentsHtml;
+        else if (section === 'pending_dates') bodyHtml = pendingHtml;
+        else if (section === 'received_dates') bodyHtml = receivedHtml;
+        else {
+          bodyHtml =
+            overviewHtml +
+            '<div class="p-break"></div>' +
+            expensesHtml +
+            pnlHtml +
+            '<div class="p-break"></div>' +
+            seatsAgentsHtml +
+            pendingHtml +
+            receivedHtml;
+        }
+
+        document.getElementById('printSheet').innerHTML = headerBox + bodyHtml;
+      }
+
+      // Unified Document Delegation (Works reliably on Android Chrome/WebView & PC)
+<!-- ... existing ... -->
