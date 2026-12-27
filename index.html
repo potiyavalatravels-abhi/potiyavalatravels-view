@@ -251,12 +251,139 @@
 
     .print-sheet { display: none; }
 
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .mode-switch button {
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      font-size: 12px;
+    }
+    .mode-switch button.active {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #08101c;
+      font-weight: 800;
+    }
+
+    /* Android Compact Layout (inspired by 4th reference image) */
+    body.android-layout .container { max-width: 540px; padding: 10px; }
+    body.android-layout .header { padding: 10px 12px; border-radius: 14px; gap: 8px; }
+    body.android-layout .brand-badge { width: 36px; height: 36px; font-size: 14px; border-radius: 11px; }
+    body.android-layout .brand-title { font-size: 16px; }
+    body.android-layout .brand-sub { font-size: 11px; }
+    body.android-layout .status-chip { font-size: 10px; padding: 4px 8px; }
+    body.android-layout .tabs {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      gap: 6px;
+      margin: 10px 0;
+      padding-bottom: 2px;
+    }
+    body.android-layout .tabs::-webkit-scrollbar { display: none; }
+    body.android-layout .tabs button {
+      flex: 0 0 auto;
+      padding: 7px 11px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    body.android-layout .filter-card {
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 12px;
+    }
+    body.android-layout .filter-card .field:nth-child(3) { grid-column: span 2; }
+    body.android-layout .filter-card .field:nth-child(4) { grid-column: span 2; }
+    body.android-layout .range-banner {
+      grid-template-columns: 1fr auto;
+      gap: 6px 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+    }
+    body.android-layout .range-label { grid-column: 1; font-size: 12px; }
+    body.android-layout .version-gold-badge { grid-column: 2; justify-self: end; font-size: 12px; }
+    body.android-layout .range-center { grid-column: span 2; justify-self: start; }
+    body.android-layout .range-dates-pill { font-size: 12px; padding: 3px 10px; }
+    body.android-layout .kpi-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    body.android-layout .kpi { padding: 10px 10px; border-radius: 12px; }
+    body.android-layout .kpi-label { font-size: 9px; letter-spacing: 0.04em; }
+    body.android-layout .kpi-value { font-size: 15px; margin: 4px 0 2px; }
+    body.android-layout .kpi-note { font-size: 10px; line-height: 1.25; }
+    body.android-layout .kpi.wide {
+      grid-column: span 3;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    body.android-layout .seat-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    body.android-layout .seat-pill { min-width: 0; padding: 7px 6px; text-align: center; }
+    body.android-layout .seat-pill .kpi-value { font-size: 17px !important; }
+    body.android-layout .panel { padding: 12px; margin-top: 10px; border-radius: 14px; }
+    body.android-layout .print-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    body.android-layout .print-grid .field:nth-child(3) { grid-column: span 2; }
+    body.android-layout .print-grid .field:nth-child(4) { grid-column: span 2; }
+
+    /* Force PC layout even on narrow screen when PC mode is selected */
+    body.pc-layout .container { min-width: 1080px; }
+
     @media (max-width: 880px) {
-      .kpi-grid { grid-template-columns: 1fr; }
-      .kpi.wide { grid-column: span 1; }
-      .filter-card, .print-grid { grid-template-columns: 1fr 1fr; }
-      .range-banner { grid-template-columns: 1fr; justify-items: start; gap: 8px; }
-      .range-label, .range-center, .version-gold-badge { grid-column: 1; justify-self: start; }
+      body:not(.pc-layout) .container { max-width: 540px; padding: 10px; }
+      body:not(.pc-layout) .header { padding: 10px 12px; border-radius: 14px; gap: 8px; }
+      body:not(.pc-layout) .brand-badge { width: 36px; height: 36px; font-size: 14px; border-radius: 11px; }
+      body:not(.pc-layout) .brand-title { font-size: 16px; }
+      body:not(.pc-layout) .brand-sub { font-size: 11px; }
+      body:not(.pc-layout) .status-chip { font-size: 10px; padding: 4px 8px; }
+      body:not(.pc-layout) .tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        gap: 6px;
+        margin: 10px 0;
+        padding-bottom: 2px;
+      }
+      body:not(.pc-layout) .tabs::-webkit-scrollbar { display: none; }
+      body:not(.pc-layout) .tabs button {
+        flex: 0 0 auto;
+        padding: 7px 11px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      body:not(.pc-layout) .filter-card { grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; border-radius: 12px; }
+      body:not(.pc-layout) .filter-card .field:nth-child(3),
+      body:not(.pc-layout) .filter-card .field:nth-child(4) { grid-column: span 2; }
+      body:not(.pc-layout) .range-banner { grid-template-columns: 1fr auto; gap: 6px 10px; padding: 9px 12px; border-radius: 12px; }
+      body:not(.pc-layout) .range-label { grid-column: 1; font-size: 12px; }
+      body:not(.pc-layout) .version-gold-badge { grid-column: 2; justify-self: end; font-size: 12px; }
+      body:not(.pc-layout) .range-center { grid-column: span 2; justify-self: start; }
+      body:not(.pc-layout) .range-dates-pill { font-size: 12px; padding: 3px 10px; }
+      body:not(.pc-layout) .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      body:not(.pc-layout) .kpi { padding: 10px 10px; border-radius: 12px; }
+      body:not(.pc-layout) .kpi-label { font-size: 9px; letter-spacing: 0.04em; }
+      body:not(.pc-layout) .kpi-value { font-size: 15px; margin: 4px 0 2px; }
+      body:not(.pc-layout) .kpi-note { font-size: 10px; line-height: 1.25; }
+      body:not(.pc-layout) .kpi.wide { grid-column: span 3; flex-direction: column; align-items: stretch; gap: 8px; }
+      body:not(.pc-layout) .seat-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      body:not(.pc-layout) .seat-pill { min-width: 0; padding: 7px 6px; text-align: center; }
+      body:not(.pc-layout) .seat-pill .kpi-value { font-size: 17px !important; }
+      body:not(.pc-layout) .panel { padding: 12px; margin-top: 10px; border-radius: 14px; }
+      body:not(.pc-layout) .print-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+      body:not(.pc-layout) .print-grid .field:nth-child(3),
+      body:not(.pc-layout) .print-grid .field:nth-child(4) { grid-column: span 2; }
     }
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -295,6 +422,11 @@
       </div>
       <div class="header-actions">
         <span class="status-chip" id="uiUpdated">Updated: 27-Dec-2026 03:49 AM IST</span>
+        <div class="mode-switch" role="group" aria-label="Layout Mode">
+          <button type="button" id="btnModeAuto" class="active" onclick="setLayoutMode('auto')">Auto</button>
+          <button type="button" id="btnModeAndroid" onclick="setLayoutMode('android')">Android</button>
+          <button type="button" id="btnModePc" onclick="setLayoutMode('pc')">PC</button>
+        </div>
         <button type="button" id="btnEn" class="active" onclick="setLang('en')">EN</button>
         <button type="button" id="btnHi" onclick="setLang('hi')">हिंदी</button>
       </div>
@@ -476,7 +608,22 @@
         document.getElementById('globalFrom').value = document.getElementById('fromDate').value;
         document.getElementById('globalTo').value = document.getElementById('toDate').value;
       }
-      renderAll();
+      function setLayoutMode(mode) {
+      const chosen = (mode === 'android' || mode === 'pc') ? mode : 'auto';
+      try { localStorage.setItem('pt_layout_mode', chosen); } catch (e) {}
+      document.body.classList.remove('android-layout', 'pc-layout');
+      if (chosen === 'android') document.body.classList.add('android-layout');
+      if (chosen === 'pc') document.body.classList.add('pc-layout');
+      document.getElementById('btnModeAuto')?.classList.toggle('active', chosen === 'auto');
+      document.getElementById('btnModeAndroid')?.classList.toggle('active', chosen === 'android');
+      document.getElementById('btnModePc')?.classList.toggle('active', chosen === 'pc');
+    }
+    (function initLayoutMode() {
+      let saved = 'auto';
+      try { saved = localStorage.getItem('pt_layout_mode') || 'auto'; } catch (e) {}
+      setLayoutMode(saved);
+    })();
+    renderAll();
     }
     function resetDateFilter() {
       document.getElementById('globalFrom').value = DATA.range_from;
