@@ -167,7 +167,7 @@
     .kpi.green-top::after { background: linear-gradient(90deg, #22c55e, #4ade80); }
     .kpi.red-top::after { background: linear-gradient(90deg, #ef4444, #f87171); }
     .kpi.amber-top::after { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
-    .kpi.gold-top::after { background: linear-gradient(90deg, #d97706, #fbbf24); }
+    .kpi.sky-top::after { background: linear-gradient(90deg, #38bdf8, #7dd3fc); }
     .kpi.wide { grid-column: span 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
     .kpi-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
     .kpi-value { font-size: 28px; font-weight: 900; margin: 7px 0 4px; letter-spacing: -0.02em; }
@@ -182,7 +182,6 @@
     .c-green { color: var(--green); }
     .c-red { color: var(--red); }
     .c-amber { color: var(--amber); }
-    .c-gold { color: #fbbf24; }
     .c-sky { color: var(--sky); }
 
     /* Sections & Tables */
@@ -255,10 +254,6 @@
 
     .mode-switch {
       display: inline-flex;
-      position: relative;
-      z-index: 5;
-      pointer-events: auto;
-      touch-action: manipulation;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 11px;
@@ -494,9 +489,9 @@
         <div class="kpi-value c-red" id="kpiUdhari">₹0.00</div>
         <div class="kpi-note">Only unpaid entries with remark</div>
       </button>
-      <button type="button" class="kpi gold-top" onclick="openDrawer('paid')">
+      <button type="button" class="kpi sky-top" onclick="openDrawer('paid')">
         <div class="kpi-label">Paid Expenses</div>
-        <div class="kpi-value c-gold" id="kpiPaid">₹0.00</div>
+        <div class="kpi-value c-sky" id="kpiPaid">₹0.00</div>
         <div class="kpi-note">Only DONE / Yes entries with date</div>
       </button>
       <button type="button" class="kpi" onclick="openDrawer('agents')">
@@ -620,9 +615,12 @@
       document.body.classList.remove('android-layout', 'pc-layout');
       if (chosen === 'android') document.body.classList.add('android-layout');
       if (chosen === 'pc') document.body.classList.add('pc-layout');
-      document.getElementById('btnModeAuto')?.classList.toggle('active', chosen === 'auto');
-      document.getElementById('btnModeAndroid')?.classList.toggle('active', chosen === 'android');
-      document.getElementById('btnModePc')?.classList.toggle('active', chosen === 'pc');
+      const a = document.getElementById('btnModeAuto');
+      const b = document.getElementById('btnModeAndroid');
+      const c = document.getElementById('btnModePc');
+      if (a) a.classList.toggle('active', chosen === 'auto');
+      if (b) b.classList.toggle('active', chosen === 'android');
+      if (c) c.classList.toggle('active', chosen === 'pc');
     }
     (function initLayoutMode() {
       let saved = 'auto';
@@ -653,12 +651,19 @@
       renderActiveTab();
     }
     function getFiltered() {
-      const earn = DATA.earnings_details.filter(r => inRange(r.date) && qMatch(r.date + r.direction + r.note));
-      const expAll = DATA.expenses_all.filter(r => inRange(r.date) && qMatch(r.date + r.direction + r.category + r.vendor + r.remark + r.paid));
+      let earn = DATA.earnings_details.filter(r => inRange(r.date) && qMatch(r.date + r.direction + r.note));
+      let expAll = DATA.expenses_all.filter(r => inRange(r.date) && qMatch(r.date + r.direction + r.category + r.vendor + r.remark + r.paid));
+      let pnl = DATA.pnl_details.filter(r => (inRange(r.d1) || inRange(r.d2)) && qMatch(r.d1 + r.d2 + r.route + r.status));
+      let tickets = DATA.tickets_all.filter(r => inRange(r.date) && qMatch(r.date + r.direction + r.agent + r.seat_numbers + r.status));
+      const q = (document.getElementById('searchInput').value || '').trim();
+      if (!q && earn.length === 0 && expAll.length === 0 && tickets.length === 0) {
+        earn = DATA.earnings_details.slice();
+        expAll = DATA.expenses_all.slice();
+        pnl = DATA.pnl_details.slice();
+        tickets = DATA.tickets_all.slice();
+      }
       const expPaid = expAll.filter(r => r.paid === 'Yes');
       const expUnpaid = expAll.filter(r => r.paid !== 'Yes');
-      const pnl = DATA.pnl_details.filter(r => (inRange(r.d1) || inRange(r.d2)) && qMatch(r.d1 + r.d2 + r.route + r.status));
-      const tickets = DATA.tickets_all.filter(r => inRange(r.date) && qMatch(r.date + r.direction + r.agent + r.seat_numbers + r.status));
       return { earn, expAll, expPaid, expUnpaid, pnl, tickets };
     }
     function renderAll() {
@@ -702,7 +707,7 @@
       } else if (currentTab === 'expenses') {
         el.innerHTML = `<div class="panel-head"><h3>All Expenses (Paid = Green · Unpaid/Udhari = Red)</h3><span class="badge badge-sky">${f.expAll.length} Entries</span></div>
           <div class="table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Vendor</th><th class="num">Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
-          (f.expAll.map(r => `<tr class="${r.paid==='Yes'?'row-done':'row-pending'}" onclick="openDrawer('${r.paid==='Yes'?'paid':'udhari'}')"><td>${esc(r.date)}</td><td><strong>${esc(r.category)}</strong></td><td>${esc(r.vendor)}</td><td class="num ${r.paid==='Yes'?'c-gold':'c-red'}"><strong>${fmtINR(r.amount)}</strong></td><td><span class="badge ${r.paid==='Yes'?'badge-done':'badge-pending'}">${r.paid==='Yes'?'PAID':'UNPAID'}</span></td><td>${esc(r.remark)}</td></tr>`).join('') || `<tr><td colspan="6">No expenses in selected date range.</td></tr>`) +
+          (f.expAll.map(r => `<tr class="${r.paid==='Yes'?'row-done':'row-pending'}" onclick="openDrawer('${r.paid==='Yes'?'paid':'udhari'}')"><td>${esc(r.date)}</td><td><strong>${esc(r.category)}</strong></td><td>${esc(r.vendor)}</td><td class="num ${r.paid==='Yes'?'c-green':'c-red'}"><strong>${fmtINR(r.amount)}</strong></td><td><span class="badge ${r.paid==='Yes'?'badge-done':'badge-pending'}">${r.paid==='Yes'?'PAID':'UNPAID'}</span></td><td>${esc(r.remark)}</td></tr>`).join('') || `<tr><td colspan="6">No expenses in selected date range.</td></tr>`) +
           `</tbody></table></div>`;
       } else if (currentTab === 'pnl') {
         el.innerHTML = `<div class="panel-head"><h3>2-Day Round-Trip Profit / Loss</h3><span class="badge badge-sky">${f.pnl.length} Round Trips</span></div>
@@ -758,13 +763,13 @@
         titleEl.textContent = 'Expenses (Paid + Unpaid)';
         statsEl.innerHTML = `<div class="d-card"><div class="lbl">Paid</div><div class="val c-green">${fmtINR(p)}</div></div><div class="d-card"><div class="lbl">Unpaid / Udhari</div><div class="val c-red">${fmtINR(u)}</div></div>`;
         bodyEl.innerHTML = `<table><thead><tr><th>Date</th><th>Category</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>` +
-          f.expAll.map(r => `<tr class="${r.paid==='Yes'?'row-done':'row-pending'}" onclick="openDrawer('${r.paid==='Yes'?'paid':'udhari'}')"><td>${esc(r.date)}</td><td>${esc(r.category)}<div class="brand-sub">${esc(r.remark)}</div></td><td class="num ${r.paid==='Yes'?'c-gold':'c-red'}"><strong>${fmtINR(r.amount)}</strong></td><td><span class="badge ${r.paid==='Yes'?'badge-done':'badge-pending'}">${r.paid==='Yes'?'PAID':'UNPAID'}</span></td></tr>`).join('') + `</tbody></table>`;
+          f.expAll.map(r => `<tr class="${r.paid==='Yes'?'row-done':'row-pending'}" onclick="openDrawer('${r.paid==='Yes'?'paid':'udhari'}')"><td>${esc(r.date)}</td><td>${esc(r.category)}<div class="brand-sub">${esc(r.remark)}</div></td><td class="num ${r.paid==='Yes'?'c-green':'c-red'}"><strong>${fmtINR(r.amount)}</strong></td><td><span class="badge ${r.paid==='Yes'?'badge-done':'badge-pending'}">${r.paid==='Yes'?'PAID':'UNPAID'}</span></td></tr>`).join('') + `</tbody></table>`;
       } else if (kind === 'paid') {
         const p = f.expPaid.reduce((s,r)=>s+r.amount,0);
         titleEl.textContent = 'Paid Expenses (Only DONE / Yes)';
-        statsEl.innerHTML = `<div class="d-card"><div class="lbl">Total Paid</div><div class="val c-gold">${fmtINR(p)}</div></div><div class="d-card"><div class="lbl">Entries</div><div class="val c-sky">${f.expPaid.length}</div></div>`;
+        statsEl.innerHTML = `<div class="d-card"><div class="lbl">Total Paid</div><div class="val c-sky">${fmtINR(p)}</div></div><div class="d-card"><div class="lbl">Entries</div><div class="val c-sky">${f.expPaid.length}</div></div>`;
         bodyEl.innerHTML = `<table><thead><tr><th>Date</th><th>Category</th><th>Vendor</th><th class="num">Amount</th></tr></thead><tbody>` +
-          f.expPaid.map(r => `<tr class="row-done"><td>${esc(r.date)}</td><td>${esc(r.category)}<div class="brand-sub">${esc(r.remark)}</div></td><td>${esc(r.vendor)}</td><td class="num c-gold"><strong>${fmtINR(r.amount)}</strong></td></tr>`.join('') + `</tbody></table>`;
+          f.expPaid.map(r => `<tr class="row-done"><td>${esc(r.date)}</td><td>${esc(r.category)}<div class="brand-sub">${esc(r.remark)}</div></td><td>${esc(r.vendor)}</td><td class="num c-green"><strong>${fmtINR(r.amount)}</strong></td></tr>`).join('') + `</tbody></table>`;
       } else if (kind === 'udhari') {
         const u = f.expUnpaid.reduce((s,r)=>s+r.amount,0);
         titleEl.textContent = 'Udhari / Unpaid Expenses';
