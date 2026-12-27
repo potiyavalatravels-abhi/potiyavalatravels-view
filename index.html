@@ -444,7 +444,8 @@
 
     <nav class="tabs" id="tabBar">
       <button type="button" class="active" data-tab="overview" onclick="switchTab('overview')">Overview</button>
-      <button type="button" data-tab="expenses" onclick="switchTab('expenses')">Expenses &amp; Udhari</button>
+      <button type="button" data-tab="expenses" onclick="switchTab('expenses')">Expenses</button>
+      <button type="button" data-tab="udhari" onclick="switchTab('udhari')">Udhari</button>
       <button type="button" data-tab="pnl" onclick="switchTab('pnl')">Profit / Loss (2-Day)</button>
       <button type="button" data-tab="seats" onclick="switchTab('seats')">Seats &amp; Agents</button>
       <button type="button" data-tab="pending" onclick="switchTab('pending')">Pending Dates</button>
@@ -553,7 +554,8 @@
           <select id="reportSectionSelect">
             <option value="all">All Data (Full Colour Report)</option>
             <option value="overview">Overview</option>
-            <option value="expenses_udhari">Expenses &amp; Udhari</option>
+            <option value="expenses_udhari">Expenses</option>
+            <option value="udhari_only">Udhari (Unpaid Only)</option>
             <option value="pnl_2day">Profit / Loss (2-Day)</option>
             <option value="seats_agents">Seats &amp; Agents</option>
             <option value="pending_dates">Pending Dates (Red)</option>
@@ -647,12 +649,20 @@
       renderAll();
     }
     function setLang(lang) {
-      document.getElementById('btnEn').classList.toggle('active', lang === 'en');
-      document.getElementById('btnHi').classList.toggle('active', lang === 'hi');
-      document.getElementById('uiTitle').textContent = lang === 'hi' ? 'पोटियावाला ट्रैवल्स' : 'Potiyavala Travels';
-      document.getElementById('uiSubtitle').textContent = lang === 'hi' ? 'मालिक का हिसाब (सिर्फ देखने के लिए) · Android व PC' : 'Owner Read-Only Dashboard · Android & PC';
-      document.getElementById('printTitle').textContent = lang === 'hi' ? 'रंगीन PDF रिपोर्ट' : 'Executive PDF Report';
-      document.getElementById('rangeBannerLabel').textContent = lang === 'hi' ? 'चुनी गई तारीखों की रेंज:' : 'Showing selected dates range:';
+      const isHi = lang === 'hi';
+      document.getElementById('btnEn').classList.toggle('active', !isHi);
+      document.getElementById('btnHi').classList.toggle('active', isHi);
+      document.getElementById('uiTitle').textContent = isHi ? 'पोटियावाला ट्रैवल्स' : 'Potiyavala Travels';
+      document.getElementById('uiSubtitle').textContent = isHi ? 'मालिक का हिसाब (सिर्फ देखने के लिए) · Android व PC' : 'Owner Read-Only Dashboard · Android & PC';
+      document.getElementById('printTitle').textContent = isHi ? 'रंगीन PDF रिपोर्ट' : 'Executive PDF Report';
+      document.getElementById('rangeBannerLabel').textContent = isHi ? 'चुनी गई तारीखों की रेंज:' : 'Showing selected dates range:';
+      const labels = isHi
+        ? { overview: 'ओवरव्यू', expenses: 'खर्च', udhari: 'उधारी', pnl: 'लाभ / हानि (2-दिन)', seats: 'सीट व एजेंट', pending: 'पेंडिंग तारीखें', received: 'प्राप्त तारीखें' }
+        : { overview: 'Overview', expenses: 'Expenses', udhari: 'Udhari', pnl: 'Profit / Loss (2-Day)', seats: 'Seats & Agents', pending: 'Pending Dates', received: 'Received Dates' };
+      document.querySelectorAll('#tabBar button[data-tab]').forEach(btn => {
+        const k = btn.dataset.tab;
+        if (labels[k]) btn.textContent = labels[k];
+      });
     }
     function switchTab(tab) {
       currentTab = tab;
@@ -720,6 +730,12 @@
         el.innerHTML = `<div class="panel-head"><h3>All Expenses (Paid = Green · Unpaid/Udhari = Red)</h3><span class="badge badge-sky">${f.expAll.length} Entries</span></div>
           <div class="table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Vendor</th><th class="num">Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
           (f.expAll.map(r => `<tr class="${r.paid==='Yes'?'row-done':'row-pending'}" onclick="openDrawer('${r.paid==='Yes'?'paid':'udhari'}')"><td>${esc(r.date)}</td><td><strong>${esc(r.category)}</strong></td><td>${esc(r.vendor)}</td><td class="num ${r.paid==='Yes'?'c-green':'c-red'}"><strong>${fmtINR(r.amount)}</strong></td><td><span class="badge ${r.paid==='Yes'?'badge-done':'badge-pending'}">${r.paid==='Yes'?'PAID':'UNPAID'}</span></td><td>${esc(r.remark)}</td></tr>`).join('') || `<tr><td colspan="6">No expenses in selected date range.</td></tr>`) +
+          `</tbody></table></div>`;
+      } else if (currentTab === 'udhari') {
+        const udhTotal = f.expUnpaid.reduce((s, r) => s + Number(r.amount || 0), 0);
+        el.innerHTML = `<div class="panel-head"><h3 class="c-red">Udhari / Unpaid Expenses Details</h3><span class="badge badge-pending">${f.expUnpaid.length} Entries · ${fmtINR(udhTotal)}</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Date</th><th>Direction</th><th>Category</th><th>Vendor</th><th class="num">Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
+          (f.expUnpaid.map(r => `<tr class="row-pending" onclick="openDrawer('udhari')"><td>${esc(r.date)}</td><td><span class="badge badge-sky">${esc(r.direction || '-')}</span></td><td><strong>${esc(r.category)}</strong></td><td>${esc(r.vendor)}</td><td class="num c-red"><strong>${fmtINR(r.amount)}</strong></td><td><span class="badge badge-pending">UNPAID</span></td><td>${esc(r.remark)}</td></tr>`).join('') || `<tr><td colspan="7">No udhari entries in selected date range.</td></tr>`) +
           `</tbody></table></div>`;
       } else if (currentTab === 'pnl') {
         el.innerHTML = `<div class="panel-head"><h3>2-Day Round-Trip Profit / Loss</h3><span class="badge badge-sky">${f.pnl.length} Round Trips</span></div>
@@ -864,6 +880,10 @@
       let body = '';
       if (section === 'overview') body = kpis;
       else if (section === 'expenses_udhari') body = expBox;
+      else if (section === 'udhari_only') {
+        body = `<div class="p-box"><div class="p-title">Udhari / Unpaid Expenses (All Details)</div><table class="p-table"><thead><tr><th>Date</th><th>Direction</th><th>Category</th><th>Vendor</th><th>Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
+          f.expUnpaid.map(r => `<tr class="p-pend"><td>${esc(r.date)}</td><td>${esc(r.direction || '-')}</td><td>${esc(r.category)}</td><td>${esc(r.vendor)}</td><td>${fmtINR(r.amount)}</td><td>UNPAID</td><td>${esc(r.remark)}</td></tr>`).join('') + `</tbody></table></div>`;
+      }
       else if (section === 'pnl_2day') body = pnlBox;
       else if (section === 'seats_agents') body = seatBox;
       else if (section === 'pending_dates') body = pendBox;
