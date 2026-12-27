@@ -318,7 +318,11 @@
       font-size: 11px; transition: transform 0.18s ease;
     }
     .agent-node.open .agent-chevron { transform: rotate(90deg); background: rgba(245, 158, 11, 0.25); color: #fbbf24; }
-    .agent-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; }
+    .agent-meta { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; font-size: 13px; }
+    .agent-meta .badge { min-width: 86px; text-align: center; }
+    .agent-meta .slot-rec, .agent-meta .slot-pend { min-width: 78px; text-align: center; }
+    .agent-meta .slot-empty { visibility: hidden; pointer-events: none; }
+    .agent-meta .amt-col { min-width: 104px; text-align: right; font-variant-numeric: tabular-nums; }
     .agent-branch-body {
       display: none;
       margin: 0 16px 14px 26px;
@@ -799,6 +803,27 @@
       const node = btn.closest('.agent-node');
       if (node) node.classList.toggle('open');
     }
+    function parseBoardingDropping(t) {
+      if (t.boarding || t.dropping) {
+        return `${t.boarding || '-'} → ${t.dropping || '-'}`;
+      }
+      const dir = String(t.direction || '').trim();
+      if (dir.includes('N') && dir.includes('V')) {
+        return dir.startsWith('N') ? 'Nagpur → Vijayawada' : 'Vijayawada → Nagpur';
+      }
+      return dir || '-';
+    }
+    function parseSingleSharing(t) {
+      if (t.single_seats != null || t.sharing_seats != null) {
+        return `S: ${Number(t.single_seats || 0)} / Sh: ${Number(t.sharing_seats || 0)}`;
+      }
+      const seats = Number(t.seats || 0);
+      const raw = String(t.seat_numbers || '');
+      const singleMatches = raw.match(/\b[UL]\d+\b/gi) || [];
+      const sCount = Math.min(seats, singleMatches.length);
+      const shCount = Math.max(0, seats - sCount);
+      return `S: ${sCount} / Sh: ${shCount}`;
+    }
     function buildAgentBranchHtml(tickets, mode) {
       // mode: 'all' | 'pending' | 'received'
       const filtered = mode === 'pending'
@@ -865,25 +890,52 @@
         const aAmt = rows.reduce((s, t) => s + Number(t.amount || 0), 0);
         const nodeCls = mode === 'pending' ? 'pend-node' : mode === 'received' ? 'done-node' : (aPend === 0 ? 'done-node' : 'pend-node');
 
-        const metaHtml = mode === 'all'
-          ? `<span class="badge badge-sky">${aTotal} Seats</span>
-             ${aDone ? `<span class="badge badge-done">Rec: ${aDone}</span>` : ''}
-             ${aPend ? `<span class="badge badge-pending">Pend: ${aPend}</span>` : ''}
-             <strong>${fmtINR(aAmt)}</strong>`
-          : mode === 'pending'
-            ? `<span class="badge badge-pending">${aTotal} Seats Pending</span>
-               <strong class="c-red">${fmtINR(aAmt)}</strong>`
-            : `<span class="badge badge-done">${aTotal} Seats Received</span>
-               <strong class="c-green">${fmtINR(aAmt)}</strong>`;
+        const recSlot = aDone
+          ? `<span class="badge badge-done slot-rec">REC: ${aDone}</span>`
+          : `<span class="badge badge-done slot-rec slot-empty">REC: 0</span>`;
+        const pendSlot = aPend
+          ? `<span class="badge badge-pending slot-pend">PEND: ${aPend}</span>`
+          : `<span class="badge badge-pending slot-pend slot-empty">PEND: 0</span>`;
 
-        const rowsHtml = rows.map(t => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}">
+        const metaHtml = mode === 'all'
+          ? `<span class="badge badge-sky">${aTotal} SEATS</span>
+             ${recSlot}
+             ${pendSlot}
+             <strong class="amt-col">${fmtINR(aAmt)}</strong>`
+          : mode === 'pending'
+            ? `<span class="badge badge-pending">${aTotal} SEATS PEND</span>
+               <strong class="c-red amt-col">${fmtINR(aAmt)}</strong>`
+            : `<span class="badge badge-done">${aTotal} SEATS REC</span>
+               <strong class="c-green amt-col">${fmtINR(aAmt)}</strong>`;
+
+        let theadHtml = '';
+        let rowsHtml = '';
+        let noteHtml = '';
+
+        if (mode === 'all') {
+          noteHtml = `${rows.length} date-wise booking${rows.length>1?'s':''} (Date, Route, Seats, Amount &amp; Status)`;
+          theadHtml = `<thead><tr><th>Date</th><th>Route (From → To)</th><th class="num">Seats</th><th class="num">Amount</th><th>Status</th></tr></thead>`;
+          rowsHtml = rows.map(t => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}">
             <td>${esc(t.date)}</td>
             <td><span class="badge badge-sky">${esc(t.direction || '-')}</span></td>
-            <td>${esc(t.seat_numbers || '-')}</td>
             <td class="num"><strong>${t.seats}</strong></td>
             <td class="num ${t.status==='DONE'?'c-green':'c-red'}"><strong>${fmtINR(t.amount || 0)}</strong></td>
             <td><span class="badge ${t.status==='DONE'?'badge-done':'badge-pending'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</span></td>
           </tr>`).join('');
+        } else {
+          noteHtml = `${rows.length} date-wise booking${rows.length>1?'s':''} (Date, Trip, Boarding → Dropping, Seat No., Single/Sharing, Seats, Amount &amp; Status)`;
+          theadHtml = `<thead><tr><th>Date</th><th>Trip</th><th>Boarding → Dropping</th><th>Seat Numbers</th><th>Single / Sharing</th><th class="num">Seats</th><th class="num">Amount</th><th>Status</th></tr></thead>`;
+          rowsHtml = rows.map(t => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}">
+            <td>${esc(t.date)}</td>
+            <td><span class="badge badge-sky">${esc(t.direction || '-')}</span></td>
+            <td>${esc(parseBoardingDropping(t))}</td>
+            <td>${esc(t.seat_numbers || '-')}</td>
+            <td>${esc(parseSingleSharing(t))}</td>
+            <td class="num"><strong>${t.seats}</strong></td>
+            <td class="num ${t.status==='DONE'?'c-green':'c-red'}"><strong>${fmtINR(t.amount || 0)}</strong></td>
+            <td><span class="badge ${t.status==='DONE'?'badge-done':'badge-pending'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</span></td>
+          </tr>`).join('');
+        }
 
         return `<div class="agent-node ${nodeCls}">
           <button type="button" class="agent-node-head" onclick="toggleAgentNode(this)">
@@ -894,10 +946,10 @@
             <span class="agent-meta">${metaHtml}</span>
           </button>
           <div class="agent-branch-body">
-            <div class="branch-item-note">${rows.length} date-wise booking${rows.length>1?'s':''} (Route, Seat No., Amount &amp; Status)</div>
+            <div class="branch-item-note">${noteHtml}</div>
             <div class="branch-table-wrap">
               <table>
-                <thead><tr><th>Date</th><th>Route (From → To)</th><th>Seat Numbers</th><th class="num">Seats</th><th class="num">Amount</th><th>Status</th></tr></thead>
+                ${theadHtml}
                 <tbody>${rowsHtml}</tbody>
               </table>
             </div>
