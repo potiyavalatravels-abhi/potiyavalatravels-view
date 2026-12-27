@@ -193,34 +193,63 @@
     }
     .print-sheet { display: none; }
     @media print {
-      @page { size: A4 portrait; margin: 12mm; }
+      @page { size: A4 portrait; margin: 10mm; }
+      body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       body > *:not(#printSheet) { display: none !important; }
       #printSheet {
         display: block !important;
-        background: #ffffff !important;
-        color: #0f172a !important;
+        background: #070e1d !important;
+        color: #f8fafc !important;
         font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-        padding: 0;
+        padding: 12px;
+        border-radius: 14px;
       }
-      .pdf-hdr { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #b45309; padding-bottom: 10px; margin-bottom: 14px; }
-      .pdf-brand { font-size: 21px; font-weight: 900; color: #0f172a; margin: 0; }
-      .pdf-sub { font-size: 13px; font-weight: 700; color: #b45309; margin: 2px 0 0; }
-      .pdf-meta { text-align: right; font-size: 11px; color: #475569; line-height: 1.5; }
-      .pdf-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-      .pdf-kpi { border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 11px; background: #f8fafc; }
-      .pdf-kpi-lbl { font-size: 9.5px; font-weight: 800; color: #475569; text-transform: uppercase; }
-      .pdf-kpi-val { font-size: 15px; font-weight: 900; margin-top: 2px; }
-      .pdf-kpis-2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
-      .pdf-sec { font-size: 13px; font-weight: 800; color: #0f172a; border-left: 4px solid #d97706; padding-left: 8px; margin: 14px 0 8px; page-break-after: avoid; }
-      .pdf-table { width: 100%; border-collapse: collapse; font-size: 10.5px; margin-bottom: 12px; }
-      .pdf-table th { background: #0f172a; color: #f8fafc; font-size: 9.5px; text-transform: uppercase; padding: 6px 7px; text-align: left; }
-      .pdf-table td { border-bottom: 1px solid #e2e8f0; padding: 5px 7px; color: #0f172a; vertical-align: top; }
+      .pdf-hero {
+        background: linear-gradient(135deg, #162647 0%, #0b152b 65%, #2b1d08 100%) !important;
+        border: 1.5px solid rgba(251, 191, 36, 0.7) !important;
+        border-radius: 14px;
+        padding: 14px 16px;
+        display: flex; justify-content: space-between; align-items: flex-start;
+        margin-bottom: 12px;
+      }
+      .pdf-brand { font-size: 21px; font-weight: 900; color: #fde68a !important; margin: 0; }
+      .pdf-sub { font-size: 12.5px; font-weight: 800; color: #fbbf24 !important; margin-top: 2px; }
+      .pdf-meta { text-align: right; font-size: 10.5px; color: #cbd5e1 !important; line-height: 1.55; }
+      .pdf-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+      .pdf-kpi {
+        border-radius: 11px; padding: 10px 12px;
+        background: #0f1c36 !important;
+        border: 1px solid rgba(148, 163, 184, 0.25) !important;
+      }
+      .pdf-kpi.earn { border-color: rgba(34, 197, 94, 0.5) !important; background: linear-gradient(180deg, rgba(20, 83, 45, 0.38), #0f1c36) !important; }
+      .pdf-kpi.exp  { border-color: rgba(239, 68, 68, 0.5) !important; background: linear-gradient(180deg, rgba(127, 29, 29, 0.36), #0f1c36) !important; }
+      .pdf-kpi.pnl  { border-color: rgba(251, 191, 36, 0.55) !important; background: linear-gradient(180deg, rgba(120, 53, 15, 0.35), #0f1c36) !important; }
+      .pdf-kpi.paid { border-color: rgba(56, 189, 248, 0.5) !important; background: linear-gradient(180deg, rgba(12, 74, 110, 0.38), #0f1c36) !important; }
+      .pdf-kpi.udh  { border-color: rgba(244, 63, 94, 0.5) !important; background: linear-gradient(180deg, rgba(136, 19, 55, 0.35), #0f1c36) !important; }
+      .pdf-kpi.seat { border-color: rgba(192, 132, 252, 0.5) !important; background: linear-gradient(180deg, rgba(88, 28, 135, 0.35), #0f1c36) !important; }
+      .pdf-kpi-lbl { font-size: 9px; font-weight: 800; color: #94a3b8 !important; text-transform: uppercase; }
+      .pdf-kpi-val { font-size: 15.5px; font-weight: 900; margin-top: 3px; }
+      .pdf-banner {
+        margin: 12px 0 7px; padding: 8px 12px; border-radius: 10px;
+        font-size: 12px; font-weight: 900; letter-spacing: 0.3px;
+        color: #fef08a !important;
+        background: linear-gradient(90deg, rgba(146, 64, 14, 0.55), rgba(15, 28, 54, 0.95)) !important;
+        border-left: 4px solid #f59e0b !important;
+        page-break-after: avoid;
+      }
+      .pdf-banner.green { color: #bbf7d0 !important; background: linear-gradient(90deg, rgba(20, 83, 45, 0.65), rgba(15, 28, 54, 0.95)) !important; border-left-color: #22c55e !important; }
+      .pdf-banner.red   { color: #fecaca !important; background: linear-gradient(90deg, rgba(127, 29, 29, 0.65), rgba(15, 28, 54, 0.95)) !important; border-left-color: #ef4444 !important; }
+      .pdf-banner.sky   { color: #bae6fd !important; background: linear-gradient(90deg, rgba(12, 74, 110, 0.65), rgba(15, 28, 54, 0.95)) !important; border-left-color: #38bdf8 !important; }
+      .pdf-table { width: 100%; border-collapse: collapse; font-size: 10px; margin-bottom: 10px; background: #0c172e !important; }
+      .pdf-table th { background: #162647 !important; color: #fde68a !important; font-size: 9px; text-transform: uppercase; padding: 6px 7px; text-align: left; border-bottom: 1.5px solid rgba(251, 191, 36, 0.45) !important; }
+      .pdf-table td { border-bottom: 1px solid rgba(148, 163, 184, 0.16) !important; padding: 5px 7px; color: #e2e8f0 !important; vertical-align: top; }
       .pdf-table tr { page-break-inside: avoid; }
       .pdf-num { text-align: right !important; white-space: nowrap; }
-      .pdf-paid { color: #15803d; font-weight: 800; }
-      .pdf-unpaid { color: #b91c1c; font-weight: 800; }
-      .pdf-green { color: #15803d; }
-      .pdf-red { color: #b91c1c; }
+      .pdf-paid { color: #4ade80 !important; font-weight: 800; }
+      .pdf-unpaid { color: #f87171 !important; font-weight: 800; }
+      .pdf-green { color: #4ade80 !important; }
+      .pdf-red { color: #f87171 !important; }
+      .pdf-purple { color: #d8b4fe !important; }
     }
   </style>
 </head>
@@ -571,7 +600,7 @@
         <td>${esc(t.agent)}</td>
         <td>${esc(t.seat_numbers || '-')}</td>
         <td class="pdf-num">${Number(t.seats || 0)}</td>
-        <td>${t.status==='DONE'?'RECEIVED':'PENDING'}</td>
+        <td class="${t.status==='DONE'?'pdf-paid':'pdf-unpaid'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</td>
       </tr>`).join('');
 
       const pendRows = f.tickets.filter(t => t.status !== 'DONE').map(t => `<tr>
@@ -590,7 +619,7 @@
 
       const ps = document.getElementById('printSheet');
       ps.innerHTML = `
-        <div class="pdf-hdr">
+        <div class="pdf-hero">
           <div>
             <h1 class="pdf-brand">Potiyavala Travels</h1>
             <div class="pdf-sub">Executive Financial Report</div>
@@ -603,36 +632,36 @@
         </div>
 
         <div class="pdf-kpis">
-          <div class="pdf-kpi"><div class="pdf-kpi-lbl">Earnings</div><div class="pdf-kpi-val pdf-green">${fmtINR(earnSum)}</div></div>
-          <div class="pdf-kpi"><div class="pdf-kpi-lbl">Expenses (Paid + Unpaid)</div><div class="pdf-kpi-val pdf-red">${fmtINR(expSum)}</div></div>
-          <div class="pdf-kpi"><div class="pdf-kpi-lbl">Profit / Loss</div><div class="pdf-kpi-val ${net>=0?'pdf-green':'pdf-red'}">${fmtINR(net)}</div></div>
+          <div class="pdf-kpi earn"><div class="pdf-kpi-lbl">Earnings</div><div class="pdf-kpi-val pdf-green">${fmtINR(earnSum)}</div></div>
+          <div class="pdf-kpi exp"><div class="pdf-kpi-lbl">Expenses (Paid + Unpaid)</div><div class="pdf-kpi-val pdf-red">${fmtINR(expSum)}</div></div>
+          <div class="pdf-kpi pnl"><div class="pdf-kpi-lbl">Profit / Loss</div><div class="pdf-kpi-val ${net>=0?'pdf-green':'pdf-red'}">${fmtINR(net)}</div></div>
         </div>
 
-        <div class="pdf-kpis-2">
-          <div class="pdf-kpi"><div class="pdf-kpi-lbl">Paid Expenses</div><div class="pdf-kpi-val pdf-paid">${fmtINR(paidSum)}</div></div>
-          <div class="pdf-kpi"><div class="pdf-kpi-lbl">Udhari / Unpaid</div><div class="pdf-kpi-val pdf-unpaid">${fmtINR(unpaidSum)}</div></div>
-          <div class="pdf-kpi"><div class="pdf-kpi-lbl">Seats (Total / Rec / Pend)</div><div class="pdf-kpi-val">${totalSeats}/${doneSeats}/${pendSeats}</div></div>
+        <div class="pdf-kpis">
+          <div class="pdf-kpi paid"><div class="pdf-kpi-lbl">Paid Expenses</div><div class="pdf-kpi-val pdf-paid">${fmtINR(paidSum)}</div></div>
+          <div class="pdf-kpi udh"><div class="pdf-kpi-lbl">Udhari / Unpaid</div><div class="pdf-kpi-val pdf-unpaid">${fmtINR(unpaidSum)}</div></div>
+          <div class="pdf-kpi seat"><div class="pdf-kpi-lbl">Seats (Total / Rec / Pend)</div><div class="pdf-kpi-val pdf-purple">${totalSeats}/${doneSeats}/${pendSeats}</div></div>
         </div>
 
-        <div class="pdf-sec">Expenses &amp; Udhari (Paid = Green, Unpaid = Red)</div>
+        <div class="pdf-banner">Expenses &amp; Udhari (Paid = Green, Unpaid = Red)</div>
         <table class="pdf-table">
           <thead><tr><th>Date</th><th>Category</th><th>Vendor</th><th class="pdf-num">Amount</th><th>Status</th><th>Remark</th></tr></thead>
           <tbody>${expRows || '<tr><td colspan="6">No expenses in range.</td></tr>'}</tbody>
         </table>
 
-        <div class="pdf-sec">Seats &amp; Agents (Date-wise)</div>
+        <div class="pdf-banner sky">Seats &amp; Agents (Date-wise)</div>
         <table class="pdf-table">
           <thead><tr><th>Date</th><th>Agent</th><th>Seat Numbers</th><th class="pdf-num">Count</th><th>Status</th></tr></thead>
           <tbody>${seatRows || '<tr><td colspan="5">No seats in range.</td></tr>'}</tbody>
         </table>
 
-        <div class="pdf-sec">Pending Dates (Unpaid)</div>
+        <div class="pdf-banner red">Pending Dates (Unpaid)</div>
         <table class="pdf-table">
           <thead><tr><th>Date</th><th>Agent</th><th>Seat Numbers</th><th class="pdf-num">Count</th></tr></thead>
           <tbody>${pendRows || '<tr><td colspan="4">No pending seats.</td></tr>'}</tbody>
         </table>
 
-        <div class="pdf-sec">Received Dates (Paid)</div>
+        <div class="pdf-banner green">Received Dates (Paid)</div>
         <table class="pdf-table">
           <thead><tr><th>Date</th><th>Agent</th><th>Seat Numbers</th><th class="pdf-num">Count</th></tr></thead>
           <tbody>${recRows || '<tr><td colspan="4">No received seats.</td></tr>'}</tbody>
