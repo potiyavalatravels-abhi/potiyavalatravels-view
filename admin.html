@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Potiyavala Travels — Admin Console</title>
+  <style>
+    :root { --bg:#060c18; --card:#0c162b; --card2:#12213d; --text:#f8fafc; --muted:#94a3b8; --gold:#f59e0b; --ok:#22c55e; --bad:#ef4444; --line:rgba(148,163,184,0.2); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,system-ui,-apple-system,sans-serif; background:radial-gradient(circle at 15% 0%, #102347 0%, var(--bg) 55%); color:var(--text); min-height:100vh; }
+    header { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; padding:14px 20px; border-bottom:1px solid var(--line); background:rgba(12,22,43,0.95); position:sticky; top:0; z-index:20; }
+    .brand { font-size:18px; font-weight:800; color:#fde68a; }
+    .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    button, input, select { background:var(--card2); color:var(--text); border:1px solid var(--line); border-radius:10px; padding:8px 12px; font-size:13px; }
+    button { cursor:pointer; font-weight:700; }
+    button.primary { background:linear-gradient(135deg,#fbbf24,#d97706); color:#08101c; border:none; }
+    button.ok { background:rgba(34,197,94,0.18); color:#86efac; border-color:rgba(34,197,94,0.45); }
+    .wrap { max-width:1260px; margin:18px auto; padding:0 16px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:16px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; }
+    .label { color:var(--muted); font-size:11px; font-weight:700; text-transform:uppercase; }
+    .val { font-size:22px; font-weight:900; margin-top:4px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { border-bottom:1px solid var(--line); padding:9px 8px; text-align:left; white-space:nowrap; }
+    th { color:#fde68a; background:var(--card2); font-size:11px; text-transform:uppercase; }
+    .pill { padding:3px 9px; border-radius:999px; font-size:11px; font-weight:800; }
+    .paid { background:rgba(34,197,94,0.16); color:#86efac; }
+    .pend { background:rgba(239,68,68,0.16); color:#fca5a5; }
+    #loginBox { max-width:420px; margin:70px auto; }
+    .hidden { display:none; }
+    .status { font-size:12px; color:var(--muted); }
+    .filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  </style>
+</head>
+<body>
+  <div id="loginBox" class="card">
+    <h2 style="margin-top:0;color:#fde68a">Admin Login</h2>
+    <p class="status">Super Admin ya Co-Admin PIN daalo.</p>
+    <div style="display:flex;gap:8px;">
+      <input id="pinInput" type="password" placeholder="Enter PIN" style="flex:1" />
+      <button class="primary" onclick="login()">Unlock</button>
+    </div>
+    <p id="loginMsg" class="status" style="color:#fca5a5;"></p>
+  </div>
+
+  <div id="app" class="hidden">
+    <header>
+      <div>
+        <div class="brand">Potiyavala Travels — Admin Console</div>
+        <div id="actorLabel" class="status"></div>
+      </div>
+      <div class="bar">
+        <span id="syncStatus" class="status">Ready</span>
+        <button onclick="loadCloud()">Refresh Sheet</button>
+        <button class="primary" onclick="seedSheet()">Seed Sheet Once</button>
+        <button onclick="exportJson()">Export JSON</button>
+        <button onclick="window.print()">Print / PDF</button>
+        <button onclick="logout()">Lock</button>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <div class="grid">
+        <div class="card"><div class="label">Total Tickets</div><div id="kpiTickets" class="val">₹0</div></div>
+        <div class="card"><div class="label">Pending Tickets</div><div id="kpiPending" class="val" style="color:#fca5a5">₹0</div></div>
+        <div class="card"><div class="label">Total Expenses</div><div id="kpiExpenses" class="val">₹0</div></div>
+        <div class="card"><div class="label">Unpaid Udhari</div><div id="kpiUdhari" class="val" style="color:#fca5a5">₹0</div></div>
+      </div>
+
+      <div class="filters">
+        <input id="qInput" type="search" placeholder="Search agent, vendor, seat, date..." oninput="render()" style="min-width:240px" />
+        <select id="tFilter" onchange="render()">
+          <option value="ALL">All Tickets</option>
+          <option value="PENDING">Pending Only</option>
+          <option value="DONE">Received Only</option>
+        </select>
+        <select id="eFilter" onchange="render()">
+          <option value="ALL">All Expenses</option>
+          <option value="NO">Unpaid / Udhari Only</option>
+          <option value="YES">Paid Only</option>
+        </select>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;overflow:auto;">
+        <h3 style="margin-top:0;color:#fde68a">Tickets</h3>
+        <table>
+          <thead><tr><th>ID</th><th>Date</th><th>Trip</th><th>Agent</th><th>Seats</th><th>Amount</th><th>Status</th><th>Remark</th><th>Actions</th></tr></thead>
+          <tbody id="ticketsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card" style="overflow:auto;">
+        <h3 style="margin-top:0;color:#fde68a">Expenses &amp; Udhari</h3>
+        <table>
+          <thead><tr><th>ID</th><th>Date</th><th>Category</th><th>Vendor</th><th>Amount</th><th>Paid</th><th>Remark</th><th>Actions</th></tr></thead>
+          <tbody id="expensesBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwp2dU1Te9iZRrKoIKOULSXmT6D1b6wlltx-WIZntdUybE_NbZFQXLMrfYf7gxX4TU8/exec';
+    const PIN_ROLES = {
+      'PIN-SUPER-999': 'Abhishek (Super Admin)',
+      'PIN-COADMIN-444': 'Co-Admin'
+    };
+
+    const RAW_TICKETS = [{"date":"2026-12-16","direction":"N → V","boarding":"NARAYANPUR","dropping":"VISAKHAPATNAM","agent":"ANUP","seat_numbers":"U2","seats":1,"amount":1100,"status":"DONE","remark":""},{"date":"2026-12-16","direction":"N → V","boarding":"UMERKOT","dropping":"VISAKHAPATNAM","agent":"MOHANTI BABU","seat_numbers":"L3, L1A, L1B, U4A, U4B, U5A, U5B, U6A, U6B","seats":9,"amount":6450,"status":"DONE","remark":""},{"date":"2026-12-16","direction":"N → V","boarding":"UMERKOT","dropping":"VISAKHAPATNAM","agent":"BLOCKED SEAT","seat_numbers":"BLOCKED (Staff/Driver)","seats":0,"amount":0,"status":"BLOCKED","remark":""},{"date":"2026-12-16","direction":"N → V","boarding":"NABARANGPUR","dropping":"VISAKHAPATNAM","agent":"RED BUS","seat_numbers":"U3","seats":1,"amount":0,"status":"PENDING","remark":""},{"date":"2026-12-17","direction":"V → N","boarding":"VISAKHAPATNAM","dropping":"NARAYANPUR","agent":"ILIYAS","seat_numbers":"L5","seats":1,"amount":1100,"status":"DONE","remark":""},{"date":"2026-12-17","direction":"V → N","boarding":"VISAKHAPATNAM","dropping":"UMERKOT","agent":"NEELU","seat_numbers":"L2, L2A, L2B","seats":3,"amount":0,"status":"PENDING","remark":"NEELU REDBUS ALTRNET ADJUSTMENT OF 16.12 BUS6200 (pending hai)"},{"date":"2026-12-17","direction":"V → N","boarding":"JAYAPUR","dropping":"NARAYANPUR","agent":"SHAHRUKH NARAYANPUR","seat_numbers":"L1","seats":1,"amount":850,"status":"DONE","remark":""},{"date":"2026-12-17","direction":"V → N","boarding":"VISAKHAPATNAM","dropping":"UMERKOT","agent":"MOHANTI BABU","seat_numbers":"U2A, U2B","seats":2,"amount":1600,"status":"DONE","remark":""},{"date":"2026-12-17","direction":"V → N","boarding":"VISAKHAPATNAM","dropping":"NABARANGPUR","agent":"RED BUS","seat_numbers":"L4, L3A, L3B, L4A, L4B","seats":5,"amount":0,"status":"PENDING","remark":""},{"date":"2026-12-18","direction":"N → V","boarding":"NARAYANPUR","dropping":"VISAKHAPATNAM","agent":"NEELU","seat_numbers":"L4, L1A, L1B","seats":3,"amount":3100,"status":"DONE","remark":""},{"date":"2026-12-18","direction":"N → V","boarding":"NARAYANPUR","dropping":"VISAKHAPATNAM","agent":"ANUP","seat_numbers":"U2","seats":1,"amount":1100,"status":"DONE","remark":""},{"date":"2026-12-18","direction":"N → V","boarding":"KONDAGAON","dropping":"VISAKHAPATNAM","agent":"SOMU","seat_numbers":"L1","seats":1,"amount":900,"status":"DONE","remark":""},{"date":"2026-12-18","direction":"N → V","boarding":"UMERKOT","dropping":"VISAKHAPATNAM","agent":"MOHANTI BABU","seat_numbers":"L2, L3, L5","seats":3,"amount":2350,"status":"DONE","remark":""},{"date":"2026-12-18","direction":"N → V","boarding":"UMERKOT","dropping":"VIJAYNAGRAM","agent":"MOHANTI BABU","seat_numbers":"U3","seats":1,"amount":700,"status":"DONE","remark":""},{"date":"2026-12-19","direction":"V → N","boarding":"VISAKHAPATNAM","dropping":"NARAYANPUR","agent":"ANUP","seat_numbers":"U2, L1A, L1B, L2A, L2B, L3A, L3B, L4A, L4B, U2A, U2B, U3A, U3B, U4A, U4B","seats":15,"amount":15400,"status":"DONE","remark":"Paid (Paid 7:48AM)"},{"date":"2026-12-19","direction":"V → N","boarding":"LOCAL","dropping":"LOCAL","agent":"LOCAL","seat_numbers":"LOCAL (No Seat No.)","seats":4,"amount":1050,"status":"DONE","remark":"LOCAL"},{"date":"2026-12-19","direction":"V → N","boarding":"VISAKHAPATNAM","dropping":"JEYPORE","agent":"MOHANTI BABU","seat_numbers":"U4, L5A, L5B","seats":3,"amount":0,"status":"DONE","remark":""},{"date":"2026-12-19","direction":"V → N","boarding":"VISAKHAPATNAM","dropping":"UMERKOTE","agent":"MOHANTI BABU","seat_numbers":"L1, U1A, U1B","seats":3,"amount":3800,"status":"DONE","remark":"Paid"},{"date":"2026-12-19","direction":"V → N","boarding":"VISAKHAPATNAM","dropping":"UMERKOTE","agent":"RED BUS","seat_numbers":"L2, L3","seats":2,"amount":0,"status":"PENDING","remark":"X"},{"date":"2026-12-20","direction":"N → V","boarding":"NARAYANPUR","dropping":"VISAKHAPATNAM","agent":"ANUP","seat_numbers":"U1","seats":1,"amount":1050,"status":"DONE","remark":"Paid"},{"date":"2026-12-20","direction":"N → V","boarding":"NARAYANPUR","dropping":"VISAKHAPATNAM","agent":"ILIYAS","seat_numbers":"U3, U4, U5, L2A, L2B, U4A, U4B, U5A, U5B","seats":9,"amount":5250,"status":"DONE","remark":"Paid"},{"date":"2026-12-20","direction":"N → V","boarding":"LOCAL","dropping":"LOCAL","agent":"LOCAL","seat_numbers":"LOCAL (No Seat No.)","seats":1,"amount":100,"status":"DONE","remark":"LOCAL - Iliyas saiyyad"},{"date":"2026-12-20","direction":"N → V","boarding":"LOCAL","dropping":"LOCAL","agent":"LOCAL","seat_numbers":"LOCAL (No Seat No.)","seats":4,"amount":700,"status":"DONE","remark":"LOCAL"},{"date":"2026-12-20","direction":"N → V","boarding":"LOCAL","dropping":"LOCAL","agent":"LOCAL","seat_numbers":"LOCAL (No Seat No.)","seats":2,"amount":1600,"status":"DONE","remark":"Mohanti babu ka diya 2 seat adjustment- iliyas LOCAL - Iliyas"},{"date":"2026-12-20","direction":"N → V","boarding":"UMERKOTE","dropping":"VISAKHAPATNAM","agent":"MOHANTI BABU","seat_numbers":"L1, L3, L4, L6, U2, L1A, L1B, L3A, L3B, L4A, L4B, L5A, L5B, L6A, L6B, U2A, U2B, U3A, U3B","seats":19,"amount":14600,"status":"DONE","remark":"Paid (Paid 6:09PM)"},{"date":"2026-12-20","direction":"N → V","boarding":"NABARANGPUR","dropping":"VISAKHAPATNAM","agent":"RED BUS","seat_numbers":"L5, U1A, U1B","seats":3,"amount":0,"status":"PENDING","remark":"X"},{"date":"2026-12-20","direction":"N → V","boarding":"KONDAGAON","dropping":"VISAKHAPATNAM","agent":"SOMU","seat_numbers":"U6, U6A, U6B","seats":3,"amount":3600,"status":"DONE","remark":"3600 charo seat ka sohel oline payment kiya 25 ko rat ko"},{"date":"2026-12-20","direction":"N → V","boarding":"KONDAGAON","dropping":"VIZIANAGARAM","agent":"SOMU","seat_numbers":"L2","seats":1,"amount":0,"status":"DONE","remark":"3600 charo seat ka sohel oline payment kiya 25 ko rat ko"},{"date":"2026-12-21","direction":"V → N","boarding":"VISAKHAPATNAM","dropping":"NARAYANPUR","agent":"BLOCKED SEAT","seat_numbers":"BLOCKED (Staff/Driver)","seats":0,"amount":0,"status":"BLOCKED","remark":"Blk No: QT10006 | Default Head Office (T)"},{"date":"2026-12-21","direction":"V → N","boarding":"LOCAL","dropping":"LOCAL","agent":"LOCAL","seat_numbers":"LOCAL (No Seat No.)","seats":1,"amount":100,"status":"DONE","remark":"LOCAL - saiyyad"},{"date":"2026-12-21","direction":"V → N","boarding":"VISAKHAPATNAM","dropping":"UMERKOTE","agent":"MOHANTI BABU","seat_numbers":"L3, L1A, L1B, U3A, U3B","seats":5,"amount":3600,"status":"DONE","remark":"Paid (Paid 5:16PM)"},{"date":"2026-12-21","direction":"V → N","boarding":"VISAKHAPATNAM","dropping":"UMERKOTE","agent":"NEELU","seat_numbers":"L3A, L3B, L4A, L4B","seats":4,"amount":3400,"status":"DONE","remark":"PAID"},{"date":"2026-12-21","direction":"V → N","boarding":"VISAKHAPATNAM","dropping":"KONDAGAON","agent":"RED BUS","seat_numbers":"U4A, U4B","seats":2,"amount":0,"status":"PENDING","remark":"X"},{"date":"2026-12-21","direction":"V → N","boarding":"VISAKHAPATNAM","dropping":"KORAPUT","agent":"RED BUS","seat_numbers":"U3, U6, U1B","seats":3,"amount":0,"status":"PENDING","remark":"X"},{"date":"2026-12-21","direction":"V → N","boarding":"VISAKHAPATNAM","dropping":"UMERKOTE","agent":"RED BUS","seat_numbers":"U2A, U2B","seats":2,"amount":0,"status":"PENDING","remark":"X"},{"date":"2026-12-22","direction":"N → V","boarding":"NARAYANPUR","dropping":"VISAKHAPATNAM","agent":"ANUP","seat_numbers":"L2","seats":1,"amount":1050,"status":"DONE","remark":"PAID"},{"date":"2026-12-22","direction":"N → V","boarding":"KONDAGAON","dropping":"VISAKHAPATNAM","agent":"ASHIF AHMAD","seat_numbers":"U6, L5A, L5B, L6A, L6B, U1A, U1B, U2A, U2B, U3A, U3B, U4A, U4B, U5A, U5B, U6A, U6B","seats":17,"amount":15300,"status":"DONE","remark":"17000 ME COMMISION KAT KE DIYA"},{"date":"2026-12-22","direction":"N → V","boarding":"UMERKOTE","dropping":"VISAKHAPATNAM","agent":"MOHANTI BABU","seat_numbers":"L3, L4, L5, L6, U1, U4, U5, L1A, L1B, L3A, L3B","seats":11,"amount":12450,"status":"DONE","remark":"PAID"},{"date":"2026-12-22","direction":"N → V","boarding":"UMERKOTE","dropping":"VIJAYNAGRAM","agent":"MOHANTI BABU","seat_numbers":"L2A, L2B","seats":2,"amount":0,"status":"DONE","remark":"MOHANTI BABU KA 13 SEAT KA PAYMENT DONE OF 22DEC"},{"date":"2026-12-22","direction":"N → V","boarding":"UMERKOTE","dropping":"VISAKHAPATNAM","agent":"RED BUS","seat_numbers":"L4A, L4B","seats":2,"amount":0,"status":"PENDING","remark":""},{"date":"2026-12-22","direction":"N → V","boarding":"LOCAL","dropping":"LOCAL","agent":"LOCAL","seat_numbers":"LOCAL (No Seat No.)","seats":1,"amount":160,"status":"DONE","remark":"LOCAL 1 SEAT"},{"date":"2026-12-23","direction":"V → N","boarding":"VISAKHAPATNAM","dropping":"UMERKOTE","agent":"MOHANTI BABU","seat_numbers":"L4A, L4B","seats":2,"amount":1500,"status":"DONE","remark":"23+24 ka ek sath lake diya jo hisab usme 26 wala me"},{"date":"2026-12-23","direction":"V → N","boarding":"VISAKHAPATNAM","dropping":"UMERKOTE","agent":"RED BUS","seat_numbers":"L2A, L2B","seats":2,"amount":0,"status":"PENDING","remark":""},{"date":"2026-12-23","direction":"V → N","boarding":"VISAKHAPATNAM","dropping":"NARAYANPUR","agent":"SOHEL","seat_numbers":"L3A, L3B","seats":2,"amount":2000,"status":"DONE","remark":"online 24 ka 2100+ 23 ka2000 ek sath online"},{"date":"2026-12-24","direction":"N → V","boarding":"NARAYANPUR","dropping":"VISAKHAPATNAM","agent":"ANUP","seat_numbers":"L1","seats":1,"amount":0,"status":"PENDING","remark":"24dec ka 6 seat 5neelu+1anup payment ek sath hoga"},{"date":"2026-12-24","direction":"N → V","boarding":"UMERKOTE","dropping":"VISAKHAPATNAM","agent":"MOHANTI BABU","seat_numbers":"L1A, L1B, L2A, L2B, L3A, L3B, L4A, L4B, L5A, L5B","seats":10,"amount":7300,"status":"DONE","remark":""},{"date":"2026-12-24","direction":"N → V","boarding":"NARAYANPUR","dropping":"VISAKHAPATNAM","agent":"NEELU","seat_numbers":"U1, U2, U4, U1A, U1B","seats":5,"amount":0,"status":"PENDING","remark":"24dec ka 6 seat 5neelu+1anup payment ek sath hoga"},{"date":"2026-12-24","direction":"N → V","boarding":"KONDAGAON","dropping":"VISAKHAPATNAM","agent":"RED BUS","seat_numbers":"L2, L3, L4, L5, L6, U3, U5, U6, L6A, L6B, U2A, U2B, U3A, U3B, U4A, U4B, U5A, U5B","seats":18,"amount":0,"status":"PENDING","remark":""},{"date":"2026-12-24","direction":"N → V","boarding":"UMERKOTE","dropping":"VISAKHAPATNAM","agent":"RED BUS","seat_numbers":"U6A, U6B","seats":2,"amount":0,"status":"PENDING","remark":""},{"date":"2026-12-25","direction":"V → N","boarding":"VISAKHAPATNAM","dropping":"NARAYANPUR","agent":"ILIYAS","seat_numbers":"L3, L3A, L3B, L4A, L4B","seats":5,"amount":5100,"status":"DONE","remark":"pahle 3000 fir 2100 total=5100"},{"date":"2026-12-25","direction":"V → N","boarding":"VISAKHAPATNAM","dropping":"UMERKOTE","agent":"MOHANTI BABU","seat_numbers":"L1","seats":1,"amount":0,"status":"PENDING","remark":""},{"date":"2026-12-25","direction":"V → N","boarding":"VISAKHAPATNAM","dropping":"SIMILIGUDA","agent":"NARESH VjK","seat_numbers":"U2","seats":1,"amount":1000,"status":"DONE","remark":"online done 26dec"},{"date":"2026-12-25","direction":"V → N","boarding":"VISAKHAPATNAM","dropping":"JEYPORE","agent":"RED BUS","seat_numbers":"L2","seats":1,"amount":0,"status":"PENDING","remark":""},{"date":"2026-12-25","direction":"V → N","boarding":"VISAKHAPATNAM","dropping":"PAPADAHANDI","agent":"RED BUS","seat_numbers":"L1A, L1B","seats":2,"amount":0,"status":"PENDING","remark":""},{"date":"2026-12-25","direction":"V → N","boarding":"VISAKHAPATNAM","dropping":"KONDAGAON","agent":"RED BUS","seat_numbers":"L2A, L2B","seats":2,"amount":0,"status":"PENDING","remark":""},{"date":"2026-12-26","direction":"N → V","boarding":"UMERKOTE","dropping":"VIZIANAGARAM","agent":"MOHANTI BABU","seat_numbers":"L2A, L2B","seats":2,"amount":0,"status":"PENDING","remark":""},{"date":"2026-12-26","direction":"N → V","boarding":"NARAYANPUR","dropping":"VISAKHAPATNAM","agent":"NEELU","seat_numbers":"L4A, L4B","seats":2,"amount":0,"status":"PENDING","remark":""},{"date":"2026-12-26","direction":"N → V","boarding":"KONDAGAON","dropping":"VISAKHAPATNAM","agent":"RED BUS","seat_numbers":"L3, L3A, L3B","seats":3,"amount":0,"status":"PENDING","remark":""},{"date":"2026-12-26","direction":"N → V","boarding":"NARAYANPUR","dropping":"VISAKHAPATNAM","agent":"RED BUS","seat_numbers":"U2A, U2B","seats":2,"amount":0,"status":"PENDING","remark":""},{"date":"2026-12-26","direction":"N → V","boarding":"UMERKOTE","dropping":"VISAKHAPATNAM","agent":"RED BUS","seat_numbers":"U3, U3A, U3B","seats":3,"amount":0,"status":"PENDING","remark":""}];
+    const RAW_EXPENSES = [{"date":"2026-12-16","direction":"N→ V | V→ N","category":"Fuel","vendor":"Diesel 200 ltr","amount":20598,"paid":"Yes","remark":""},{"date":"2026-12-16","direction":"N→ V | V→ N","category":"Fuel","vendor":"Diesel 115 ltr","amount":11843.85,"paid":"Yes","remark":""},{"date":"2026-12-16","direction":"N→ V | V→ N","category":"Driver","vendor":"-","amount":5000,"paid":"Yes","remark":""},{"date":"2026-12-16","direction":"N→ V | V→ N","category":"Other","vendor":"-","amount":2880,"paid":"Yes","remark":""},{"date":"2026-12-18","direction":"N→ V | V→ N","category":"Fuel","vendor":"-","amount":29867.1,"paid":"No","remark":"AMBEY FUEL ME UDHARI HAI 18dec 290LTR"},{"date":"2026-12-18","direction":"N→ V | V→ N","category":"Driver","vendor":"-","amount":5000,"paid":"Yes","remark":""},{"date":"2026-12-18","direction":"N→ V | V→ N","category":"Parking","vendor":"-","amount":200,"paid":"Yes","remark":""},{"date":"2026-12-18","direction":"N→ V | V→ N","category":"UK Union old","vendor":"-","amount":130,"paid":"Yes","remark":""},{"date":"2026-12-20","direction":"N→ V | V→ N","category":"Fuel","vendor":"-","amount":31411.95,"paid":"No","remark":"AMBEY FUEL ME UDHARI HAI 20 dec 305LTR"},{"date":"2026-12-20","direction":"N→ V | V→ N","category":"Other","vendor":"-","amount":780,"paid":"Yes","remark":""},{"date":"2026-12-20","direction":"N→ V | V→ N","category":"UK Union old","vendor":"-","amount":130,"paid":"Yes","remark":""},{"date":"2026-12-20","direction":"N→ V | V→ N","category":"Driver","vendor":"-","amount":5000,"paid":"Yes","remark":""},{"date":"2026-12-22","direction":"N→ V | V→ N","category":"Fuel","vendor":"-","amount":28631.22,"paid":"No","remark":"AMBEY FUEL ME UDHARI HAI 22 dec278LTR"},{"date":"2026-12-22","direction":"N→ V | V→ N","category":"Driver","vendor":"-","amount":5000,"paid":"Yes","remark":""},{"date":"2026-12-22","direction":"N→ V | V→ N","category":"Other","vendor":"-","amount":500,"paid":"Yes","remark":""},{"date":"2026-12-24","direction":"N→ V | V→ N","category":"Fuel","vendor":"Diesel 200 ltr 20598 + Diesel 75 ltr 7724.25","amount":28322.25,"paid":"No","remark":"AMBEY FUEL ME UDHARI HAI 24 dec (Diesel 200 ltr 20598 + Diesel 75 ltr 7724.25 )"},{"date":"2026-12-24","direction":"N→ V | V→ N","category":"Driver","vendor":"driver+co-driver+conductor","amount":5000,"paid":"Yes","remark":"done"},{"date":"2026-12-24","direction":"N→ V | V→ N","category":"Other","vendor":"other parking toll","amount":500,"paid":"Yes","remark":"done"},{"date":"2026-12-26","direction":"N→ V | V→ N","category":"Fuel","vendor":"Diesel 200 ltr 20598 + Diesel 60 ltr 6179.40","amount":26777.4,"paid":"No","remark":"AMBEY FUEL ME UDHARI HAI 26 dec"},{"date":"2026-12-26","direction":"N→ V | V→ N","category":"Urea","vendor":"teen balti 4500 ka urea","amount":4500,"paid":"Yes","remark":"purana1+new2 balti ka ek sath"}];
+
+    let state = {
+      tickets: RAW_TICKETS.map((r, i) => ({ id: 'T-' + (i + 1), ...r })),
+      expenses: RAW_EXPENSES.map((r, i) => ({ id: 'E-' + (i + 1), ...r }))
+    };
+    let currentPin = '';
+    let currentActor = '';
+
+    function fmtINR(n) { return '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+    function setSync(msg) { document.getElementById('syncStatus').textContent = msg; }
+
+    function login() {
+      const pin = document.getElementById('pinInput').value.trim();
+      if (!PIN_ROLES[pin]) { document.getElementById('loginMsg').textContent = 'Invalid PIN'; return; }
+      currentPin = pin; currentActor = PIN_ROLES[pin];
+      sessionStorage.setItem('pv_pin', pin);
+      document.getElementById('loginBox').classList.add('hidden');
+      document.getElementById('app').classList.remove('hidden');
+      document.getElementById('actorLabel').textContent = 'Logged in as: ' + currentActor;
+      loadCloud();
+    }
+    function logout() { sessionStorage.removeItem('pv_pin'); location.reload(); }
+
+    async function loadCloud() {
+      setSync('Syncing...');
+      try {
+        const res = await fetch(API_URL);
+        const data = await res.json();
+        if (data.ok) {
+          if (Array.isArray(data.tickets) && data.tickets.length) state.tickets = data.tickets;
+          if (Array.isArray(data.expenses) && data.expenses.length) state.expenses = data.expenses;
+          setSync('Synced from Sheet');
+        }
+      } catch (e) { setSync('Offline / Local baseline'); }
+      render();
+    }
+
+    async function postUpdate(payload) {
+      setSync('Saving...');
+      try {
+        await fetch(API_URL, {
+          method: 'POST', mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ ...payload, pin: currentPin, updated_by: currentActor })
+        });
+        setSync('Saved (' + new Date().toLocaleTimeString() + ')');
+      } catch (e) { setSync('Save failed — export JSON'); }
+    }
+
+    async function seedSheet() {
+      if (!confirm('Seed all ' + state.tickets.length + ' tickets & ' + state.expenses.length + ' expenses into Google Sheet?')) return;
+      await postUpdate({ action: 'seed', tickets: state.tickets, expenses: state.expenses });
+      setTimeout(loadCloud, 1500);
+    }
+
+    function toggleTicket(id) {
+      const row = state.tickets.find(t => String(t.id) === String(id));
+      if (!row) return;
+      row.status = String(row.status).toUpperCase() === 'DONE' ? 'PENDING' : 'DONE';
+      render();
+      postUpdate({ tab: 'tickets', id: row.id, field: 'status', value: row.status });
+    }
+    function editTicket(id) {
+      const row = state.tickets.find(t => String(t.id) === String(id));
+      if (!row) return;
+      const amt = prompt('New Amount:', row.amount);
+      if (amt === null) return;
+      const rem = prompt('Remark:', row.remark || '');
+      if (rem === null) return;
+      row.amount = Number(amt) || 0; row.remark = rem;
+      render();
+      postUpdate({ tab: 'tickets', id: row.id, field: 'amount', value: row.amount });
+      postUpdate({ tab: 'tickets', id: row.id, field: 'remark', value: row.remark });
+    }
+    function toggleExpense(id) {
+      const row = state.expenses.find(e => String(e.id) === String(id));
+      if (!row) return;
+      row.paid = String(row.paid).toLowerCase() === 'yes' ? 'No' : 'Yes';
+      render();
+      postUpdate({ tab: 'expenses', id: row.id, field: 'paid', value: row.paid });
+    }
+    function editExpense(id) {
+      const row = state.expenses.find(e => String(e.id) === String(id));
+      if (!row) return;
+      const amt = prompt('New Amount:', row.amount);
+      if (amt === null) return;
+      const rem = prompt('Remark:', row.remark || '');
+      if (rem === null) return;
+      row.amount = Number(amt) || 0; row.remark = rem;
+      render();
+      postUpdate({ tab: 'expenses', id: row.id, field: 'amount', value: row.amount });
+      postUpdate({ tab: 'expenses', id: row.id, field: 'remark', value: row.remark });
+    }
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'potiyavala-backup-' + new Date().toISOString().slice(0,10) + '.json';
+      a.click();
+    }
+
+    function render() {
+      const q = (document.getElementById('qInput').value || '').trim().toLowerCase();
+      const tf = document.getElementById('tFilter').value;
+      const ef = document.getElementById('eFilter').value;
+
+      const tSum = state.tickets.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const pSum = state.tickets.filter(r => String(r.status).toUpperCase() === 'PENDING').reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const eSum = state.expenses.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const uSum = state.expenses.filter(r => String(r.paid).toLowerCase() !== 'yes').reduce((s, r) => s + (Number(r.amount) || 0), 0);
+
+      document.getElementById('kpiTickets').textContent = fmtINR(tSum);
+      document.getElementById('kpiPending').textContent = fmtINR(pSum);
+      document.getElementById('kpiExpenses').textContent = fmtINR(eSum);
+      document.getElementById('kpiUdhari').textContent = fmtINR(uSum);
+
+      const tRows = state.tickets.filter(t => {
+        const st = String(t.status).toUpperCase();
+        if (tf !== 'ALL' && st !== tf) return false;
+        return !q || JSON.stringify(t).toLowerCase().includes(q);
+      });
+      document.getElementById('ticketsBody').innerHTML = tRows.map(t => {
+        const st = String(t.status).toUpperCase();
+        const isDone = st === 'DONE';
+        return `<tr>
+          <td>${esc(t.id)}</td><td>${esc(t.date)}</td><td>${esc(t.direction)}</td><td>${esc(t.agent)}</td>
+          <td>${esc(t.seat_numbers)} (${t.seats})</td><td>${fmtINR(t.amount)}</td>
+          <td><span class="pill ${isDone ? 'paid' : 'pend'}">${esc(st)}</span></td>
+          <td>${esc(t.remark || '')}</td>
+          <td>
+            <button class="ok" onclick="toggleTicket('${esc(t.id)}')">${isDone ? 'Mark Pending' : '✓ Received'}</button>
+            <button onclick="editTicket('${esc(t.id)}')">Edit</button>
+          </td>
+        </tr>`;
+      }).join('');
+
+      const eRows = state.expenses.filter(e => {
+        const paid = String(e.paid).toLowerCase() === 'yes' ? 'YES' : 'NO';
+        if (ef !== 'ALL' && paid !== ef) return false;
+        return !q || JSON.stringify(e).toLowerCase().includes(q);
+      });
+      document.getElementById('expensesBody').innerHTML = eRows.map(e => {
+        const isPaid = String(e.paid).toLowerCase() === 'yes';
+        return `<tr>
+          <td>${esc(e.id)}</td><td>${esc(e.date)}</td><td>${esc(e.category)}</td><td>${esc(e.vendor)}</td>
+          <td>${fmtINR(e.amount)}</td>
+          <td><span class="pill ${isPaid ? 'paid' : 'pend'}">${isPaid ? 'PAID' : 'UNPAID'}</span></td>
+          <td>${esc(e.remark || '')}</td>
+          <td>
+            <button class="ok" onclick="toggleExpense('${esc(e.id)}')">${isPaid ? 'Mark Unpaid' : '✓ Paid'}</button>
+            <button onclick="editExpense('${esc(e.id)}')">Edit</button>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    const savedPin = sessionStorage.getItem('pv_pin');
+    if (savedPin && PIN_ROLES[savedPin]) { document.getElementById('pinInput').value = savedPin; login(); }
+  </script>
+</body>
+</html>

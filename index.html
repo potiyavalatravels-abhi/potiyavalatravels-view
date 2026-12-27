@@ -124,7 +124,6 @@
     }
     .container { max-width: 1240px; margin: 0 auto; padding: 16px; }
 
-    /* Top Bar */
     .header {
       display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
       background: linear-gradient(135deg, rgba(16, 33, 66, 0.96), rgba(10, 20, 41, 0.96));
@@ -165,7 +164,6 @@
       color: #bae6fd; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
     }
 
-    /* Controls */
     button, select, input {
       font: inherit; color: var(--text); background: var(--surface-2);
       border: 1px solid var(--border); border-radius: 11px; padding: 9px 13px;
@@ -178,10 +176,8 @@
       color: #08101c; border-color: transparent; font-weight: 800;
     }
 
-    /* Tabs */
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
 
-    /* Filter Bar */
     .filter-card {
       display: grid; grid-template-columns: 170px 170px 1fr auto; gap: 12px; align-items: end;
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px;
@@ -193,7 +189,6 @@
     }
     .field input, .field select { width: 100%; }
 
-    /* Range Banner: Left Label + Center Date Pill + Right Shining Golden Version */
     .range-banner {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -271,7 +266,6 @@
       100% { background-position: 220% center; }
     }
 
-    /* KPI Grid */
     .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .kpi {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
@@ -303,7 +297,6 @@
     .c-sky { color: var(--sky); }
     .c-purple { color: #c084fc; }
 
-    /* Sections & Tables */
     .panel {
       background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
       padding: 16px; margin-top: 16px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
@@ -333,7 +326,6 @@
     tr.row-pending td { background: rgba(239, 68, 68, 0.06); }
     td.num, th.num { text-align: right; }
 
-    /* 2-Day P/L Cards */
     .pnl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
     .pnl-card {
       background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
@@ -342,10 +334,8 @@
     .pnl-card.profit { border-left-color: var(--green); }
     .pnl-row { display: flex; justify-content: space-between; font-size: 13px; margin: 6px 0; }
 
-    /* Print Bar */
     .print-grid { display: grid; grid-template-columns: 170px 170px 1fr 180px; gap: 12px; align-items: end; }
 
-    /* Drawer */
     .drawer-backdrop {
       position: fixed; inset: 0; background: rgba(2, 6, 17, 0.72);
       display: none; justify-content: flex-end; z-index: 999; backdrop-filter: blur(3px);
@@ -373,77 +363,30 @@
     .d-card .lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--muted); }
     .d-card .val { font-size: 18px; font-weight: 900; margin-top: 4px; }
 
+    .tab-pill-banner { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; margin-bottom: 14px; }
+    .tab-pill-card { flex: 1 1 220px; border-radius: 14px; padding: 14px 18px; text-align: center; border: 1px solid var(--border); background: var(--surface-2); }
+    .tab-pill-card.total { background: rgba(16, 40, 68, 0.72); border-color: rgba(56, 189, 248, 0.35); }
+    .tab-pill-card.done { background: rgba(6, 54, 42, 0.62); border-color: rgba(34, 197, 94, 0.38); }
+    .tab-pill-card.pend { background: rgba(68, 22, 34, 0.58); border-color: rgba(239, 68, 68, 0.38); }
+    .tab-pill-card .lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #cbd5e1; }
+    .tab-pill-card .val { font-size: 28px; font-weight: 900; margin-top: 4px; letter-spacing: -0.02em; }
+    .tab-pill-card .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-    /* Tab Pill Banner (Seat & Agent, Pending Agent, Received Agent) */
-    .tab-pill-banner {
-      display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch;
-      margin-bottom: 14px;
-    }
-    .tab-pill-card {
-      flex: 1 1 220px;
-      border-radius: 14px; padding: 14px 18px;
-      text-align: center;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-    }
-    .tab-pill-card.total {
-      background: rgba(16, 40, 68, 0.72);
-      border-color: rgba(56, 189, 248, 0.35);
-    }
-    .tab-pill-card.done {
-      background: rgba(6, 54, 42, 0.62);
-      border-color: rgba(34, 197, 94, 0.38);
-    }
-    .tab-pill-card.pend {
-      background: rgba(68, 22, 34, 0.58);
-      border-color: rgba(239, 68, 68, 0.38);
-    }
-    .tab-pill-card .lbl {
-      font-size: 11px; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.08em; color: #cbd5e1;
-    }
-    .tab-pill-card .val {
-      font-size: 28px; font-weight: 900; margin-top: 4px; letter-spacing: -0.02em;
-    }
-    .tab-pill-card .sub {
-      font-size: 12px; color: var(--muted); margin-top: 2px;
-    }
-
-    /* Expandable Agent Branch List */
     .agent-branch-list { display: flex; flex-direction: column; gap: 10px; }
-    .agent-node {
-      background: rgba(18, 33, 61, 0.55);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-    }
+    .agent-node { background: rgba(18, 33, 61, 0.55); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
     .agent-node.done-node { border-color: rgba(34, 197, 94, 0.28); }
     .agent-node.pend-node { border-color: rgba(239, 68, 68, 0.32); }
-    .agent-node-head {
-      width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 13px 16px; background: transparent; border: none; border-radius: 0;
-      text-align: left; color: var(--text);
-    }
+    .agent-node-head { width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 16px; background: transparent; border: none; border-radius: 0; text-align: left; color: var(--text); }
     .agent-node-head:hover { background: rgba(255, 255, 255, 0.04); transform: none; }
     .agent-name-wrap { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; }
-    .agent-chevron {
-      display: inline-grid; place-items: center; width: 22px; height: 22px;
-      border-radius: 6px; background: rgba(148, 163, 184, 0.16); color: #e2e8f0;
-      font-size: 11px; transition: transform 0.18s ease;
-    }
+    .agent-chevron { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: rgba(148, 163, 184, 0.16); color: #e2e8f0; font-size: 11px; transition: transform 0.18s ease; }
     .agent-node.open .agent-chevron { transform: rotate(90deg); background: rgba(245, 158, 11, 0.25); color: #fbbf24; }
     .agent-meta { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; font-size: 13px; }
     .agent-meta .badge { min-width: 86px; text-align: center; }
     .agent-meta .slot-rec, .agent-meta .slot-pend { min-width: 78px; text-align: center; }
     .agent-meta .slot-empty { visibility: hidden; pointer-events: none; }
     .agent-meta .amt-col { min-width: 104px; text-align: right; font-variant-numeric: tabular-nums; }
-    .agent-branch-body {
-      display: none;
-      margin: 0 16px 14px 26px;
-      padding-left: 16px;
-      border-left: 2px solid rgba(148, 163, 184, 0.35);
-      position: relative;
-    }
+    .agent-branch-body { display: none; margin: 0 16px 14px 26px; padding-left: 16px; border-left: 2px solid rgba(148, 163, 184, 0.35); position: relative; }
     .agent-node.open .agent-branch-body { display: block; }
     .agent-node.done-node .agent-branch-body { border-left-color: rgba(34, 197, 94, 0.5); }
     .agent-node.pend-node .agent-branch-body { border-left-color: rgba(239, 68, 68, 0.55); }
@@ -454,158 +397,40 @@
       .tab-pill-card .val { font-size: 22px; }
     }
 
-
-    .tab-pill-card .sub-pills {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
-      margin-top: 8px;
-    }
-    .sub-pill {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 4px 11px; border-radius: 999px;
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      color: #e2e8f0; font-size: 12px; font-weight: 700;
-      letter-spacing: 0.01em;
-    }
-    .date-range-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      margin-top: 9px; padding: 4px 12px; border-radius: 999px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.42);
-      color: #fde68a; font-size: 11px; font-weight: 800;
-      letter-spacing: 0.04em; text-transform: uppercase;
-    }
-    .trip-badge {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 3px 9px; border-radius: 999px;
-      font-size: 11px; font-weight: 900; letter-spacing: 0.05em;
-      text-transform: uppercase; margin-bottom: 6px;
-    }
+    .tab-pill-card .sub-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+    .sub-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(148, 163, 184, 0.28); color: #e2e8f0; font-size: 12px; font-weight: 700; letter-spacing: 0.01em; }
+    .date-range-pill { display: inline-flex; align-items: center; gap: 6px; margin-top: 9px; padding: 4px 12px; border-radius: 999px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(251, 191, 36, 0.42); color: #fde68a; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+    .trip-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 6px; }
 
     .meta-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
-    .patch-note-chip {
-      font-size: 10.5px; font-weight: 700; color: #fde68a;
-      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(251, 191, 36, 0.42);
-      padding: 3px 10px; border-radius: 999px; letter-spacing: 0.02em; white-space: nowrap;
-    }
+    .patch-note-chip { font-size: 10.5px; font-weight: 700; color: #fde68a; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(251, 191, 36, 0.42); padding: 3px 10px; border-radius: 999px; letter-spacing: 0.02em; white-space: nowrap; }
     .controls-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .lang-switch { display: inline-flex; gap: 6px; }
     .lang-switch button { padding: 7px 11px; border-radius: 10px; font-size: 12px; }
 
-    /* Owner Login Gate (24-hour local lock) */
-    .auth-gate {
-      position: fixed;
-      inset: 0;
-      z-index: 2000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      background: radial-gradient(circle at 50% 15%, rgba(245, 158, 11, 0.16), rgba(6, 12, 24, 0.97) 58%);
-      backdrop-filter: blur(8px);
-    }
+    .auth-gate { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 16px; background: radial-gradient(circle at 50% 15%, rgba(245, 158, 11, 0.16), rgba(6, 12, 24, 0.97) 58%); backdrop-filter: blur(8px); }
     .auth-gate.hidden { display: none; }
-    .auth-card {
-      width: min(420px, 100%);
-      background: linear-gradient(160deg, rgba(16, 33, 66, 0.98), rgba(9, 18, 38, 0.98));
-      border: 1.5px solid rgba(251, 191, 36, 0.55);
-      border-radius: 20px;
-      padding: 24px 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(245, 158, 11, 0.15);
-    }
-    .auth-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .auth-brand img {
-      height: 44px;
-      width: auto;
-      background: #06090f;
-      border-radius: 10px;
-      padding: 4px 8px;
-      border: 1px solid rgba(251, 191, 36, 0.65);
-    }
+    .auth-card { width: min(420px, 100%); background: linear-gradient(160deg, rgba(16, 33, 66, 0.98), rgba(9, 18, 38, 0.98)); border: 1.5px solid rgba(251, 191, 36, 0.55); border-radius: 20px; padding: 24px 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(245, 158, 11, 0.15); }
+    .auth-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .auth-brand img { height: 44px; width: auto; background: #06090f; border-radius: 10px; padding: 4px 8px; border: 1px solid rgba(251, 191, 36, 0.65); }
     .auth-title { font-size: 19px; font-weight: 900; color: #fef08a; margin: 0; }
     .auth-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .auth-field { margin-bottom: 12px; width: 100%; }
-    .auth-field label {
-      display: block;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #cbd5e1;
-      margin-bottom: 6px;
-    }
+    .auth-field label { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #cbd5e1; margin-bottom: 6px; }
     .auth-input-wrap { position: relative; display: flex; align-items: center; width: 100%; }
     .auth-input-wrap input { width: 100%; height: 42px; padding-right: 46px; box-sizing: border-box; }
-    .auth-toggle-btn {
-      position: absolute;
-      right: 6px;
-      width: 34px;
-      height: 30px;
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      border-radius: 8px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--border);
-      color: #fde68a;
-    }
-    .auth-error {
-      min-height: 18px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #fca5a5;
-      margin: 4px 0 10px;
-    }
+    .auth-toggle-btn { position: absolute; right: 6px; width: 34px; height: 30px; padding: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; border-radius: 8px; background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border); color: #fde68a; }
+    .auth-error { min-height: 18px; font-size: 12px; font-weight: 700; color: #fca5a5; margin: 4px 0 10px; }
     .auth-submit { width: 100%; padding: 11px 14px; font-size: 14px; }
-    .auth-foot {
-      margin-top: 12px;
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.45;
-      text-align: center;
-    }
-    .lock-btn {
-      padding: 7px 11px;
-      border-radius: 10px;
-      font-size: 12px;
-      background: rgba(239, 68, 68, 0.14);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
-    }
+    .lock-btn { padding: 7px 11px; border-radius: 10px; font-size: 12px; background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
     .lock-btn:hover { background: rgba(239, 68, 68, 0.25); }
     body.locked .container { filter: blur(8px); pointer-events: none; user-select: none; }
 
     .print-sheet { display: none; }
+    .mode-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 2px; gap: 2px; }
+    .mode-switch button { padding: 6px 10px; border-radius: 9px; border: none; background: transparent; font-size: 12px; }
+    .mode-switch button.active { background: linear-gradient(135deg, #fbbf24, #d97706); color: #08101c; font-weight: 800; }
 
-    .mode-switch {
-      display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 2px;
-      gap: 2px;
-    }
-    .mode-switch button {
-      padding: 6px 10px;
-      border-radius: 9px;
-      border: none;
-      background: transparent;
-      font-size: 12px;
-    }
-    .mode-switch button.active {
-      background: linear-gradient(135deg, #fbbf24, #d97706);
-      color: #08101c;
-      font-weight: 800;
-    }
-
-    /* Android Compact Layout (inspired by 4th reference image) */
     body.android-layout .container { max-width: 540px; padding: 10px; }
     body.android-layout .header { padding: 12px; border-radius: 16px; gap: 10px; flex-direction: column; align-items: stretch; }
     body.android-layout .brand { justify-content: flex-start; }
@@ -619,66 +444,28 @@
     body.android-layout .header { position: relative; }
     body.android-layout .controls-row { gap: 6px; flex-wrap: wrap; }
     body.android-layout .lock-btn { position: absolute; top: 12px; right: 12px; padding: 6px 10px; font-size: 11px; }
-    body.android-layout .tabs {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-      gap: 6px;
-      margin: 10px 0;
-      padding-bottom: 2px;
-    }
+    body.android-layout .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; margin: 10px 0; padding-bottom: 2px; }
     body.android-layout .tabs::-webkit-scrollbar { display: none; }
-    body.android-layout .tabs button {
-      flex: 0 0 auto;
-      padding: 7px 11px;
-      font-size: 12px;
-      white-space: nowrap;
-    }
-    body.android-layout .filter-card {
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      padding: 10px;
-      border-radius: 12px;
-    }
-    body.android-layout .filter-card .field:nth-child(3) { grid-column: span 2; }
-    body.android-layout .filter-card .field:nth-child(4) { grid-column: span 2; }
-    body.android-layout .range-banner {
-      grid-template-columns: 1fr auto;
-      gap: 6px 10px;
-      padding: 9px 12px;
-      border-radius: 12px;
-    }
+    body.android-layout .tabs button { flex: 0 0 auto; padding: 7px 11px; font-size: 12px; white-space: nowrap; }
+    body.android-layout .filter-card { grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; border-radius: 12px; }
+    body.android-layout .filter-card .field:nth-child(3), body.android-layout .filter-card .field:nth-child(4) { grid-column: span 2; }
+    body.android-layout .range-banner { grid-template-columns: 1fr auto; gap: 6px 10px; padding: 9px 12px; border-radius: 12px; }
     body.android-layout .range-label { grid-column: 1; font-size: 12px; }
     body.android-layout .version-gold-badge { grid-column: 2; justify-self: end; font-size: 12px; }
     body.android-layout .range-center { grid-column: span 2; justify-self: start; }
     body.android-layout .range-dates-pill { font-size: 12px; padding: 3px 10px; }
-    body.android-layout .kpi-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
+    body.android-layout .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     body.android-layout .kpi { padding: 10px 10px; border-radius: 12px; }
     body.android-layout .kpi-label { font-size: 9px; letter-spacing: 0.04em; }
     body.android-layout .kpi-value { font-size: 15.5px; margin: 5px 0 3px; letter-spacing: -0.025em; line-height: 1.15; }
     body.android-layout .kpi-note { font-size: 10px; line-height: 1.25; }
-    body.android-layout .kpi.wide {
-      grid-column: span 3;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 8px;
-    }
-    body.android-layout .seat-summary {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
+    body.android-layout .kpi.wide { grid-column: span 3; flex-direction: column; align-items: stretch; gap: 8px; }
+    body.android-layout .seat-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     body.android-layout .seat-pill { min-width: 0; padding: 7px 6px; text-align: center; }
     body.android-layout .seat-pill .kpi-value { font-size: 17px !important; }
     body.android-layout .panel { padding: 12px; margin-top: 10px; border-radius: 14px; }
     body.android-layout .print-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
-    body.android-layout .print-grid .field:nth-child(3) { grid-column: span 2; }
-    body.android-layout .print-grid .field:nth-child(4) { grid-column: span 2; }
-
-    /* Force PC layout even on narrow screen when PC mode is selected */
+    body.android-layout .print-grid .field:nth-child(3), body.android-layout .print-grid .field:nth-child(4) { grid-column: span 2; }
     body.pc-layout .container { min-width: 1080px; }
 
     @media (max-width: 880px) {
@@ -694,24 +481,11 @@
       body:not(.pc-layout) .header { position: relative; }
       body:not(.pc-layout) .controls-row { gap: 6px; flex-wrap: wrap; }
       body:not(.pc-layout) .lock-btn { position: absolute; top: 12px; right: 12px; padding: 6px 10px; font-size: 11px; }
-      body:not(.pc-layout) .tabs {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        scrollbar-width: none;
-        gap: 6px;
-        margin: 10px 0;
-        padding-bottom: 2px;
-      }
+      body:not(.pc-layout) .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; margin: 10px 0; padding-bottom: 2px; }
       body:not(.pc-layout) .tabs::-webkit-scrollbar { display: none; }
-      body:not(.pc-layout) .tabs button {
-        flex: 0 0 auto;
-        padding: 7px 11px;
-        font-size: 12px;
-        white-space: nowrap;
-      }
+      body:not(.pc-layout) .tabs button { flex: 0 0 auto; padding: 7px 11px; font-size: 12px; white-space: nowrap; }
       body:not(.pc-layout) .filter-card { grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; border-radius: 12px; }
-      body:not(.pc-layout) .filter-card .field:nth-child(3),
-      body:not(.pc-layout) .filter-card .field:nth-child(4) { grid-column: span 2; }
+      body:not(.pc-layout) .filter-card .field:nth-child(3), body:not(.pc-layout) .filter-card .field:nth-child(4) { grid-column: span 2; }
       body:not(.pc-layout) .range-banner { grid-template-columns: 1fr auto; gap: 6px 10px; padding: 9px 12px; border-radius: 12px; }
       body:not(.pc-layout) .range-label { grid-column: 1; font-size: 12px; }
       body:not(.pc-layout) .version-gold-badge { grid-column: 2; justify-self: end; font-size: 12px; }
@@ -728,69 +502,20 @@
       body:not(.pc-layout) .seat-pill .kpi-value { font-size: 17px !important; }
       body:not(.pc-layout) .panel { padding: 12px; margin-top: 10px; border-radius: 14px; }
       body:not(.pc-layout) .print-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
-      body:not(.pc-layout) .print-grid .field:nth-child(3),
-      body:not(.pc-layout) .print-grid .field:nth-child(4) { grid-column: span 2; }
+      body:not(.pc-layout) .print-grid .field:nth-child(3), body:not(.pc-layout) .print-grid .field:nth-child(4) { grid-column: span 2; }
     }
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      html, body {
-        background: #ffffff !important;
-        background-image: none !important;
-        color: #0f172a !important;
-        min-height: 0 !important;
-        height: auto !important;
-      }
+      html, body { background: #ffffff !important; background-image: none !important; color: #0f172a !important; min-height: 0 !important; height: auto !important; }
       @page { margin: 10mm; }
       body > *:not(#printSheet) { display: none !important; }
       #printSheet { display: block !important; padding: 14px; }
-      .p-banner {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
-        background: linear-gradient(135deg, #0f172a, #1d4ed8) !important; color: #fff !important;
-        padding: 16px 20px 14px; border-radius: 12px; margin-bottom: 14px;
-        text-align: center;
-      }
-      .p-banner-top-row {
-        width: 100%;
-        display: grid;
-        grid-template-columns: 1fr auto 1fr;
-        align-items: center;
-        gap: 12px;
-      }
-      .p-banner-center {
-        grid-column: 2;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-      }
-      .p-banner-meta-right {
-        grid-column: 3;
-        justify-self: end;
-        text-align: right; font-size: 9.5px; line-height: 1.35;
-        color: #e2e8f0 !important;
-        white-space: nowrap;
-      }
-      .p-banner-title {
-        font-size: 26px;
-        font-weight: 900;
-        letter-spacing: 0.02em;
-        margin: 0;
-        color: #fef08a !important;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-        white-space: nowrap;
-      }
-      .p-banner-range {
-        display: inline-block;
-        padding: 5px 18px; border-radius: 999px;
-        background: rgba(251, 191, 36, 0.22) !important;
-        border: 1.5px solid #fbbf24 !important;
-        color: #fef08a !important; font-size: 13px; font-weight: 900;
-        letter-spacing: 0.03em;
-        white-space: nowrap;
-      }
+      .p-banner { display: flex; flex-direction: column; align-items: center; gap: 8px; background: linear-gradient(135deg, #0f172a, #1d4ed8) !important; color: #fff !important; padding: 16px 20px 14px; border-radius: 12px; margin-bottom: 14px; text-align: center; }
+      .p-banner-top-row { width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
+      .p-banner-center { grid-column: 2; display: inline-flex; align-items: center; justify-content: center; gap: 12px; }
+      .p-banner-meta-right { grid-column: 3; justify-self: end; text-align: right; font-size: 9.5px; line-height: 1.35; color: #e2e8f0 !important; white-space: nowrap; }
+      .p-banner-title { font-size: 26px; font-weight: 900; letter-spacing: 0.02em; margin: 0; color: #fef08a !important; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); white-space: nowrap; }
+      .p-banner-range { display: inline-block; padding: 5px 18px; border-radius: 999px; background: rgba(251, 191, 36, 0.22) !important; border: 1.5px solid #fbbf24 !important; color: #fef08a !important; font-size: 13px; font-weight: 900; letter-spacing: 0.03em; white-space: nowrap; }
       .p-banner-sub { font-size: 10px; opacity: .92; }
       .p-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
       .p-kpi { border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; background: #f8fafc !important; }
@@ -1071,7 +796,7 @@
         document.getElementById('globalFrom').value = document.getElementById('fromDate').value;
         document.getElementById('globalTo').value = document.getElementById('toDate').value;
       }
-renderAll();
+      renderAll();
     }
     function resetDateFilter() {
       document.getElementById('globalFrom').value = DATA.range_from;
@@ -1107,13 +832,9 @@ renderAll();
         if (isMatch) activeBtn = b;
       });
       renderActiveTab();
-      if (activeBtn && bar) {
-        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-      }
+      if (activeBtn && bar) activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       const mainView = document.getElementById('mainView');
-      if (mainView) {
-        mainView.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
+      if (mainView) mainView.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
     function getFiltered() {
       let earn = DATA.earnings_details.filter(r => inRange(r.date) && qMatch(r.date + r.direction + r.note));
@@ -1169,26 +890,17 @@ renderAll();
       }
       renderActiveTab();
     }
-    function toggleAgentNode(btn) {
-      const node = btn.closest('.agent-node');
-      if (node) node.classList.toggle('open');
-    }
+    function toggleAgentNode(btn) { const node = btn.closest('.agent-node'); if (node) node.classList.toggle('open'); }
     function parseBoardingDropping(t) {
-      if (t.boarding || t.dropping) {
-        return `${t.boarding || '-'} → ${t.dropping || '-'}`;
-      }
+      if (t.boarding || t.dropping) return `${t.boarding || '-'} → ${t.dropping || '-'}`;
       const dir = String(t.direction || '').trim();
-      if (dir.includes('N') && dir.includes('V')) {
-        return dir.startsWith('N') ? 'Nagpur → Vijayawada' : 'Vijayawada → Nagpur';
-      }
+      if (dir.includes('N') && dir.includes('V')) return dir.startsWith('N') ? 'Nagpur → Vijayawada' : 'Vijayawada → Nagpur';
       return dir || '-';
     }
     function parseSingleSharing(t) {
       if (t.is_local || String(t.agent || '').toUpperCase() === 'LOCAL') return 'Local (No seat no.)';
       if (t.is_blocked || String(t.agent || '').toUpperCase() === 'BLOCKED SEAT') return 'Staff / Blocked (₹0)';
-      if (t.single_seats != null || t.sharing_seats != null) {
-        return `Single: ${Number(t.single_seats || 0)} / Sharing: ${Number(t.sharing_seats || 0)}`;
-      }
+      if (t.single_seats != null || t.sharing_seats != null) return `Single: ${Number(t.single_seats || 0)} / Sharing: ${Number(t.sharing_seats || 0)}`;
       const seats = Number(t.seats || 0);
       const raw = String(t.seat_numbers || '');
       const singleMatches = raw.match(/\b[UL]\d+\b/gi) || [];
@@ -1196,86 +908,36 @@ renderAll();
       const shCount = Math.max(0, seats - sCount);
       return `Single: ${sCount} / Sharing: ${shCount}`;
     }
-    function rangeLabelText() {
-      const r = getRange();
-      return `${fmtDMY(r.from)} to ${fmtDMY(r.to)}`;
-    }
+    function rangeLabelText() { const r = getRange(); return `${fmtDMY(r.from)} to ${fmtDMY(r.to)}`; }
     function formatSubPills(subText, clsName) {
       const parts = String(subText || '').split('·').map(s => s.trim()).filter(Boolean);
       if (!parts.length) return '';
       return `<div class="sub-pills">` + parts.map(p => `<span class="${clsName}">${p}</span>`).join('') + `</div>`;
     }
     function buildSummaryBanner(cls, label, valText, valCls, subText) {
-      return `<div class="tab-pill-banner">
-        <div class="tab-pill-card ${cls}">
-          <div class="lbl">${label}</div>
-          <div class="val ${valCls}">${valText}</div>
-          ${formatSubPills(subText, 'sub-pill')}
-          <div><span class="date-range-pill">&#128197; Selected Date Range: ${esc(rangeLabelText())}</span></div>
-        </div>
-      </div>`;
+      return `<div class="tab-pill-banner"><div class="tab-pill-card ${cls}"><div class="lbl">${label}</div><div class="val ${valCls}">${valText}</div>${formatSubPills(subText, 'sub-pill')}<div><span class="date-range-pill">&#128197; Selected Date Range: ${esc(rangeLabelText())}</span></div></div></div>`;
     }
     function buildAgentBranchHtml(tickets, mode) {
-      // mode: 'all' | 'pending' | 'received'
-      const filtered = mode === 'pending'
-        ? tickets.filter(t => t.status === 'PENDING')
-        : mode === 'received'
-          ? tickets.filter(t => t.status === 'DONE')
-          : tickets.slice();
-
+      const filtered = mode === 'pending' ? tickets.filter(t => t.status === 'PENDING') : mode === 'received' ? tickets.filter(t => t.status === 'DONE') : tickets.slice();
       const totalSeats = filtered.reduce((s, t) => s + Number(t.seats || 0), 0);
       const totalAmt = filtered.reduce((s, t) => s + Number(t.amount || 0), 0);
       const doneSeats = filtered.filter(t => t.status === 'DONE').reduce((s, t) => s + Number(t.seats || 0), 0);
       const pendSeats = filtered.filter(t => t.status === 'PENDING').reduce((s, t) => s + Number(t.seats || 0), 0);
-
-      let bannerHtml = '';
-      let headingHtml = '';
+      let bannerHtml = '', headingHtml = '';
       if (mode === 'all') {
-        bannerHtml = `<div class="tab-pill-banner">
-          <div class="tab-pill-card total">
-            <div class="lbl">TOTAL</div>
-            <div class="val c-purple">${totalSeats}</div>
-            ${formatSubPills(`Total Amount: ${fmtINR(totalAmt)} · Received: ${doneSeats} · Pending: ${pendSeats}`, 'sub-pill')}
-            <div><span class="date-range-pill">&#128197; Selected Date Range: ${esc(rangeLabelText())}</span></div>
-          </div>
-        </div>`;
+        bannerHtml = `<div class="tab-pill-banner"><div class="tab-pill-card total"><div class="lbl">TOTAL</div><div class="val c-purple">${totalSeats}</div>${formatSubPills(`Total Amount: ${fmtINR(totalAmt)} · Received: ${doneSeats} · Pending: ${pendSeats}`, 'sub-pill')}<div><span class="date-range-pill">&#128197; Selected Date Range: ${esc(rangeLabelText())}</span></div></div></div>`;
         headingHtml = `<div class="panel-head"><h3>Seat &amp; Agent (A–Z · Tap agent for branch details)</h3><span class="badge badge-sky">${new Set(filtered.map(t=>t.agent)).size} Agents</span></div>`;
       } else if (mode === 'pending') {
-        bannerHtml = `<div class="tab-pill-banner">
-          <div class="tab-pill-card pend">
-            <div class="lbl">PENDING</div>
-            <div class="val c-red">${totalSeats}</div>
-            ${formatSubPills(`Unpaid Tickets Follow-up · ${filtered.length} Bookings`, 'sub-pill')}
-            <div><span class="date-range-pill">&#128197; Selected Date Range: ${esc(rangeLabelText())}</span></div>
-          </div>
-        </div>`;
+        bannerHtml = `<div class="tab-pill-banner"><div class="tab-pill-card pend"><div class="lbl">PENDING</div><div class="val c-red">${totalSeats}</div>${formatSubPills(`Unpaid Tickets Follow-up · ${filtered.length} Bookings`, 'sub-pill')}<div><span class="date-range-pill">&#128197; Selected Date Range: ${esc(rangeLabelText())}</span></div></div></div>`;
         headingHtml = `<div class="panel-head"><h3 class="c-red">Pending Agent (A–Z · Unpaid details for follow-up)</h3><span class="badge badge-pending">${new Set(filtered.map(t=>t.agent)).size} Agents</span></div>`;
       } else {
-        bannerHtml = `<div class="tab-pill-banner">
-          <div class="tab-pill-card done">
-            <div class="lbl">RECEIVED</div>
-            <div class="val c-green">${totalSeats}</div>
-            ${formatSubPills(`Received Amount: <strong class="c-green">${fmtINR(totalAmt)}</strong>`, 'sub-pill')}
-            <div><span class="date-range-pill">&#128197; Selected Date Range: ${esc(rangeLabelText())}</span></div>
-          </div>
-        </div>`;
+        bannerHtml = `<div class="tab-pill-banner"><div class="tab-pill-card done"><div class="lbl">RECEIVED</div><div class="val c-green">${totalSeats}</div>${formatSubPills(`Received Amount: <strong class="c-green">${fmtINR(totalAmt)}</strong>`, 'sub-pill')}<div><span class="date-range-pill">&#128197; Selected Date Range: ${esc(rangeLabelText())}</span></div></div></div>`;
         headingHtml = `<div class="panel-head"><h3 class="c-green">Received Agent (A–Z · Paid ticket details)</h3><span class="badge badge-done">${new Set(filtered.map(t=>t.agent)).size} Agents</span></div>`;
       }
-
-      if (!filtered.length) {
-        const msg = mode === 'pending' ? 'No pending agent tickets in selected date range.' :
-                    mode === 'received' ? 'No received agent tickets in selected date range.' :
-                    'No agent tickets in selected date range.';
-        return bannerHtml + headingHtml + `<p class="brand-sub">${msg}</p>`;
-      }
-
+      if (!filtered.length) return bannerHtml + headingHtml + `<p class="brand-sub">No agent tickets in selected date range.</p>`;
       const map = new Map();
-      filtered.forEach(t => {
-        if (!map.has(t.agent)) map.set(t.agent, []);
-        map.get(t.agent).push(t);
-      });
+      filtered.forEach(t => { if (!map.has(t.agent)) map.set(t.agent, []); map.get(t.agent).push(t); });
       const sortedAgents = Array.from(map.keys()).sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
-
       const listHtml = sortedAgents.map(agentName => {
         const rows = map.get(agentName).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
         const aTotal = rows.reduce((s, t) => s + Number(t.seats || 0), 0);
@@ -1283,147 +945,57 @@ renderAll();
         const aPend = rows.filter(t => t.status === 'PENDING').reduce((s, t) => s + Number(t.seats || 0), 0);
         const aAmt = rows.reduce((s, t) => s + Number(t.amount || 0), 0);
         const nodeCls = mode === 'pending' ? 'pend-node' : mode === 'received' ? 'done-node' : (aPend === 0 ? 'done-node' : 'pend-node');
-
-        const recSlot = aDone
-          ? `<span class="badge badge-done slot-rec">REC: ${aDone}</span>`
-          : `<span class="badge badge-done slot-rec slot-empty">REC: 0</span>`;
-        const pendSlot = aPend
-          ? `<span class="badge badge-pending slot-pend">PEND: ${aPend}</span>`
-          : `<span class="badge badge-pending slot-pend slot-empty">PEND: 0</span>`;
-
+        const recSlot = aDone ? `<span class="badge badge-done slot-rec">REC: ${aDone}</span>` : `<span class="badge badge-done slot-rec slot-empty">REC: 0</span>`;
+        const pendSlot = aPend ? `<span class="badge badge-pending slot-pend">PEND: ${aPend}</span>` : `<span class="badge badge-pending slot-pend slot-empty">PEND: 0</span>`;
         const metaHtml = mode === 'all'
-          ? `<span class="badge badge-sky">${aTotal} SEATS</span>
-             ${recSlot}
-             ${pendSlot}
-             <strong class="amt-col">${fmtINR(aAmt)}</strong>`
+          ? `<span class="badge badge-sky">${aTotal} SEATS</span>${recSlot}${pendSlot}<strong class="amt-col">${fmtINR(aAmt)}</strong>`
           : mode === 'pending'
-            ? `<span class="badge badge-pending">${aTotal} SEATS PEND</span>
-               <strong class="c-red amt-col">${fmtINR(aAmt)}</strong>`
-            : `<span class="badge badge-done">${aTotal} SEATS REC</span>
-               <strong class="c-green amt-col">${fmtINR(aAmt)}</strong>`;
-
-        let theadHtml = '';
-        let rowsHtml = '';
-        let noteHtml = '';
-
-        if (mode === 'all') {
-          noteHtml = `${rows.length} date-wise booking${rows.length>1?'s':''} (Date, Route, Seats, Amount &amp; Status)`;
-          theadHtml = `<thead><tr><th>Date</th><th>Route (From → To)</th><th class="num">Seats</th><th class="num">Amount</th><th>Status</th><th>Remark</th></tr></thead>`;
-          rowsHtml = rows.map(t => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}">
-            <td>${esc(fmtDMY(t.date))}</td>
-            <td><span class="badge badge-sky">${esc(t.direction || '-')}</span></td>
-            <td class="num"><strong>${t.seats}</strong></td>
-            <td class="num ${t.status==='DONE'?'c-green':'c-red'}"><strong>${fmtINR(t.amount || 0)}</strong></td>
-            <td><span class="badge ${t.status==='DONE'?'badge-done':'badge-pending'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</span></td>
-            <td>${esc(t.remark || '-')}</td>
-          </tr>`).join('');
-        } else {
-          noteHtml = `${rows.length} date-wise booking${rows.length>1?'s':''} (Date, Trip, Boarding → Dropping, Seat No., Single/Sharing, Seats, Amount &amp; Status)`;
-          theadHtml = `<thead><tr><th>Date</th><th>Trip</th><th>Boarding → Dropping</th><th>Seat Numbers</th><th>Single / Sharing</th><th class="num">Seats</th><th class="num">Amount</th><th>Status</th><th>Remark</th></tr></thead>`;
-          rowsHtml = rows.map(t => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}">
-            <td>${esc(fmtDMY(t.date))}</td>
-            <td><span class="badge badge-sky">${esc(t.direction || '-')}</span></td>
-            <td>${esc(parseBoardingDropping(t))}</td>
-            <td>${esc(t.seat_numbers || '-')}</td>
-            <td>${esc(parseSingleSharing(t))}</td>
-            <td class="num"><strong>${t.seats}</strong></td>
-            <td class="num ${t.status==='DONE'?'c-green':'c-red'}"><strong>${fmtINR(t.amount || 0)}</strong></td>
-            <td><span class="badge ${t.status==='DONE'?'badge-done':'badge-pending'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</span></td>
-            <td>${esc(t.remark || '-')}</td>
-          </tr>`).join('');
-        }
-
-        return `<div class="agent-node ${nodeCls}">
-          <button type="button" class="agent-node-head" onclick="toggleAgentNode(this)">
-            <span class="agent-name-wrap">
-              <span class="agent-chevron">&#9654;</span>
-              <span>${esc(agentName)}</span>
-            </span>
-            <span class="agent-meta">${metaHtml}</span>
-          </button>
-          <div class="agent-branch-body">
-            <div class="branch-item-note">${noteHtml}</div>
-            <div class="branch-table-wrap">
-              <table>
-                ${theadHtml}
-                <tbody>${rowsHtml}</tbody>
-              </table>
-            </div>
-          </div>
-        </div>`;
+            ? `<span class="badge badge-pending">${aTotal} SEATS PEND</span><strong class="c-red amt-col">${fmtINR(aAmt)}</strong>`
+            : `<span class="badge badge-done">${aTotal} SEATS REC</span><strong class="c-green amt-col">${fmtINR(aAmt)}</strong>`;
+        const rowsHtml = rows.map(t => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}">
+          <td>${esc(fmtDMY(t.date))}</td><td><span class="badge badge-sky">${esc(t.direction || '-')}</span></td>
+          <td>${esc(parseBoardingDropping(t))}</td><td>${esc(t.seat_numbers || '-')}</td><td>${esc(parseSingleSharing(t))}</td>
+          <td class="num"><strong>${t.seats}</strong></td><td class="num ${t.status==='DONE'?'c-green':'c-red'}"><strong>${fmtINR(t.amount || 0)}</strong></td>
+          <td><span class="badge ${t.status==='DONE'?'badge-done':'badge-pending'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</span></td>
+          <td>${esc(t.remark || '-')}</td>
+        </tr>`).join('');
+        return `<div class="agent-node ${nodeCls}"><button type="button" class="agent-node-head" onclick="toggleAgentNode(this)"><span class="agent-name-wrap"><span class="agent-chevron">&#9654;</span><span>${esc(agentName)}</span></span><span class="agent-meta">${metaHtml}</span></button><div class="agent-branch-body"><div class="branch-table-wrap"><table><thead><tr><th>Date</th><th>Trip</th><th>Boarding → Dropping</th><th>Seat Numbers</th><th>Single / Sharing</th><th class="num">Seats</th><th class="num">Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>${rowsHtml}</tbody></table></div></div></div>`;
       }).join('');
-
       return bannerHtml + headingHtml + `<div class="agent-branch-list">${listHtml}</div>`;
     }
-
     function renderActiveTab() {
       const f = getFiltered();
       const el = document.getElementById('mainView');
       if (currentTab === 'overview') {
         const earnTot = f.earn.reduce((s, r) => s + Number(r.income || 0), 0);
         const banner = buildSummaryBanner('done', 'TOTAL EARNINGS', fmtINR(earnTot), 'c-green', `Total Number of Trips = ${f.earn.length}`);
-        el.innerHTML = banner + `<div class="panel-head"><h3>Earnings by Date &amp; Trip Direction</h3><span class="badge badge-done">${f.earn.length} Trips</span></div>
-          <div class="table-wrap"><table><thead><tr><th>Date</th><th>Direction</th><th class="num">Income</th><th>Note</th></tr></thead><tbody>` +
-          (f.earn.map(r => `<tr class="row-done" onclick="openDrawer('earnings')"><td>${esc(fmtDMY(r.date))}</td><td><span class="badge badge-sky">${esc(r.direction)}</span></td><td class="num c-green"><strong>${fmtINR(r.income)}</strong></td><td>${esc(r.note)}</td></tr>`).join('') || `<tr><td colspan="4">No earnings in selected date range.</td></tr>`) +
-          `</tbody></table></div>`;
+        el.innerHTML = banner + `<div class="panel-head"><h3>Earnings by Date &amp; Trip Direction</h3><span class="badge badge-done">${f.earn.length} Trips</span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Direction</th><th class="num">Income</th><th>Note</th></tr></thead><tbody>` +
+          (f.earn.map(r => `<tr class="row-done" onclick="openDrawer('earnings')"><td>${esc(fmtDMY(r.date))}</td><td><span class="badge badge-sky">${esc(r.direction)}</span></td><td class="num c-green"><strong>${fmtINR(r.income)}</strong></td><td>${esc(r.note)}</td></tr>`).join('') || `<tr><td colspan="4">No earnings in selected date range.</td></tr>`) + `</tbody></table></div>`;
       } else if (currentTab === 'expenses') {
         const expTot = f.expAll.reduce((s, r) => s + Number(r.amount || 0), 0);
         const expPaidTot = f.expPaid.reduce((s, r) => s + Number(r.amount || 0), 0);
         const expUnpTot = f.expUnpaid.reduce((s, r) => s + Number(r.amount || 0), 0);
         const banner = buildSummaryBanner('pend', 'TOTAL EXPENSES', fmtINR(expTot), 'c-red', `Paid: ${fmtINR(expPaidTot)} · Udhari: ${fmtINR(expUnpTot)}`);
-        el.innerHTML = banner + `<div class="panel-head"><h3>All Expenses (Paid = Green · Unpaid/Udhari = Red)</h3><span class="badge badge-sky">${f.expAll.length} Entries</span></div>
-          <div class="table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Vendor</th><th class="num">Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
-          (f.expAll.map(r => `<tr class="${r.paid==='Yes'?'row-done':'row-pending'}" onclick="openDrawer('${r.paid==='Yes'?'paid':'udhari'}')"><td>${esc(fmtDMY(r.date))}</td><td><strong>${esc(r.category)}</strong></td><td>${esc(r.vendor)}</td><td class="num ${r.paid==='Yes'?'c-green':'c-red'}"><strong>${fmtINR(r.amount)}</strong></td><td><span class="badge ${r.paid==='Yes'?'badge-done':'badge-pending'}">${r.paid==='Yes'?'PAID':'UNPAID'}</span></td><td>${esc(r.remark)}</td></tr>`).join('') || `<tr><td colspan="6">No expenses in selected date range.</td></tr>`) +
-          `</tbody></table></div>`;
+        el.innerHTML = banner + `<div class="panel-head"><h3>All Expenses (Paid = Green · Unpaid/Udhari = Red)</h3><span class="badge badge-sky">${f.expAll.length} Entries</span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Vendor</th><th class="num">Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
+          (f.expAll.map(r => `<tr class="${r.paid==='Yes'?'row-done':'row-pending'}" onclick="openDrawer('${r.paid==='Yes'?'paid':'udhari'}')"><td>${esc(fmtDMY(r.date))}</td><td><strong>${esc(r.category)}</strong></td><td>${esc(r.vendor)}</td><td class="num ${r.paid==='Yes'?'c-green':'c-red'}"><strong>${fmtINR(r.amount)}</strong></td><td><span class="badge ${r.paid==='Yes'?'badge-done':'badge-pending'}">${r.paid==='Yes'?'PAID':'UNPAID'}</span></td><td>${esc(r.remark)}</td></tr>`).join('') || `<tr><td colspan="6">No expenses in selected date range.</td></tr>`) + `</tbody></table></div>`;
       } else if (currentTab === 'udhari') {
         const udhTotal = f.expUnpaid.reduce((s, r) => s + Number(r.amount || 0), 0);
         const banner = buildSummaryBanner('pend', 'TOTAL UDHARI / UNPAID', fmtINR(udhTotal), 'c-red', `${f.expUnpaid.length} Unpaid Entries`);
-        el.innerHTML = banner + `<div class="panel-head"><h3 class="c-red">Udhari / Unpaid Expenses Details</h3><span class="badge badge-pending">${f.expUnpaid.length} Entries · ${fmtINR(udhTotal)}</span></div>
-          <div class="table-wrap"><table><thead><tr><th>Date</th><th>Direction</th><th>Category</th><th>Vendor</th><th class="num">Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
-          (f.expUnpaid.map(r => `<tr class="row-pending" onclick="openDrawer('udhari')"><td>${esc(fmtDMY(r.date))}</td><td><span class="badge badge-sky">${esc(r.direction || '-')}</span></td><td><strong>${esc(r.category)}</strong></td><td>${esc(r.vendor)}</td><td class="num c-red"><strong>${fmtINR(r.amount)}</strong></td><td><span class="badge badge-pending">UNPAID</span></td><td>${esc(r.remark)}</td></tr>`).join('') || `<tr><td colspan="7">No udhari entries in selected date range.</td></tr>`) +
-          `</tbody></table></div>`;
+        el.innerHTML = banner + `<div class="panel-head"><h3 class="c-red">Udhari / Unpaid Expenses Details</h3><span class="badge badge-pending">${f.expUnpaid.length} Entries · ${fmtINR(udhTotal)}</span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Direction</th><th>Category</th><th>Vendor</th><th class="num">Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
+          (f.expUnpaid.map(r => `<tr class="row-pending" onclick="openDrawer('udhari')"><td>${esc(fmtDMY(r.date))}</td><td><span class="badge badge-sky">${esc(r.direction || '-')}</span></td><td><strong>${esc(r.category)}</strong></td><td>${esc(r.vendor)}</td><td class="num c-red"><strong>${fmtINR(r.amount)}</strong></td><td><span class="badge badge-pending">UNPAID</span></td><td>${esc(r.remark)}</td></tr>`).join('') || `<tr><td colspan="7">No udhari entries in selected date range.</td></tr>`) + `</tbody></table></div>`;
       } else if (currentTab === 'pnl') {
         const pEarn = f.pnl.reduce((s, r) => s + Number(r.earn || 0), 0);
         const pExp = f.pnl.reduce((s, r) => s + Number(r.exp || 0), 0);
         const pNet = pEarn - pExp;
         const banner = buildSummaryBanner(pNet >= 0 ? 'done' : 'pend', 'TOTAL PROFIT / LOSS (2-DAY)', fmtINR(pNet), pNet >= 0 ? 'c-green' : 'c-red', `Earnings: ${fmtINR(pEarn)} · Expenses: ${fmtINR(pExp)}`);
-        el.innerHTML = banner + `<div class="panel-head"><h3>2-Day Round-Trip Profit / Loss</h3><span class="badge badge-sky">${f.pnl.length} Round Trips</span></div>
-          <div class="pnl-grid">` +
+        el.innerHTML = banner + `<div class="panel-head"><h3>2-Day Round-Trip Profit / Loss</h3><span class="badge badge-sky">${f.pnl.length} Round Trips</span></div><div class="pnl-grid">` +
           (f.pnl.map((r, idx) => {
-            const tripPalette = [
-              { border: '#38bdf8', bg: 'rgba(56,189,248,0.16)', text: '#7dd3fc' },
-              { border: '#a855f7', bg: 'rgba(168,85,247,0.16)', text: '#d8b4fe' },
-              { border: '#f59e0b', bg: 'rgba(245,158,11,0.16)', text: '#fde68a' },
-              { border: '#10b981', bg: 'rgba(16,185,129,0.16)', text: '#6ee7b7' },
-              { border: '#ec4899', bg: 'rgba(236,72,153,0.16)', text: '#f9a8d4' },
-              { border: '#6366f1', bg: 'rgba(99,102,241,0.16)', text: '#a5b4fc' },
-              { border: '#14b8a6', bg: 'rgba(20,184,166,0.16)', text: '#5eead4' },
-              { border: '#f97316', bg: 'rgba(249,115,22,0.16)', text: '#fdba74' }
-            ];
-            const tc = tripPalette[idx % tripPalette.length];
-            const tripNo = idx + 1;
             const net = r.earn - r.exp;
-            const plLabel = net >= 0 ? 'PROFIT' : 'LOSS';
-            return `<div class="pnl-card ${net>=0?'profit':''}" style="border-left:4px solid ${tc.border};background:linear-gradient(180deg, ${tc.bg}, rgba(18,33,61,0.72));border-color:${tc.border}55;" onclick="openDrawer('pnl')">
-              <span class="trip-badge" style="background:${tc.bg};color:${tc.text};border:1px solid ${tc.border};">&#9733; TRIP ${tripNo}</span>
-              <div class="pnl-card-head">
-                <strong class="pnl-date-title">${esc(fmtDMY(r.d1))} TO ${esc(fmtDMY(r.d2))}</strong>
-                <span class="badge ${net>=0?'badge-done':'badge-pending'}">${plLabel}</span>
-              </div>
-              <div class="pnl-row"><span class="brand-sub">Route</span><span>${esc(r.route)}</span></div>
-              <div class="pnl-row"><span class="brand-sub">Earnings</span><strong class="c-green">${fmtINR(r.earn)}</strong></div>
-              <div class="pnl-row"><span class="brand-sub">Expenses</span><strong class="c-red">${fmtINR(r.exp)}</strong></div>
-              <div class="pnl-row" style="border-top:1px solid var(--border);padding-top:6px;margin-top:6px">
-                <strong>Net P/L</strong><strong class="${net>=0?'c-green':'c-red'}">${fmtINR(net)}</strong>
-              </div></div>`;
+            return `<div class="pnl-card ${net>=0?'profit':''}" onclick="openDrawer('pnl')"><div class="pnl-card-head"><strong class="pnl-date-title">${esc(fmtDMY(r.d1))} TO ${esc(fmtDMY(r.d2))}</strong><span class="badge ${net>=0?'badge-done':'badge-pending'}">${net>=0?'PROFIT':'LOSS'}</span></div><div class="pnl-row"><span class="brand-sub">Earnings</span><strong class="c-green">${fmtINR(r.earn)}</strong></div><div class="pnl-row"><span class="brand-sub">Expenses</span><strong class="c-red">${fmtINR(r.exp)}</strong></div><div class="pnl-row" style="border-top:1px solid var(--border);padding-top:6px;margin-top:6px"><strong>Net P/L</strong><strong class="${net>=0?'c-green':'c-red'}">${fmtINR(net)}</strong></div></div>`;
           }).join('') || `<p>No round-trip data in selected date range.</p>`) + `</div>`;
-      } else if (currentTab === 'seats') {
-        el.innerHTML = buildAgentBranchHtml(f.tickets, 'all');
-      } else if (currentTab === 'pending') {
-        el.innerHTML = buildAgentBranchHtml(f.tickets, 'pending');
-      } else {
-        el.innerHTML = buildAgentBranchHtml(f.tickets, 'received');
-      }
+      } else if (currentTab === 'seats') el.innerHTML = buildAgentBranchHtml(f.tickets, 'all');
+      else if (currentTab === 'pending') el.innerHTML = buildAgentBranchHtml(f.tickets, 'pending');
+      else el.innerHTML = buildAgentBranchHtml(f.tickets, 'received');
     }
     function openDrawer(kind, filterKey) {
       const f = getFiltered();
@@ -1435,62 +1007,19 @@ renderAll();
       if (kind === 'earnings') {
         const tot = f.earn.reduce((s,r)=>s+r.income,0);
         titleEl.textContent = 'Earnings Details';
-        statsEl.innerHTML = `<div class="d-card"><div class="lbl">Total Earnings</div><div class="val c-green">${fmtINR(tot)}</div></div><div class="d-card"><div class="lbl">Trips</div><div class="val c-sky">${f.earn.length}</div></div>`;
-        bodyEl.innerHTML = `<table><thead><tr><th>Date</th><th>Direction</th><th class="num">Income</th></tr></thead><tbody>` +
-          f.earn.map(r => `<tr class="row-done"><td>${esc(fmtDMY(r.date))}</td><td><span class="badge badge-sky">${esc(r.direction)}</span></td><td class="num c-green"><strong>${fmtINR(r.income)}</strong></td></tr>`).join('') + `</tbody></table>`;
-      } else if (kind === 'expenses') {
-        const p = f.expPaid.reduce((s,r)=>s+r.amount,0), u = f.expUnpaid.reduce((s,r)=>s+r.amount,0);
-        titleEl.textContent = 'Expenses (Paid + Unpaid)';
-        statsEl.innerHTML = `<div class="d-card" style="grid-column:1 / -1;text-align:center;background:rgba(127,29,29,0.28);border-color:rgba(220,38,38,0.55);"><div class="lbl" style="color:#fca5a5;">All Total Expenses (Paid + Unpaid)</div><div class="val" style="color:#dc2626;font-size:24px;">${fmtINR(p+u)}</div></div><div class="d-card"><div class="lbl">Paid</div><div class="val c-green">${fmtINR(p)}</div></div><div class="d-card"><div class="lbl">Unpaid / Udhari</div><div class="val c-red">${fmtINR(u)}</div></div>`;
-        bodyEl.innerHTML = `<table><thead><tr><th>Date</th><th>Category</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>` +
-          f.expAll.map(r => `<tr class="${r.paid==='Yes'?'row-done':'row-pending'}" onclick="openDrawer('${r.paid==='Yes'?'paid':'udhari'}')"><td>${esc(fmtDMY(r.date))}</td><td>${esc(r.category)}<div class="brand-sub">${esc(r.remark)}</div></td><td class="num ${r.paid==='Yes'?'c-green':'c-red'}"><strong>${fmtINR(r.amount)}</strong></td><td><span class="badge ${r.paid==='Yes'?'badge-done':'badge-pending'}">${r.paid==='Yes'?'PAID':'UNPAID'}</span></td></tr>`).join('') + `</tbody></table>`;
-      } else if (kind === 'paid') {
-        const p = f.expPaid.reduce((s,r)=>s+r.amount,0);
-        titleEl.textContent = 'Paid Expenses (Only DONE / Yes)';
-        statsEl.innerHTML = `<div class="d-card"><div class="lbl">Total Paid</div><div class="val c-sky">${fmtINR(p)}</div></div><div class="d-card"><div class="lbl">Entries</div><div class="val c-sky">${f.expPaid.length}</div></div>`;
-        bodyEl.innerHTML = `<table><thead><tr><th>Date</th><th>Category</th><th>Vendor</th><th class="num">Amount</th></tr></thead><tbody>` +
-          f.expPaid.map(r => `<tr class="row-done"><td>${esc(fmtDMY(r.date))}</td><td>${esc(r.category)}<div class="brand-sub">${esc(r.remark)}</div></td><td>${esc(r.vendor)}</td><td class="num c-green"><strong>${fmtINR(r.amount)}</strong></td></tr>`).join('') + `</tbody></table>`;
-      } else if (kind === 'udhari') {
-        const u = f.expUnpaid.reduce((s,r)=>s+r.amount,0);
-        titleEl.textContent = 'Udhari / Unpaid Expenses';
-        statsEl.innerHTML = `<div class="d-card"><div class="lbl">Total Unpaid</div><div class="val c-red">${fmtINR(u)}</div></div><div class="d-card"><div class="lbl">Entries</div><div class="val c-amber">${f.expUnpaid.length}</div></div>`;
-        bodyEl.innerHTML = `<table><thead><tr><th>Date</th><th>Category</th><th>Remark</th><th class="num">Amount</th></tr></thead><tbody>` +
-          f.expUnpaid.map(r => `<tr class="row-pending"><td>${esc(fmtDMY(r.date))}</td><td>${esc(r.category)}<div class="brand-sub">${esc(r.vendor)}</div></td><td>${esc(r.remark)}</td><td class="num c-red"><strong>${fmtINR(r.amount)}</strong></td></tr>`).join('') + `</tbody></table>`;
-      } else if (kind === 'pnl') {
-        const e = f.pnl.reduce((s,r)=>s+r.earn,0), x = f.pnl.reduce((s,r)=>s+r.exp,0);
-        titleEl.textContent = '2-Day Round-Trip Profit / Loss';
-        statsEl.innerHTML = `<div class="d-card"><div class="lbl">Earnings</div><div class="val c-green">${fmtINR(e)}</div></div><div class="d-card"><div class="lbl">Expenses</div><div class="val c-red">${fmtINR(x)}</div></div><div class="d-card"><div class="lbl">Net</div><div class="val ${e-x>=0?'c-green':'c-red'}">${fmtINR(e-x)}</div></div>`;
-        bodyEl.innerHTML = `<table><thead><tr><th>Dates</th><th class="num">Earn</th><th class="num">Exp</th><th class="num">Net</th></tr></thead><tbody>` +
-          f.pnl.map(r => `<tr class="${r.earn>=r.exp?'row-done':'row-pending'}"><td>${esc(fmtDMY(r.d1))} TO ${esc(fmtDMY(r.d2))}</td><td class="num c-green">${fmtINR(r.earn)}</td><td class="num c-red">${fmtINR(r.exp)}</td><td class="num ${r.earn>=r.exp?'c-green':'c-red'}"><strong>${fmtINR(r.earn-r.exp)}</strong></td></tr>`).join('') + `</tbody></table>`;
-      } else if (kind === 'agents') {
-        const map = new Map();
-        f.tickets.forEach(t => {
-          const cur = map.get(t.agent) || { agent: t.agent, total: 0, done: 0, pend: 0, amt: 0 };
-          cur.total += t.seats;
-          cur.amt += Number(t.amount || 0);
-          if (t.status === 'DONE') cur.done += t.seats; else cur.pend += t.seats;
-          map.set(t.agent, cur);
-        });
-        const rows = Array.from(map.values()).sort((a,b) => b.total - a.total);
-        titleEl.textContent = 'Agents Summary (Tap row for tickets)';
-        statsEl.innerHTML = `<div class="d-card"><div class="lbl">Agents</div><div class="val c-sky">${rows.length}</div></div><div class="d-card"><div class="lbl">Total Seats</div><div class="val c-amber">${rows.reduce((s,r)=>s+r.total,0)}</div></div>`;
-        bodyEl.innerHTML = `<table><thead><tr><th>Agent</th><th class="num">Total</th><th class="num">Received</th><th class="num">Pending</th><th class="num">Amount</th></tr></thead><tbody>` +
-          rows.map(r => `<tr class="${r.pend===0?'row-done':'row-pending'}" onclick="openDrawer('seats', ${JSON.stringify(r.agent)})"><td><strong>${esc(r.agent)}</strong></td><td class="num">${r.total}</td><td class="num c-green">${r.done}</td><td class="num c-red">${r.pend}</td><td class="num">${fmtINR(r.amt)}</td></tr>`).join('') + `</tbody></table>`;
+        statsEl.innerHTML = `<div class="d-card"><div class="lbl">Total Earnings</div><div class="val c-green">${fmtINR(tot)}</div></div>`;
+        bodyEl.innerHTML = `<table><thead><tr><th>Date</th><th>Direction</th><th class="num">Income</th></tr></thead><tbody>` + f.earn.map(r => `<tr class="row-done"><td>${esc(fmtDMY(r.date))}</td><td>${esc(r.direction)}</td><td class="num c-green">${fmtINR(r.income)}</td></tr>`).join('') + `</tbody></table>`;
+      } else if (kind === 'expenses' || kind === 'paid' || kind === 'udhari') {
+        const list = kind === 'paid' ? f.expPaid : kind === 'udhari' ? f.expUnpaid : f.expAll;
+        const tot = list.reduce((s,r)=>s+r.amount,0);
+        titleEl.textContent = kind === 'paid' ? 'Paid Expenses' : kind === 'udhari' ? 'Udhari / Unpaid' : 'All Expenses';
+        statsEl.innerHTML = `<div class="d-card"><div class="lbl">Total</div><div class="val">${fmtINR(tot)}</div></div>`;
+        bodyEl.innerHTML = `<table><thead><tr><th>Date</th><th>Category</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>` + list.map(r => `<tr class="${r.paid==='Yes'?'row-done':'row-pending'}"><td>${esc(fmtDMY(r.date))}</td><td>${esc(r.category)}</td><td class="num">${fmtINR(r.amount)}</td><td>${r.paid==='Yes'?'PAID':'UNPAID'}</td></tr>`).join('') + `</tbody></table>`;
       } else {
         const list = filterKey ? f.tickets.filter(t => t.agent === filterKey || t.status === filterKey) : f.tickets;
-        const done = list.filter(t=>t.status==='DONE').reduce((s,t)=>s+t.seats,0);
-        const pend = list.filter(t=>t.status!=='DONE').reduce((s,t)=>s+t.seats,0);
-        titleEl.textContent = filterKey ? ('Seats & Tickets · ' + filterKey) : 'Seats & Agent Ticket Status';
-        statsEl.innerHTML = `<div class="d-card"><div class="lbl">Total</div><div class="val c-sky">${done+pend}</div></div><div class="d-card"><div class="lbl">Received</div><div class="val c-green">${done}</div></div><div class="d-card"><div class="lbl">Pending</div><div class="val c-red">${pend}</div></div>`;
-        const bar = document.createElement('div');
-        bar.id = 'drawerFilterBar';
-        bar.className = 'drawer-filter';
-        bar.innerHTML = `<button type="button" class="${!filterKey?'active':''}" onclick="openDrawer('seats')">All</button>
-          <button type="button" class="${filterKey==='DONE'?'active':''}" onclick="openDrawer('seats','DONE')">Received</button>
-          <button type="button" class="${filterKey==='PENDING'?'active':''}" onclick="openDrawer('seats','PENDING')">Pending</button>`;
-        statsEl.parentNode.insertBefore(bar, bodyEl);
-        bodyEl.innerHTML = `<table><thead><tr><th>Date</th><th>Agent</th><th>Seats</th><th class="num">Count</th><th>Status</th></tr></thead><tbody>` +
-          list.map(t => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}"><td>${esc(fmtDMY(t.date))}</td><td><strong>${esc(t.agent)}</strong></td><td>${esc(t.seat_numbers)}</td><td class="num"><strong>${t.seats}</strong></td><td><span class="badge ${t.status==='DONE'?'badge-done':'badge-pending'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</span></td></tr>`).join('') + `</tbody></table>`;
+        titleEl.textContent = 'Tickets Details';
+        statsEl.innerHTML = `<div class="d-card"><div class="lbl">Rows</div><div class="val">${list.length}</div></div>`;
+        bodyEl.innerHTML = `<table><thead><tr><th>Date</th><th>Agent</th><th>Seats</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>` + list.map(t => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}"><td>${esc(fmtDMY(t.date))}</td><td>${esc(t.agent)}</td><td>${esc(t.seat_numbers)}</td><td class="num">${fmtINR(t.amount)}</td><td>${esc(t.status)}</td></tr>`).join('') + `</tbody></table>`;
       }
       document.getElementById('drawerBackdrop').classList.add('open');
     }
@@ -1500,169 +1029,51 @@ renderAll();
       const f = getFiltered();
       const from = document.getElementById('fromDate').value;
       const to = document.getElementById('toDate').value;
-      const section = document.getElementById('reportSectionSelect').value || 'all';
       const earnSum = f.earn.reduce((s,r)=>s+r.income,0);
       const expSum = f.expAll.reduce((s,r)=>s+r.amount,0);
-      const paidSum = f.expPaid.reduce((s,r)=>s+r.amount,0);
-      const unpaidSum = f.expUnpaid.reduce((s,r)=>s+r.amount,0);
-      const doneSeats = f.tickets.filter(t=>t.status==='DONE').reduce((s,t)=>s+t.seats,0);
-      const pendSeats = f.tickets.filter(t=>t.status!=='DONE').reduce((s,t)=>s+t.seats,0);
-
-      const printNow = new Date();
-      const printDateStr = printNow.toLocaleDateString('en-GB', { day:'2-digit', month:'2-digit', year:'numeric' }).replace(/\//g, '-') + ' ' + printNow.toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit', hour12:true }).toUpperCase();
-      const banner = `<div class="p-banner">
-        <div class="p-banner-top-row">
-          <div class="p-banner-center">
-            <span style="display:inline-flex;height:38px;align-items:center;justify-content:center;"><img src="logo.png" alt="Potiyavala Travels" onerror="this.style.display='none'" style="height:38px;width:auto;object-fit:contain;border-radius:6px;background:#06090f;padding:2px 6px;border:1px solid rgba(251,191,36,0.7);" /></span>
-            <span class="p-banner-title">Potiyavala Travels — Financial Report</span>
-          </div>
-          <div class="p-banner-meta-right">
-            <div>Version: <strong style="color:#fde68a;">${esc(DATA.excel_version || 'V74EXCEL2712')}</strong></div>
-            <div>Printed: <strong>${esc(printDateStr)}</strong></div>
-          </div>
-        </div>
-        <div class="p-banner-range">Selected Date Range: ${esc(fmtDMY(from))} TO ${esc(fmtDMY(to))}</div>
-        <div class="p-banner-sub">Data Updated: ${esc(DATA.last_updated)}</div>
-      </div>`;
-      const kpis = `<div class="p-kpis">
-        <div class="p-kpi g"><div style="font-size:10px;text-transform:uppercase;color:#166534;font-weight:700">Earnings</div><div style="font-size:18px;font-weight:900;color:#15803d">${fmtINR(earnSum)}</div></div>
-        <div class="p-kpi r"><div style="font-size:10px;text-transform:uppercase;color:#991b1b;font-weight:700">Expenses (Paid + Unpaid)</div><div style="font-size:18px;font-weight:900;color:#b91c1c">${fmtINR(expSum)}</div></div>
-        <div class="p-kpi ${earnSum-expSum>=0?'g':'r'}"><div style="font-size:10px;text-transform:uppercase;color:${earnSum-expSum>=0?'#166534':'#991b1b'};font-weight:700">Profit / Loss</div><div style="font-size:18px;font-weight:900;color:${earnSum-expSum>=0?'#15803d':'#dc2626'}">${fmtINR(earnSum-expSum)}</div></div>
-        <div class="p-kpi g"><div style="font-size:10px;text-transform:uppercase;color:#166534;font-weight:700">Paid Expenses</div><div style="font-size:16px;font-weight:800;color:#15803d">${fmtINR(paidSum)}</div></div>
-        <div class="p-kpi r"><div style="font-size:10px;text-transform:uppercase;color:#991b1b;font-weight:700">Udhari / Unpaid</div><div style="font-size:16px;font-weight:800;color:#b91c1c">${fmtINR(unpaidSum)}</div></div>
-        <div class="p-kpi a"><div style="font-size:10px;text-transform:uppercase;color:#92400e;font-weight:700">Seats Summary</div><div style="font-size:12px;font-weight:800;margin-top:3px;display:flex;flex-wrap:wrap;gap:8px;"><span style="color:#7c3aed;">Total Sold: <strong>${doneSeats+pendSeats}</strong></span> <span style="color:#15803d;">Received: <strong>${doneSeats}</strong></span> <span style="color:#dc2626;">Pending: <strong>${pendSeats}</strong></span></div></div>
-      </div>`;
-      const drText = `${fmtDMY(from)} to ${fmtDMY(to)}`;
-      const pSecBanner = (cls, lbl, val, sub) => `<div class="p-sec-banner ${cls}"><div class="lbl">${lbl}</div><div class="val">${val}</div>${formatSubPills(sub, 'sub-pill')}<div><span class="dr-pill">Selected Date Range: ${esc(drText)}</span></div></div>`;
-      const earnBox = `<div class="p-box"><div class="p-title g">Earnings by Date &amp; Trip Direction</div>` +
-        pSecBanner('g', 'TOTAL EARNINGS', fmtINR(earnSum), `Total Number of Trips = ${f.earn.length}`) +
-        `<table class="p-table"><thead><tr><th>Date</th><th>Trip</th><th>Income</th><th>Note</th></tr></thead><tbody>` +
-        f.earn.map(r => `<tr><td>${esc(fmtDMY(r.date))}</td><td>${esc(r.direction)}</td><td class="p-done">${fmtINR(r.income)}</td><td>${esc(r.note)}</td></tr>`).join('') + `</tbody></table></div>`;
-      const expBox = `<div class="p-box"><div class="p-title a">Expenses &amp; Udhari (Paid = Green, Unpaid = Red)</div>` +
-        pSecBanner('r', 'TOTAL EXPENSES', fmtINR(expSum), `Paid: ${fmtINR(paidSum)} · Udhari: ${fmtINR(unpaidSum)}`) +
-        `<table class="p-table"><thead><tr><th>Date</th><th>Trip</th><th>Category</th><th>Vendor</th><th>Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
-        f.expAll.map(r => `<tr><td>${esc(fmtDMY(r.date))}</td><td>${esc(r.direction || '-')}</td><td>${esc(r.category)}</td><td>${esc(r.vendor)}</td><td>${fmtINR(r.amount)}</td><td class="${r.paid==='Yes'?'p-done':'p-pend'}">${r.paid==='Yes'?'PAID':'UNPAID'}</td><td>${esc(r.remark)}</td></tr>`).join('') + `</tbody></table></div>`;
-      const pEarnTot = f.pnl.reduce((s,r)=>s+Number(r.earn||0),0);
-      const pExpTot = f.pnl.reduce((s,r)=>s+Number(r.exp||0),0);
-      const pNetTot = pEarnTot - pExpTot;
-      const pnlBox = `<div class="p-box"><div class="p-title p">2-Day Round-Trip Profit / Loss</div>` +
-        pSecBanner(pNetTot>=0?'g':'r', 'TOTAL PROFIT / LOSS (2-DAY)', fmtINR(pNetTot), `Earnings: ${fmtINR(pEarnTot)} · Expenses: ${fmtINR(pExpTot)}`) +
-        `<table class="p-table"><thead><tr><th>Trip</th><th>Dates</th><th>Route</th><th>Earnings</th><th>Expenses</th><th>Net P/L</th><th>Status</th></tr></thead><tbody>` +
-        f.pnl.map((r, idx) => { const n = r.earn - r.exp; const colors = ['#0284c7','#7c3aed','#b45309','#059669','#be185d','#4338ca','#0f766e','#c2410c']; const c = colors[idx % colors.length]; return `<tr><td style="color:${c};font-weight:900;border-left:4px solid ${c};">&#9733; TRIP ${idx+1}</td><td>${esc(fmtDMY(r.d1))} TO ${esc(fmtDMY(r.d2))}</td><td>${esc(r.route)}</td><td class="p-done">${fmtINR(r.earn)}</td><td class="p-pend">${fmtINR(r.exp)}</td><td class="${n>=0?'p-done':'p-pend'}">${fmtINR(n)}</td><td class="${n>=0?'p-done':'p-pend'}">${n>=0?'PROFIT':'LOSS'}</td></tr>`; }).join('') + `</tbody></table></div>`;
-      const seatBox = `<div class="p-box"><div class="p-title">All Seats &amp; Agents (Full Booking Details)</div>` +
-        `<div class="p-sec-banner b"><div class="lbl">TOTAL SEATS</div><div class="val">${doneSeats + pendSeats}</div><div class="sub-pills"><span class="sub-pill rec">Received: ${doneSeats}</span><span class="sub-pill pend">Pending: ${pendSeats}</span></div><div><span class="dr-pill">Selected Date Range: ${esc(drText)}</span></div></div>` +
-        `<table class="p-table"><thead><tr><th>Date</th><th>Trip</th><th>Agent</th><th>Boarding → Dropping</th><th>Seat Numbers</th><th>Single / Sharing</th><th>Seats</th><th>Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
-        f.tickets.map(t => `<tr><td>${esc(fmtDMY(t.date))}</td><td>${esc(t.direction || '-')}</td><td>${esc(t.agent)}</td><td>${esc(parseBoardingDropping(t))}</td><td>${esc(t.seat_numbers)}</td><td>${esc(parseSingleSharing(t))}</td><td>${t.seats}</td><td>${fmtINR(t.amount || 0)}</td><td class="${t.status==='DONE'?'p-done':'p-pend'}">${t.status==='DONE'?'RECEIVED':t.status==='BLOCKED'?'BLOCKED':'PENDING'}</td><td>${esc(t.remark || '-')}</td></tr>`).join('') + `</tbody></table></div>`;
-      const pendTickets = f.tickets.filter(t=>t.status==='PENDING');
-      const pendAmt = pendTickets.reduce((s,t)=>s+Number(t.amount||0),0);
-      const pendBox = `<div class="p-box"><div class="p-title r">Pending Agents (Unpaid Details for Follow-up)</div>` +
-        pSecBanner('r', 'PENDING SEATS', `${pendSeats}`, `Unpaid Tickets Follow-up · ${pendTickets.length} Bookings`) +
-        `<table class="p-table"><thead><tr><th>Date</th><th>Trip</th><th>Agent</th><th>Boarding → Dropping</th><th>Seat Numbers</th><th>Single / Sharing</th><th>Seats</th><th>Amount</th><th>Remark</th></tr></thead><tbody>` +
-        pendTickets.map(t => `<tr class="p-pend"><td>${esc(fmtDMY(t.date))}</td><td>${esc(t.direction || '-')}</td><td>${esc(t.agent)}</td><td>${esc(parseBoardingDropping(t))}</td><td>${esc(t.seat_numbers)}</td><td>${esc(parseSingleSharing(t))}</td><td>${t.seats}</td><td>${fmtINR(t.amount || 0)}</td><td>${esc(t.remark || '-')}</td></tr>`).join('') + `</tbody></table></div>`;
-      const recTickets = f.tickets.filter(t=>t.status==='DONE');
-      const recAmt = recTickets.reduce((s,t)=>s+Number(t.amount||0),0);
-      const recBox = `<div class="p-box"><div class="p-title g">Received Agents (Paid Ticket Details)</div>` +
-        pSecBanner('g', 'RECEIVED SEATS', `${doneSeats}`, `Received Amount: ${fmtINR(recAmt)}`) +
-        `<table class="p-table"><thead><tr><th>Date</th><th>Trip</th><th>Agent</th><th>Boarding → Dropping</th><th>Seat Numbers</th><th>Single / Sharing</th><th>Seats</th><th>Amount</th><th>Remark</th></tr></thead><tbody>` +
-        recTickets.map(t => `<tr class="p-done"><td>${esc(fmtDMY(t.date))}</td><td>${esc(t.direction || '-')}</td><td>${esc(t.agent)}</td><td>${esc(parseBoardingDropping(t))}</td><td>${esc(t.seat_numbers)}</td><td>${esc(parseSingleSharing(t))}</td><td>${t.seats}</td><td>${fmtINR(t.amount || 0)}</td><td>${esc(t.remark || '-')}</td></tr>`).join('') + `</tbody></table></div>`;
-
-      let body = '';
-      if (section === 'overview') body = kpis;
-      else if (section === 'expenses_udhari') body = expBox;
-      else if (section === 'udhari_only') {
-        body = `<div class="p-box"><div class="p-title">Udhari / Unpaid Expenses (All Details)</div><table class="p-table"><thead><tr><th>Date</th><th>Direction</th><th>Category</th><th>Vendor</th><th>Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
-          f.expUnpaid.map(r => `<tr class="p-pend"><td>${esc(fmtDMY(r.date))}</td><td>${esc(r.direction || '-')}</td><td>${esc(r.category)}</td><td>${esc(r.vendor)}</td><td>${fmtINR(r.amount)}</td><td>UNPAID</td><td>${esc(r.remark)}</td></tr>`).join('') + `</tbody></table></div>`;
-      }
-      else if (section === 'pnl_2day') body = pnlBox;
-      else if (section === 'seats_agents') body = seatBox;
-      else if (section === 'pending_dates') body = pendBox;
-      else if (section === 'received_dates') body = recBox;
-      else body = kpis + earnBox + expBox + pnlBox + '<div class="p-break"></div>' + seatBox + pendBox + recBox;
-      document.getElementById('printSheet').innerHTML = banner + body;
+      document.getElementById('printSheet').innerHTML = `<div class="p-banner"><div class="p-banner-title">Potiyavala Travels — Financial Report</div><div class="p-banner-range">${esc(fmtDMY(from))} TO ${esc(fmtDMY(to))}</div></div><div class="p-kpis"><div class="p-kpi g">Earnings: ${fmtINR(earnSum)}</div><div class="p-kpi r">Expenses: ${fmtINR(expSum)}</div><div class="p-kpi a">Net: ${fmtINR(earnSum-expSum)}</div></div>`;
     }
-
     function setLayoutMode(mode) {
       const chosen = (mode === 'android' || mode === 'pc') ? mode : 'auto';
       try { localStorage.setItem('pt_layout_mode', chosen); } catch (e) {}
       document.body.classList.remove('android-layout', 'pc-layout');
       if (chosen === 'android') document.body.classList.add('android-layout');
       if (chosen === 'pc') document.body.classList.add('pc-layout');
-      const a = document.getElementById('btnModeAuto');
-      const b = document.getElementById('btnModeAndroid');
-      const c = document.getElementById('btnModePc');
-      if (a) a.classList.toggle('active', chosen === 'auto');
-      if (b) b.classList.toggle('active', chosen === 'android');
-      if (c) c.classList.toggle('active', chosen === 'pc');
+      document.getElementById('btnModeAuto')?.classList.toggle('active', chosen === 'auto');
+      document.getElementById('btnModeAndroid')?.classList.toggle('active', chosen === 'android');
+      document.getElementById('btnModePc')?.classList.toggle('active', chosen === 'pc');
     }
     function setThemeMode(theme) {
       const chosen = theme === 'light' ? 'light' : 'dark';
       try { localStorage.setItem('pt_theme_mode', chosen); } catch (e) {}
       document.body.classList.toggle('light-theme', chosen === 'light');
-      const d = document.getElementById('btnThemeDark');
-      const l = document.getElementById('btnThemeLight');
-      if (d) d.classList.toggle('active', chosen === 'dark');
-      if (l) l.classList.toggle('active', chosen === 'light');
+      document.getElementById('btnThemeDark')?.classList.toggle('active', chosen === 'dark');
+      document.getElementById('btnThemeLight')?.classList.toggle('active', chosen === 'light');
     }
-    (function initThemeMode() {
-      let saved = 'dark';
-      try { saved = localStorage.getItem('pt_theme_mode') || 'dark'; } catch (e) {}
-      setThemeMode(saved);
-    })();
-    (function initLayoutMode() {
-      let saved = 'auto';
-      try { saved = localStorage.getItem('pt_layout_mode') || 'auto'; } catch (e) {}
-      setLayoutMode(saved);
-    })();
-      const AUTH_SESSION_KEY = 'pt_owner_logged_in_v1';
+    (function initThemeMode() { let s = 'dark'; try { s = localStorage.getItem('pt_theme_mode') || 'dark'; } catch (e) {} setThemeMode(s); })();
+    (function initLayoutMode() { let s = 'auto'; try { s = localStorage.getItem('pt_layout_mode') || 'auto'; } catch (e) {} setLayoutMode(s); })();
+
+    const AUTH_SESSION_KEY = 'pt_owner_logged_in_v1';
     const EXPECTED_ID_HASH = 'b4cf5decba5dd5bbaf6846a53630ecbb76bb001d69aca984a790e52065250b8f';
     const EXPECTED_PASS_HASH = 'a406c22ecb4c7d69f4a3b16d92449fed95ce350e91b14337abe5df748f619bf7';
-
     async function sha256Hex(text) {
       if (window.crypto && window.crypto.subtle) {
         const enc = new TextEncoder().encode(text);
         const buf = await window.crypto.subtle.digest('SHA-256', enc);
         return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
       }
-      let h = 2166136261;
-      for (let i = 0; i < text.length; i++) {
-        h ^= text.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return 'fb:' + (h >>> 0).toString(16);
+      return '';
     }
-
-    function isAuthValid() {
-      try {
-        return localStorage.getItem(AUTH_SESSION_KEY) === 'true';
-      } catch (e) {
-        return false;
-      }
-    }
-
+    function isAuthValid() { try { return localStorage.getItem(AUTH_SESSION_KEY) === 'true'; } catch (e) { return false; } }
     function setAuthState(unlocked) {
       const gate = document.getElementById('authGate');
-      if (unlocked) {
-        document.body.classList.remove('locked');
-        if (gate) gate.classList.add('hidden');
-      } else {
-        document.body.classList.add('locked');
-        if (gate) gate.classList.remove('hidden');
-      }
+      document.body.classList.toggle('locked', !unlocked);
+      if (gate) gate.classList.toggle('hidden', unlocked);
     }
-
     function lockDashboard(clearSession) {
-      if (clearSession) {
-        try { localStorage.removeItem(AUTH_SESSION_KEY); } catch (e) {}
-      }
-      const idEl = document.getElementById('authUserId');
-      const passEl = document.getElementById('authPassword');
-      const errEl = document.getElementById('authError');
-      if (idEl) idEl.value = '';
-      if (passEl) passEl.value = '';
-      if (errEl) errEl.textContent = '';
+      if (clearSession) { try { localStorage.removeItem(AUTH_SESSION_KEY); } catch (e) {} }
       setAuthState(false);
     }
-
     function toggleAuthField(inputId, btnId) {
       const input = document.getElementById(inputId);
       const btn = document.getElementById(btnId);
@@ -1671,41 +1082,67 @@ renderAll();
       input.type = isPass ? 'text' : 'password';
       btn.textContent = isPass ? '🙈' : '👁';
     }
-
     async function submitOwnerLogin(ev) {
       if (ev) ev.preventDefault();
       const idVal = (document.getElementById('authUserId').value || '').trim();
       const passVal = (document.getElementById('authPassword').value || '').trim();
       const errEl = document.getElementById('authError');
-
       let matched = (idVal === 'HISHAB-KITAB-potv' && passVal === 'Abhishek One');
       if (!matched) {
         try {
           const idDigest = await sha256Hex(idVal);
           const passDigest = await sha256Hex(passVal);
-          if (!idDigest.startsWith('fb:') && !passDigest.startsWith('fb:')) {
-            matched = (idDigest === EXPECTED_ID_HASH && passDigest === EXPECTED_PASS_HASH);
-          }
+          matched = (idDigest === EXPECTED_ID_HASH && passDigest === EXPECTED_PASS_HASH);
         } catch (e) {}
       }
-
-      if (!matched) {
-        if (errEl) errEl.textContent = 'Invalid Login ID or Password. Please try again.';
-        return;
-      }
-
-      try {
-        localStorage.setItem(AUTH_SESSION_KEY, 'true');
-      } catch (e) {}
+      if (!matched) { if (errEl) errEl.textContent = 'Invalid Login ID or Password.'; return; }
+      try { localStorage.setItem(AUTH_SESSION_KEY, 'true'); } catch (e) {}
       if (errEl) errEl.textContent = '';
       setAuthState(true);
       renderAll();
     }
-
-    (function initOwnerAuth() {
-      setAuthState(isAuthValid());
-    })();
+    (function initOwnerAuth() { setAuthState(isAuthValid()); })();
     renderAll();
+
+    // Read-only live sync from Potiyavala_Dashboard_DB via Apps Script
+    (async function syncOwnerFromSheet() {
+      const API_URL = 'https://script.google.com/macros/s/AKfycbwp2dU1Te9iZRrKoIKOULSXmT6D1b6wlltx-WIZntdUybE_NbZFQXLMrfYf7gxX4TU8/exec';
+      try {
+        const res = await fetch(API_URL);
+        const d = await res.json();
+        if (!d || !d.ok) return;
+        if (Array.isArray(d.tickets) && d.tickets.length) {
+          DATA.tickets_all = d.tickets.map(t => ({
+            date: String(t.date || '').slice(0, 10),
+            direction: t.direction || 'N → V',
+            boarding: t.boarding || '',
+            dropping: t.dropping || '',
+            single_seats: Number(t.single_seats || 0),
+            sharing_seats: Number(t.sharing_seats || 0),
+            agent: t.agent || '',
+            seat_numbers: t.seat_numbers || '',
+            seats: Number(t.seats || 0),
+            amount: Number(t.amount || 0),
+            status: String(t.status || 'PENDING').toUpperCase(),
+            is_local: String(t.agent || '').toUpperCase() === 'LOCAL',
+            is_blocked: String(t.status || '').toUpperCase() === 'BLOCKED',
+            remark: t.remark || ''
+          }));
+        }
+        if (Array.isArray(d.expenses) && d.expenses.length) {
+          DATA.expenses_all = d.expenses.map(e => ({
+            date: String(e.date || '').slice(0, 10),
+            direction: e.direction || 'N→ V | V→ N',
+            category: e.category || '',
+            vendor: e.vendor || '-',
+            amount: Number(e.amount || 0),
+            paid: String(e.paid || '').toLowerCase() === 'yes' ? 'Yes' : 'No',
+            remark: e.remark || ''
+          }));
+        }
+        renderAll();
+      } catch (err) {}
+    })();
   </script>
 </body>
 </html>
