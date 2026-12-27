@@ -747,8 +747,21 @@
     }
     function switchTab(tab) {
       currentTab = tab;
-      document.querySelectorAll('#tabBar button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      const bar = document.getElementById('tabBar');
+      let activeBtn = null;
+      document.querySelectorAll('#tabBar button').forEach(b => {
+        const isMatch = b.dataset.tab === tab;
+        b.classList.toggle('active', isMatch);
+        if (isMatch) activeBtn = b;
+      });
       renderActiveTab();
+      if (activeBtn && bar) {
+        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+      const mainView = document.getElementById('mainView');
+      if (mainView) {
+        mainView.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     }
     function getFiltered() {
       let earn = DATA.earnings_details.filter(r => inRange(r.date) && qMatch(r.date + r.direction + r.note));
