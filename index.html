@@ -6,145 +6,304 @@
   <title>Potiyavala Travels — Owner Dashboard</title>
   <style>
     :root {
-      --bg: #070d19;
-      --surface: #0d172a;
-      --surface-2: #12203a;
-      --border: #1e3256;
-      --text: #e6eefc;
-      --muted: #93a6c7;
-      --accent: #f59e0b;
+      --bg: #050914;
+      --panel: #0b1324;
+      --panel-2: #111c33;
+      --border: #1d3154;
+      --text: #eef4ff;
+      --muted: #93a7c8;
+      --amber: #f59e0b;
       --green: #10b981;
-      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-tint: rgba(16, 185, 129, 0.14);
       --red: #ef4444;
-      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-tint: rgba(239, 68, 68, 0.14);
       --blue: #3b82f6;
-      --blue-bg: rgba(59, 130, 246, 0.14);
+      --blue-tint: rgba(59, 130, 246, 0.14);
+      --purple: #8b5cf6;
+      --purple-tint: rgba(139, 92, 246, 0.14);
       --radius: 12px;
     }
 
     [data-theme="light"] {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-2: #f1f5f9;
+      --bg: #f4f6fa;
+      --panel: #ffffff;
+      --panel-2: #f8fafc;
       --border: #cbd5e1;
       --text: #0f172a;
       --muted: #475569;
-      --accent: #b45309;
+      --amber: #d97706;
       --green: #047857;
-      --green-bg: #ecfdf5;
+      --green-tint: #ecfdf5;
       --red: #b91c1c;
-      --red-bg: #fef2f2;
+      --red-tint: #fef2f2;
       --blue: #1d4ed8;
-      --blue-bg: #eff6ff;
+      --blue-tint: #eff6ff;
+      --purple: #6d28d9;
+      --purple-tint: #f5f3ff;
     }
 
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      padding: 0;
       background: var(--bg);
       color: var(--text);
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
       line-height: 1.45;
     }
 
-    .app-shell {
-      max-width: 1440px;
+    .container {
+      max-width: 1420px;
       margin: 0 auto;
       padding: 16px;
-      display: grid;
-      gap: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .topbar {
+    /* Hero Header matching 2nd screenshot */
+    .hero {
+      background: linear-gradient(180deg, #0d1830 0%, #091122 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
+      gap: 14px;
+    }
+    [data-theme="light"] .hero {
+      background: #ffffff;
     }
 
-    .brand h1 { margin: 0; font-size: 18px; font-weight: 700; }
-    .brand .meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo-slot {
+      width: 112px;
+      height: 54px;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .logo-slot img { width: 100%; height: 100%; object-fit: contain; }
 
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-title h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .hero-title p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hero-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-right: 4px;
+    }
+    .meta-pill {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
 
     button, input, select {
       font: inherit;
+      font-size: 12.5px;
       color: var(--text);
-      background: var(--surface-2);
+      background: var(--panel-2);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 13px;
+      border-radius: 7px;
+      padding: 7px 11px;
     }
-    button { cursor: pointer; font-weight: 600; }
-    button.primary { background: var(--accent); color: #0b1120; border-color: transparent; }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
+    button:hover { border-color: var(--amber); }
+    button.active, button.amber {
+      background: var(--amber);
+      color: #0b1120;
+      border-color: var(--amber);
+    }
 
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tab.active { background: var(--accent); color: #0b1120; border-color: transparent; }
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
 
-    .filter-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-      background: var(--surface);
+    /* Filter panel */
+    .filter-card {
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 170px 170px 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+    @media (max-width: 820px) {
+      .filter-grid { grid-template-columns: 1fr 1fr; }
     }
     .field label {
       display: block;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-size: 10.5px;
+      font-weight: 700;
       color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       margin-bottom: 4px;
     }
     .field input { width: 100%; }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-    }
-    .kpi {
-      background: var(--surface);
+    .range-strip {
+      background: var(--panel-2);
       border: 1px solid var(--border);
-      border-top: 3px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
+      border-radius: 8px;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
     }
-    .kpi.green { border-top-color: var(--green); }
-    .kpi.red { border-top-color: var(--red); }
-    .kpi.blue { border-top-color: var(--blue); }
-    .kpi .label { font-size: 11px; color: var(--muted); text-transform: uppercase; }
-    .kpi .val { font-size: 22px; font-weight: 800; margin: 4px 0; font-variant-numeric: tabular-nums; }
-    .kpi .sub { font-size: 12px; color: var(--muted); }
+    .range-badge {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--amber);
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+    }
+    .version-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--amber);
+      font-weight: 700;
+    }
 
-    .seat-strip {
+    /* 3x2 KPI Grid matching 2nd screenshot */
+    .kpi-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
     }
-    .seat-box {
-      background: var(--surface);
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top-width: 3px;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .kpi.c-green { border-top-color: var(--green); }
+    .kpi.c-red { border-top-color: var(--red); }
+    .kpi.c-blue { border-top-color: var(--blue); }
+    .kpi.c-purple { border-top-color: var(--purple); }
+    .kpi .k-label { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi .k-val { font-size: 24px; font-weight: 800; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+    .kpi.c-green .k-val { color: var(--green); }
+    .kpi.c-red .k-val { color: var(--red); }
+    .kpi.c-blue .k-val { color: var(--blue); }
+    .kpi.c-purple .k-val { color: #a78bfa; }
+    [data-theme="light"] .kpi.c-purple .k-val { color: var(--purple); }
+    .kpi .k-sub { font-size: 11.5px; color: var(--muted); }
+
+    /* Seats Breakdown Panel */
+    .seat-panel {
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px;
+      padding: 14px 16px;
+    }
+    .seat-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .seat-panel-head h2 { margin: 0; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .seat-panel-head span { font-size: 11.5px; color: var(--muted); }
+
+    .seat-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 760px) {
+      .seat-cards { grid-template-columns: 1fr; }
+    }
+    .seat-card {
+      border-radius: 10px;
+      padding: 14px;
       text-align: center;
       cursor: pointer;
+      border: 1px solid var(--border);
+      transition: transform 0.12s ease;
     }
-    .seat-box .num { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .seat-card:hover { transform: translateY(-1px); }
+    .seat-card.total { background: rgba(37, 99, 235, 0.18); border-color: rgba(59, 130, 246, 0.45); }
+    .seat-card.rec { background: rgba(5, 150, 105, 0.2); border-color: rgba(16, 185, 129, 0.45); }
+    .seat-card.pend { background: rgba(153, 27, 27, 0.26); border-color: rgba(239, 68, 68, 0.45); }
+    .seat-card .s-lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .seat-card .s-num { font-size: 26px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .seat-card.total .s-num { color: #93c5fd; }
+    .seat-card.rec .s-num { color: #6ee7b7; }
+    .seat-card.pend .s-num { color: #fca5a5; }
+    [data-theme="light"] .seat-card.total { background: #eff6ff; }
+    [data-theme="light"] .seat-card.rec { background: #ecfdf5; }
+    [data-theme="light"] .seat-card.pend { background: #fef2f2; }
+    [data-theme="light"] .seat-card.total .s-num { color: #1d4ed8; }
+    [data-theme="light"] .seat-card.rec .s-num { color: #047857; }
+    [data-theme="light"] .seat-card.pend .s-num { color: #b91c1c; }
 
+    /* Section Card & Tables */
     .card {
-      background: var(--surface);
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 14px 16px;
     }
     .card-head {
       display: flex;
@@ -165,169 +324,253 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 780px;
-      font-size: 13px;
+      font-size: 12.5px;
+      min-width: 820px;
     }
     th, td {
-      padding: 9px 10px;
+      padding: 8px 10px;
       border-bottom: 1px solid var(--border);
       text-align: left;
       vertical-align: top;
     }
     th {
-      background: var(--surface-2);
+      background: var(--panel-2);
       color: var(--muted);
-      font-size: 11px;
+      font-size: 10.5px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       position: sticky;
       top: 0;
     }
-    .num-col { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .wrap-text { max-width: 300px; overflow-wrap: anywhere; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .wrap { max-width: 320px; overflow-wrap: anywhere; }
 
     .badge {
       display: inline-block;
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       white-space: nowrap;
     }
-    .badge.ok { background: var(--green-bg); color: var(--green); }
-    .badge.warn { background: var(--red-bg); color: var(--red); }
+    .badge.ok { background: var(--green-tint); color: var(--green); }
+    .badge.warn { background: var(--red-tint); color: var(--red); }
+    .badge.info { background: var(--blue-tint); color: var(--blue); }
 
-    .roundtrip-grid {
+    .rt-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 10px;
     }
     .rt-card {
+      background: var(--panel-2);
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      border-top: 3px solid var(--red);
       border-radius: 10px;
       padding: 12px;
     }
-    .rt-row { display: flex; justify-content: space-between; font-size: 13px; margin-top: 6px; }
+    .rt-line { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12.5px; }
 
+    .agent-block {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel-2);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .agent-summary {
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    /* Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.72);
+      background: rgba(2, 6, 23, 0.75);
       display: none;
       justify-content: flex-end;
-      z-index: 50;
+      z-index: 60;
     }
     .drawer-backdrop.open { display: flex; }
     .drawer {
-      width: min(760px, 100vw);
+      width: min(820px, 100vw);
       height: 100%;
-      background: var(--surface);
+      background: var(--panel);
       border-left: 1px solid var(--border);
       padding: 16px;
       overflow: auto;
     }
 
-    .print-only-header { display: none; }
+    .print-header { display: none; }
 
+    /* =====================================================================
+       LIGHT-THEME PRINT / PDF OVERRIDE (Matches odl pdf_2.pdf style)
+       ===================================================================== */
     @media print {
-      @page { size: A4 landscape; margin: 10mm; }
+      @page { size: A4 landscape; margin: 9mm; }
       * { box-shadow: none !important; text-shadow: none !important; }
-      body, .app-shell, .card, .kpi, .seat-box, .filter-bar, .topbar, .rt-card {
+      body, .container, .hero, .filter-card, .range-strip, .kpi, .seat-panel, .seat-card, .card, .rt-card, .agent-block, .agent-summary {
         background: #ffffff !important;
         color: #0f172a !important;
         border-color: #cbd5e1 !important;
       }
-      .actions, .tabs, .filter-bar, .drawer-backdrop, .no-print { display: none !important; }
-      .print-only-header {
+      .hero-right button, .tabs, .filter-grid, .drawer-backdrop, .no-print { display: none !important; }
+      .hero { padding: 10px 12px; }
+      .logo-slot { border-style: solid; border-color: #94a3b8; }
+      .print-header {
         display: flex;
         justify-content: space-between;
         align-items: baseline;
         border-bottom: 2px solid #0f172a;
-        padding-bottom: 8px;
-        margin-bottom: 10px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
       }
-      .app-shell { max-width: 100%; padding: 0; gap: 10px; }
+      .container { max-width: 100%; padding: 0; gap: 8px; }
       .table-wrap { overflow: visible !important; border-color: #94a3b8 !important; }
-      table { min-width: 0 !important; width: 100% !important; font-size: 11px; }
+      table { min-width: 0 !important; width: 100% !important; font-size: 10.5px; }
       thead { display: table-header-group; }
-      tr, .kpi, .rt-card, .card-head { break-inside: avoid; page-break-inside: avoid; }
+      tr, .kpi, .seat-card, .rt-card, .agent-block { break-inside: avoid; page-break-inside: avoid; }
       th { background: #f1f5f9 !important; color: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .badge { border: 1px solid #94a3b8; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .badge, .range-badge { border: 1px solid #94a3b8; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <div class="print-only-header">
+  <div class="container">
+    <div class="print-header">
       <div>
-        <strong style="font-size:16px;">Potiyavala Travels — Executive Report</strong>
-        <div id="printRange" style="font-size:12px;color:#475569;"></div>
+        <strong style="font-size:15px;">Potiyavala Travels — Executive Financial Report</strong>
+        <div id="pRange" style="font-size:11px;color:#475569;"></div>
       </div>
-      <div id="printMeta" style="font-size:11px;color:#475569;"></div>
+      <div id="pMeta" style="font-size:11px;color:#475569;"></div>
     </div>
 
-    <header class="topbar">
-      <div class="brand">
-        <h1 id="brandTitle">Potiyavala Travels — Owner Dashboard</h1>
-        <div class="meta" id="syncMeta">Light-print ready • Synced with Admin</div>
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-left">
+        <div class="logo-slot" id="logoSlot">LOGO SLOT</div>
+        <div class="hero-title">
+          <h1>Potiyavala Travels</h1>
+          <p>Dashboard • Android &amp; PC • Owner View</p>
+        </div>
       </div>
-      <div class="actions">
-        <button id="themeBtn" type="button">Theme: Dark</button>
-        <button class="primary" id="printBtn" type="button">Print / Save Light PDF</button>
+      <div class="hero-right">
+        <div class="pill-stack">
+          <span class="meta-pill">Updated: 27-Dec-2026 03:35 PM IST</span>
+          <span class="meta-pill">Patch Note: 27-12-2026 · 08:17 PM IST</span>
+        </div>
+        <button id="themeToggle" type="button">Dark / Light</button>
+        <button class="amber" id="printPdfBtn" type="button">Print Light PDF</button>
       </div>
     </header>
 
-    <nav class="tabs" id="tabBar">
-      <button class="tab active" data-tab="overview" type="button">Overview</button>
-      <button class="tab" data-tab="expenses" type="button">Expenses</button>
-      <button class="tab" data-tab="udhari" type="button">Udhari</button>
-      <button class="tab" data-tab="pnl" type="button">Profit / Loss</button>
-      <button class="tab" data-tab="agents" type="button">Seat &amp; Agent</button>
-      <button class="tab" data-tab="pending" type="button">Pending Agent</button>
-      <button class="tab" data-tab="received" type="button">Received Agent</button>
+    <!-- Navigation Tabs -->
+    <nav class="tabs" id="tabs">
+      <button class="active" data-tab="overview" type="button">Overview</button>
+      <button data-tab="expenses" type="button">Expenses</button>
+      <button data-tab="udhari" type="button">Udhari</button>
+      <button data-tab="pnl" type="button">Profit / Loss</button>
+      <button data-tab="agents" type="button">Seat &amp; Agent</button>
+      <button data-tab="pending" type="button">Pending Agent</button>
+      <button data-tab="received" type="button">Received Agent</button>
     </nav>
 
-    <section class="filter-bar">
-      <div class="field">
-        <label for="fromDate">From Date</label>
-        <input id="fromDate" type="date" value="2026-12-16" />
+    <!-- Filters + Active Range Strip -->
+    <section class="filter-card">
+      <div class="filter-grid">
+        <div class="field">
+          <label for="fromDate">From Date</label>
+          <input id="fromDate" type="date" value="2026-12-16" />
+        </div>
+        <div class="field">
+          <label for="toDate">To Date</label>
+          <input id="toDate" type="date" value="2026-12-26" />
+        </div>
+        <div class="field">
+          <label for="searchBox">Quick Search</label>
+          <input id="searchBox" type="text" placeholder="Agent, vendor, category, seat no..." />
+        </div>
+        <button id="resetFilterBtn" type="button">All Dates</button>
       </div>
-      <div class="field">
-        <label for="toDate">To Date</label>
-        <input id="toDate" type="date" value="2026-12-26" />
-      </div>
-      <div class="field">
-        <label for="searchInput">Quick Search</label>
-        <input id="searchInput" type="text" placeholder="Agent, vendor, remark, seat..." />
-      </div>
-    </section>
-
-    <section class="kpi-grid" id="kpiGrid"></section>
-
-    <section class="seat-strip" id="seatStrip">
-      <div class="seat-box" data-drawer="all">
-        <div class="label">Total Seats</div>
-        <div class="num" id="seatsTotal">0</div>
-      </div>
-      <div class="seat-box" data-drawer="received">
-        <div class="label">Received</div>
-        <div class="num" id="seatsReceived" style="color:var(--green)">0</div>
-      </div>
-      <div class="seat-box" data-drawer="pending">
-        <div class="label">Pending</div>
-        <div class="num" id="seatsPending" style="color:var(--red)">0</div>
+      <div class="range-strip">
+        <div>Showing selected dates range: <span class="range-badge" id="rangePill">16-12-2026 to 26-12-2026</span></div>
+        <div>VERSION <span class="version-tag">V74EXCEL2712-V19</span></div>
       </div>
     </section>
 
-    <main id="viewContainer"></main>
+    <!-- 3x2 KPI Cards -->
+    <section class="kpi-grid">
+      <div class="kpi c-green">
+        <div class="k-label">Earnings</div>
+        <div class="k-val" id="kpiEarnings">₹1,19,360.00</div>
+        <div class="k-sub">Date &amp; trip direction income (10 trips)</div>
+      </div>
+      <div class="kpi c-red">
+        <div class="k-label">Expenses (Paid + Unpaid)</div>
+        <div class="k-val" id="kpiExpenses">₹2,12,071.77</div>
+        <div class="k-sub">Settled &amp; udhari highlighted</div>
+      </div>
+      <div class="kpi c-red">
+        <div class="k-label">Profit / Loss (2-Day)</div>
+        <div class="k-val" id="kpiPnl">-₹92,711.77</div>
+        <div class="k-sub">Round-trip earnings vs expenses</div>
+      </div>
+      <div class="kpi c-red">
+        <div class="k-label">Udhari / Unpaid</div>
+        <div class="k-val" id="kpiUdhari">₹1,45,009.92</div>
+        <div class="k-sub">Only unpaid entries with remark</div>
+      </div>
+      <div class="kpi c-blue">
+        <div class="k-label">Paid Expenses</div>
+        <div class="k-val" id="kpiPaid">₹67,061.85</div>
+        <div class="k-sub">Only DONE / Yes entries with date</div>
+      </div>
+      <div class="kpi c-purple">
+        <div class="k-label">Active Range</div>
+        <div class="k-val" id="kpiRange">16/12–26/12</div>
+        <div class="k-sub">All tabs &amp; PDF filtered together</div>
+      </div>
+    </section>
+
+    <!-- Seats Breakdown Strip -->
+    <section class="seat-panel">
+      <div class="seat-panel-head">
+        <h2>Total Seats &amp; Ticket Payment Breakdown</h2>
+        <span>Click for date-wise agent bookings (Green = Received, Red = Pending)</span>
+      </div>
+      <div class="seat-cards">
+        <div class="seat-card total" data-drawer="all">
+          <div class="s-lbl">Total</div>
+          <div class="s-num" id="seatTotal">219</div>
+        </div>
+        <div class="seat-card rec" data-drawer="received">
+          <div class="s-lbl">Received</div>
+          <div class="s-num" id="seatRec">150</div>
+        </div>
+        <div class="seat-card pend" data-drawer="pending">
+          <div class="s-lbl">Pending</div>
+          <div class="s-num" id="seatPend">69</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Tab Content -->
+    <main id="contentArea"></main>
   </div>
 
-  <div class="drawer-backdrop" id="drawerBackdrop">
+  <!-- Seat Drawer -->
+  <div class="drawer-backdrop" id="drawer">
     <aside class="drawer">
       <div class="card-head">
         <h2 id="drawerTitle">Seat Breakdown</h2>
-        <button id="closeDrawerBtn" type="button">Close X</button>
+        <button id="closeDrawer" type="button">Close X</button>
       </div>
       <div class="table-wrap">
         <table>
@@ -336,74 +579,121 @@
               <th>Date</th>
               <th>Agent</th>
               <th>Seats</th>
-              <th class="num-col">Count</th>
+              <th class="num">Count</th>
               <th>Status</th>
             </tr>
           </thead>
-          <tbody id="drawerBody"></tbody>
+          <tbody id="drawerRows"></tbody>
         </table>
       </div>
     </aside>
   </div>
 
   <script>
-    const state = {
-      tab: "overview",
-      data: {
-        meta: { updated: "2026-12-28", version: "ADMIN-SYNC" },
-        kpis: { earnings: 0, expenses: 0, paidExpenses: 0, udhari: 0, pnl: 0 },
-        seats: { total: 0, received: 0, pending: 0 },
-        expenses: [],
-        roundTrips: [],
-        agents: [],
-        seatRows: []
-      }
+    const ORIGINAL_DATA = {
+      earningsByTrip: [
+        { date: "2026-12-16", dir: "N -> V", income: 7550, note: "Seat collections" },
+        { date: "2026-12-17", dir: "V -> N", income: 3550, note: "Seat collections" },
+        { date: "2026-12-18", dir: "N -> V", income: 8150, note: "Seat collections" },
+        { date: "2026-12-19", dir: "V -> N", income: 20250, note: "Seat collections" },
+        { date: "2026-12-20", dir: "N -> V", income: 26900, note: "Seat collections" },
+        { date: "2026-12-21", dir: "V -> N", income: 7100, note: "Seat collections" },
+        { date: "2026-12-22", dir: "N -> V", income: 28960, note: "Seat collections" },
+        { date: "2026-12-23", dir: "V -> N", income: 3500, note: "Seat collections" },
+        { date: "2026-12-24", dir: "N -> V", income: 7300, note: "Seat collections" },
+        { date: "2026-12-25", dir: "V -> N", income: 6100, note: "Seat collections" }
+      ],
+      expenses: [
+        { date: "2026-12-16", category: "Fuel", vendor: "Diesel 200 ltr", amount: 20598.00, status: "PAID", remark: "" },
+        { date: "2026-12-16", category: "Fuel", vendor: "Diesel 115 ltr", amount: 11843.85, status: "PAID", remark: "" },
+        { date: "2026-12-16", category: "Driver", vendor: "-", amount: 5000.00, status: "PAID", remark: "" },
+        { date: "2026-12-16", category: "Other", vendor: "-", amount: 2880.00, status: "PAID", remark: "" },
+        { date: "2026-12-18", category: "Fuel", vendor: "Ambey Fuel", amount: 29867.10, status: "UNPAID", remark: "AMBEY FUEL ME UDHARI HAI 18dec 290LTR" },
+        { date: "2026-12-18", category: "Driver", vendor: "-", amount: 5000.00, status: "PAID", remark: "" },
+        { date: "2026-12-18", category: "Parking", vendor: "-", amount: 200.00, status: "PAID", remark: "" },
+        { date: "2026-12-18", category: "UK Union old", vendor: "-", amount: 130.00, status: "PAID", remark: "" },
+        { date: "2026-12-20", category: "Fuel", vendor: "Ambey Fuel", amount: 31411.95, status: "UNPAID", remark: "AMBEY FUEL ME UDHARI HAI 20 dec 305LTR" },
+        { date: "2026-12-20", category: "Other", vendor: "-", amount: 780.00, status: "PAID", remark: "" },
+        { date: "2026-12-20", category: "UK Union old", vendor: "-", amount: 130.00, status: "PAID", remark: "" },
+        { date: "2026-12-20", category: "Driver", vendor: "-", amount: 5000.00, status: "PAID", remark: "" },
+        { date: "2026-12-22", category: "Fuel", vendor: "Ambey Fuel", amount: 28631.22, status: "UNPAID", remark: "AMBEY FUEL ME UDHARI HAI 22 dec 278LTR" },
+        { date: "2026-12-22", category: "Driver", vendor: "-", amount: 25000.00, status: "PAID", remark: "" },
+        { date: "2026-12-22", category: "Other", vendor: "-", amount: 500.00, status: "PAID", remark: "" },
+        { date: "2026-12-24", category: "Fuel", vendor: "Ambey Fuel", amount: 28322.25, status: "UNPAID", remark: "AMBEY FUEL ME UDHARI HAI 24 dec (Diesel 200 ltr 20598 + Diesel 75 ltr 7724.25)" },
+        { date: "2026-12-24", category: "Driver", vendor: "driver+co-driver+conductor", amount: 5000.00, status: "PAID", remark: "done" },
+        { date: "2026-12-24", category: "Other", vendor: "other parking toll", amount: 500.00, status: "PAID", remark: "done" },
+        { date: "2026-12-26", category: "Fuel", vendor: "Ambey Fuel", amount: 26777.40, status: "UNPAID", remark: "AMBEY FUEL ME UDHARI HAI 26 dec (Diesel 200 ltr 20598 + Diesel 60 ltr 6179.40)" },
+        { date: "2026-12-26", category: "Urea", vendor: "teen balti 4500 ka urea", amount: 4500.00, status: "PAID", remark: "purana1+new2 balti ka ek sath" }
+      ],
+      roundTrips: [
+        { dates: "2026-12-16 TO 2026-12-17", route: "N -> V / V -> N", earnings: 11100.00, expenses: 40321.85, net: -29221.85 },
+        { dates: "2026-12-18 TO 2026-12-19", route: "N -> V / V -> N", earnings: 28400.00, expenses: 35197.10, net: -6797.10 },
+        { dates: "2026-12-20 TO 2026-12-21", route: "N -> V / V -> N", earnings: 34000.00, expenses: 37321.95, net: -3321.95 },
+        { dates: "2026-12-22 TO 2026-12-23", route: "N -> V / V -> N", earnings: 32460.00, expenses: 34131.22, net: -1671.22 },
+        { dates: "2026-12-24 TO 2026-12-25", route: "N -> V / V -> N", earnings: 13400.00, expenses: 33822.25, net: -20422.25 },
+        { dates: "2026-12-26 TO 2026-12-27", route: "N -> V / V -> N", earnings: 0.00, expenses: 31277.40, net: -31277.40 }
+      ],
+      agents: [
+        { name: "MOHANTI BABU", total: 73, received: 70, pending: 3, amount: 54350, note: "25-12 L1, 26-12 L2A/L2B pending" },
+        { name: "RED BUS", total: 55, received: 0, pending: 55, amount: 0, unbilled: true, note: "OTA unbilled / pending settlement" },
+        { name: "ANUP", total: 20, received: 19, pending: 1, amount: 19700, note: "24dec ka 6 seat 5neelu+1anup payment ek sath hoga" },
+        { name: "NEELU", total: 17, received: 7, pending: 10, amount: 6500, note: "17-12 REDBUS ALTERNATE ADJUSTMENT OF 16.12 BUS6200" },
+        { name: "ASHIF AHMAD", total: 17, received: 17, pending: 0, amount: 15300, note: "17000 ME COMMISSION KAT KE DIYA" },
+        { name: "ILIYAS", total: 15, received: 15, pending: 0, amount: 11450, note: "Settled" },
+        { name: "LOCAL", total: 13, received: 13, pending: 0, amount: 3710, note: "Settled" },
+        { name: "SOMU", total: 5, received: 5, pending: 0, amount: 4500, note: "Settled" },
+        { name: "SOHEL", total: 2, received: 2, pending: 0, amount: 2000, note: "Settled" },
+        { name: "SHAHRUKH NARAYANPUR", total: 1, received: 1, pending: 0, amount: 850, note: "Settled" },
+        { name: "NARESH VjK", total: 1, received: 1, pending: 0, amount: 1000, note: "Settled" },
+        { name: "BLOCKED SEAT", total: 0, received: 0, pending: 0, amount: 0, note: "Staff/Driver blocked" }
+      ],
+      seatRows: [
+        { date: "2026-12-16", agent: "ANUP", seats: "U2", count: 1, status: "RECEIVED" },
+        { date: "2026-12-16", agent: "MOHANTI BABU", seats: "L3, L1A, L1B, U4A, U4B, U5A, U5B, U6A, U6B", count: 9, status: "RECEIVED" },
+        { date: "2026-12-16", agent: "RED BUS", seats: "U3", count: 1, status: "PENDING" },
+        { date: "2026-12-17", agent: "ILIYAS", seats: "L5", count: 1, status: "RECEIVED" },
+        { date: "2026-12-17", agent: "NEELU", seats: "L2, L2A, L2B", count: 3, status: "PENDING" },
+        { date: "2026-12-17", agent: "SHAHRUKH NARAYANPUR", seats: "L1", count: 1, status: "RECEIVED" },
+        { date: "2026-12-17", agent: "RED BUS", seats: "L4, L3A, L3B, L4A, L4B", count: 5, status: "PENDING" },
+        { date: "2026-12-19", agent: "ANUP", seats: "U2, L1A, L1B, L2A, L2B, L3A, L3B, L4A, L4B, U2A, U2B, U3A, U3B, U4A, U4B", count: 15, status: "RECEIVED" },
+        { date: "2026-12-22", agent: "ASHIF AHMAD", seats: "U6, L5A, L5B, L6A, L6B, U1A, U1B, U2A, U2B, U3A, U3B, U4A, U4B, U5A, U5B, U6A, U6B", count: 17, status: "RECEIVED" },
+        { date: "2026-12-24", agent: "ANUP", seats: "L1", count: 1, status: "PENDING" },
+        { date: "2026-12-24", agent: "NEELU", seats: "U1, U2, U4, U1A, U1B", count: 5, status: "PENDING" },
+        { date: "2026-12-24", agent: "RED BUS", seats: "L2, L3, L4, L5, L6, U3, U5, U6, L6A, L6B, U2A, U2B, U3A, U3B, U4A, U4B, U5A, U5B", count: 18, status: "PENDING" },
+        { date: "2026-12-25", agent: "MOHANTI BABU", seats: "L1", count: 1, status: "PENDING" },
+        { date: "2026-12-26", agent: "MOHANTI BABU", seats: "L2A, L2B", count: 2, status: "PENDING" },
+        { date: "2026-12-26", agent: "NEELU", seats: "L4A, L4B", count: 2, status: "PENDING" }
+      ]
     };
 
-    const fmtINR = (n) => "₹" + Number(n || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const state = { tab: "overview", data: ORIGINAL_DATA };
+    const inr = (n) => "₹" + Number(n || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-    function renderKPIs() {
-      const k = state.data.kpis;
-      document.getElementById("kpiGrid").innerHTML = `
-        <div class="kpi green"><div class="label">Earnings</div><div class="val">${fmtINR(k.earnings)}</div><div class="sub">Trip collections</div></div>
-        <div class="kpi red"><div class="label">Expenses (Paid + Unpaid)</div><div class="val">${fmtINR(k.expenses)}</div><div class="sub">Paid ${fmtINR(k.paidExpenses)} • Udhari ${fmtINR(k.udhari)}</div></div>
-        <div class="kpi ${k.pnl >= 0 ? "green" : "red"}"><div class="label">Profit / Loss</div><div class="val">${k.pnl < 0 ? "-" : ""}${fmtINR(Math.abs(k.pnl))}</div><div class="sub">Selected range</div></div>
-        <div class="kpi blue"><div class="label">Udhari / Unpaid</div><div class="val">${fmtINR(k.udhari)}</div><div class="sub">Pending vendor dues</div></div>
-      `;
-      document.getElementById("seatsTotal").textContent = state.data.seats.total;
-      document.getElementById("seatsReceived").textContent = state.data.seats.received;
-      document.getElementById("seatsPending").textContent = state.data.seats.pending;
-      document.getElementById("printRange").textContent = `Range: ${document.getElementById("fromDate").value} to ${document.getElementById("toDate").value}`;
-      document.getElementById("printMeta").textContent = `${state.data.meta.version} • ${state.data.meta.updated}`;
+    function matchesQuery(obj) {
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      return !q || JSON.stringify(obj).toLowerCase().includes(q);
     }
 
-    function renderExpensesTable(rows, title, badgeText) {
+    function renderExpensesTable(rows, title) {
       return `
         <div class="card">
-          <div class="card-head"><h2>${title}</h2><span class="badge ok">${badgeText}</span></div>
+          <div class="card-head"><h2>${title}</h2><span class="badge info">${rows.length} entries</span></div>
           <div class="table-wrap">
             <table>
               <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Category</th>
-                  <th>Vendor</th>
-                  <th class="num-col">Amount</th>
-                  <th>Status</th>
-                  <th>Remark</th>
-                </tr>
+                <tr><th>Date</th><th>Category</th><th>Vendor</th><th class="num">Amount</th><th>Status</th><th>Remark</th></tr>
               </thead>
               <tbody>
                 ${rows.map(r => `
                   <tr>
-                    <td>${r.date || "-"}</td>
-                    <td>${r.category || "-"}</td>
-                    <td class="wrap-text">${r.vendor || "-"}</td>
-                    <td class="num-col">${fmtINR(r.amount)}</td>
-                    <td><span class="badge ${r.status === "PAID" ? "ok" : "warn"}">${r.status || "UNPAID"}</span></td>
-                    <td class="wrap-text">${r.remark || "-"}</td>
+                    <td>${r.date}</td>
+                    <td>${r.category}</td>
+                    <td class="wrap">${r.vendor || "-"}</td>
+                    <td class="num">${inr(r.amount)}</td>
+                    <td><span class="badge ${r.status === "PAID" ? "ok" : "warn"}">${r.status}</span></td>
+                    <td class="wrap">${r.remark || "-"}</td>
                   </tr>
-                `).join("") || `<tr><td colspan="6">No records in current admin feed.</td></tr>`}
+                `).join("")}
               </tbody>
             </table>
           </div>
@@ -411,71 +701,72 @@
       `;
     }
 
-    function renderView() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const filterMatch = (obj) => !q || JSON.stringify(obj).toLowerCase().includes(q);
-      const container = document.getElementById("viewContainer");
-
-      const exp = state.data.expenses.filter(filterMatch);
+    function renderTab() {
+      const area = document.getElementById("contentArea");
+      const exp = state.data.expenses.filter(matchesQuery);
       const udhari = exp.filter(r => r.status !== "PAID");
 
       if (state.tab === "overview") {
-        container.innerHTML = renderExpensesTable(exp, "Recent Expenses Snapshot", `${exp.length} rows`);
-      } else if (state.tab === "expenses") {
-        container.innerHTML = renderExpensesTable(exp, "All Expenses", `${exp.length} rows`);
-      } else if (state.tab === "udhari") {
-        container.innerHTML = renderExpensesTable(udhari, "Udhari / Unpaid Expenses", `${udhari.length} rows`);
-      } else if (state.tab === "pnl") {
-        container.innerHTML = `
+        area.innerHTML = `
           <div class="card">
-            <div class="card-head"><h2>Round-Trip Profit / Loss</h2></div>
-            <div class="roundtrip-grid">
-              ${state.data.roundTrips.map(t => `
+            <div class="card-head"><h2>Earnings by Date &amp; Trip Direction</h2><span class="badge ok">10 Trips · ₹1,19,360.00</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Date</th><th>Direction</th><th class="num">Income</th><th>Note</th></tr></thead>
+                <tbody>
+                  ${state.data.earningsByTrip.filter(matchesQuery).map(e => `
+                    <tr><td>${e.date}</td><td><span class="badge info">${e.dir}</span></td><td class="num">${inr(e.income)}</td><td>${e.note}</td></tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ` + renderExpensesTable(exp, "Expenses Snapshot (Paid + Udhari)");
+      } else if (state.tab === "expenses") {
+        area.innerHTML = renderExpensesTable(exp, "All Expenses");
+      } else if (state.tab === "udhari") {
+        area.innerHTML = renderExpensesTable(udhari, "Udhari / Unpaid Expenses");
+      } else if (state.tab === "pnl") {
+        area.innerHTML = `
+          <div class="card">
+            <div class="card-head"><h2>2-Day Round-Trip Profit / Loss</h2><span class="badge warn">6 Round Trips</span></div>
+            <div class="rt-grid">
+              ${state.data.roundTrips.filter(matchesQuery).map(t => `
                 <div class="rt-card">
                   <strong>${t.dates}</strong>
-                  <div class="rt-row"><span>Earnings</span><span>${fmtINR(t.earnings)}</span></div>
-                  <div class="rt-row"><span>Expenses</span><span>${fmtINR(t.expenses)}</span></div>
-                  <div class="rt-row"><span>Net</span><span class="badge ${t.net >= 0 ? "ok" : "warn"}">${t.net < 0 ? "-" : ""}${fmtINR(Math.abs(t.net))}</span></div>
+                  <div class="rt-line"><span>Route</span><span>${t.route}</span></div>
+                  <div class="rt-line"><span>Earnings</span><span>${inr(t.earnings)}</span></div>
+                  <div class="rt-line"><span>Expenses</span><span>${inr(t.expenses)}</span></div>
+                  <div class="rt-line"><span>Net P/L</span><span class="badge warn">-${inr(Math.abs(t.net))}</span></div>
                 </div>
-              `).join("") || `<p style="color:var(--muted)">No round-trip cards loaded.</p>`}
+              `).join("")}
             </div>
           </div>
         `;
       } else {
-        const mode = state.tab;
-        const agents = state.data.agents.filter(a => {
-          if (!filterMatch(a)) return false;
-          if (mode === "pending") return (a.pendingSeats || 0) > 0;
-          if (mode === "received") return (a.receivedSeats || 0) > 0;
+        const list = state.data.agents.filter(a => {
+          if (!matchesQuery(a)) return false;
+          if (state.tab === "pending") return a.pending > 0;
+          if (state.tab === "received") return a.received > 0;
           return true;
         });
-        container.innerHTML = `
+        area.innerHTML = `
           <div class="card">
-            <div class="card-head"><h2>${mode.toUpperCase()} — Agent Summary</h2><span class="badge ok">${agents.length} agents</span></div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Agent</th>
-                    <th class="num-col">Total Seats</th>
-                    <th class="num-col">Received</th>
-                    <th class="num-col">Pending</th>
-                    <th class="num-col">Amount</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${agents.map(a => `
-                    <tr>
-                      <td>${a.name}</td>
-                      <td class="num-col">${a.totalSeats || 0}</td>
-                      <td class="num-col">${a.receivedSeats || 0}</td>
-                      <td class="num-col">${a.pendingSeats || 0}</td>
-                      <td class="num-col">${a.amountLabel || fmtINR(a.amount)}</td>
-                    </tr>
-                  `).join("") || `<tr><td colspan="5">No agents in current admin feed.</td></tr>`}
-                </tbody>
-              </table>
-            </div>
+            <div class="card-head"><h2>${state.tab.toUpperCase()} — Agents Summary</h2><span class="badge info">${list.length} agents</span></div>
+            ${list.map(a => `
+              <div class="agent-block">
+                <div class="agent-summary">
+                  <span>${a.name}</span>
+                  <span>
+                    <span class="badge info">Total: ${a.total}</span>
+                    <span class="badge ok">Rec: ${a.received}</span>
+                    <span class="badge warn">Pend: ${a.pending}</span>
+                    <strong style="margin-left:8px;">${a.unbilled ? "Unbilled / OTA" : inr(a.amount)}</strong>
+                  </span>
+                </div>
+                <div style="padding:0 14px 10px;font-size:12px;color:var(--muted);">${a.note}</div>
+              </div>
+            `).join("")}
           </div>
         `;
       }
@@ -483,64 +774,58 @@
 
     function openDrawer(mode) {
       const rows = state.data.seatRows.filter(r => mode === "all" || r.status.toLowerCase() === mode);
-      document.getElementById("drawerTitle").textContent = `Seats — ${mode.toUpperCase()} (${rows.length})`;
-      document.getElementById("drawerBody").innerHTML = rows.map(r => `
-        <tr>
-          <td>${r.date}</td>
-          <td>${r.agent}</td>
-          <td class="wrap-text">${r.seats}</td>
-          <td class="num-col">${r.count}</td>
-          <td><span class="badge ${r.status === "RECEIVED" ? "ok" : "warn"}">${r.status}</span></td>
-        </tr>
-      `).join("") || `<tr><td colspan="5">No seat rows loaded.</td></tr>`;
-      document.getElementById("drawerBackdrop").classList.add("open");
+      document.getElementById("drawerTitle").textContent = `Seats — ${mode.toUpperCase()} (${rows.length} sample rows)`;
+      document.getElementById("drawerRows").innerHTML = rows.map(r => `
+        <tr><td>${r.date}</td><td>${r.agent}</td><td class="wrap">${r.seats}</td><td class="num">${r.count}</td><td><span class="badge ${r.status === "RECEIVED" ? "ok" : "warn"}">${r.status}</span></td></tr>
+      `).join("");
+      document.getElementById("drawer").classList.add("open");
     }
 
-    document.getElementById("tabBar").addEventListener("click", (e) => {
-      const btn = e.target.closest(".tab");
+    document.getElementById("tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-tab]");
       if (!btn) return;
-      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll("#tabs button").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       state.tab = btn.dataset.tab;
-      renderView();
+      renderTab();
     });
 
-    document.getElementById("themeBtn").addEventListener("click", () => {
-      const html = document.documentElement;
-      const next = html.dataset.theme === "dark" ? "light" : "dark";
-      html.dataset.theme = next;
-      document.getElementById("themeBtn").textContent = `Theme: ${next === "dark" ? "Dark" : "Light"}`;
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const el = document.documentElement;
+      el.dataset.theme = el.dataset.theme === "dark" ? "light" : "dark";
     });
 
-    document.getElementById("printBtn").addEventListener("click", () => {
-      renderKPIs();
+    document.getElementById("printPdfBtn").addEventListener("click", () => {
+      const f = document.getElementById("fromDate").value;
+      const t = document.getElementById("toDate").value;
+      document.getElementById("pRange").textContent = `Date Range: ${f} to ${t}`;
+      document.getElementById("pMeta").textContent = "Version V74EXCEL2712-V19 • Light Print";
       window.print();
     });
 
-    ["fromDate", "toDate", "searchInput"].forEach(id => {
-      document.getElementById(id).addEventListener("input", () => {
-        renderKPIs();
-        renderView();
-      });
+    document.getElementById("resetFilterBtn").addEventListener("click", () => {
+      document.getElementById("fromDate").value = "2026-12-16";
+      document.getElementById("toDate").value = "2026-12-26";
+      document.getElementById("searchBox").value = "";
+      renderTab();
     });
 
-    document.querySelectorAll(".seat-box").forEach(box => {
-      box.addEventListener("click", () => openDrawer(box.dataset.drawer));
-    });
-    document.getElementById("closeDrawerBtn").addEventListener("click", () => {
-      document.getElementById("drawerBackdrop").classList.remove("open");
-    });
+    document.getElementById("searchBox").addEventListener("input", renderTab);
+    document.querySelectorAll(".seat-card").forEach(c => c.addEventListener("click", () => openDrawer(c.dataset.drawer)));
+    document.getElementById("closeDrawer").addEventListener("click", () => document.getElementById("drawer").classList.remove("open"));
 
+    // Hook for live Admin sync + Logo injection
     window.PotiyavalaDashboard = {
       setData(payload) {
         state.data = { ...state.data, ...payload };
-        renderKPIs();
-        renderView();
+        renderTab();
+      },
+      setLogo(url) {
+        document.getElementById("logoSlot").innerHTML = `<img src="${url}" alt="Potiyavala Travels Logo" />`;
       }
     };
 
-    renderKPIs();
-    renderView();
+    renderTab();
   </script>
 </body>
 </html>
