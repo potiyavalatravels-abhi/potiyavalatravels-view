@@ -259,6 +259,83 @@
     .d-card .lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--muted); }
     .d-card .val { font-size: 18px; font-weight: 900; margin-top: 4px; }
 
+
+    /* Tab Pill Banner (Seat & Agent, Pending Agent, Received Agent) */
+    .tab-pill-banner {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch;
+      margin-bottom: 14px;
+    }
+    .tab-pill-card {
+      flex: 1 1 220px;
+      border-radius: 14px; padding: 14px 18px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .tab-pill-card.total {
+      background: rgba(16, 40, 68, 0.72);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .tab-pill-card.done {
+      background: rgba(6, 54, 42, 0.62);
+      border-color: rgba(34, 197, 94, 0.38);
+    }
+    .tab-pill-card.pend {
+      background: rgba(68, 22, 34, 0.58);
+      border-color: rgba(239, 68, 68, 0.38);
+    }
+    .tab-pill-card .lbl {
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.08em; color: #cbd5e1;
+    }
+    .tab-pill-card .val {
+      font-size: 28px; font-weight: 900; margin-top: 4px; letter-spacing: -0.02em;
+    }
+    .tab-pill-card .sub {
+      font-size: 12px; color: var(--muted); margin-top: 2px;
+    }
+
+    /* Expandable Agent Branch List */
+    .agent-branch-list { display: flex; flex-direction: column; gap: 10px; }
+    .agent-node {
+      background: rgba(18, 33, 61, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .agent-node.done-node { border-color: rgba(34, 197, 94, 0.28); }
+    .agent-node.pend-node { border-color: rgba(239, 68, 68, 0.32); }
+    .agent-node-head {
+      width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 13px 16px; background: transparent; border: none; border-radius: 0;
+      text-align: left; color: var(--text);
+    }
+    .agent-node-head:hover { background: rgba(255, 255, 255, 0.04); transform: none; }
+    .agent-name-wrap { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; }
+    .agent-chevron {
+      display: inline-grid; place-items: center; width: 22px; height: 22px;
+      border-radius: 6px; background: rgba(148, 163, 184, 0.16); color: #e2e8f0;
+      font-size: 11px; transition: transform 0.18s ease;
+    }
+    .agent-node.open .agent-chevron { transform: rotate(90deg); background: rgba(245, 158, 11, 0.25); color: #fbbf24; }
+    .agent-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; }
+    .agent-branch-body {
+      display: none;
+      margin: 0 16px 14px 26px;
+      padding-left: 16px;
+      border-left: 2px solid rgba(148, 163, 184, 0.35);
+      position: relative;
+    }
+    .agent-node.open .agent-branch-body { display: block; }
+    .agent-node.done-node .agent-branch-body { border-left-color: rgba(34, 197, 94, 0.5); }
+    .agent-node.pend-node .agent-branch-body { border-left-color: rgba(239, 68, 68, 0.55); }
+    .branch-table-wrap { overflow-x: auto; margin-top: 6px; }
+    .branch-item-note { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+    @media (max-width: 880px) {
+      .agent-branch-body { margin: 0 10px 12px 14px; padding-left: 10px; }
+      .tab-pill-card .val { font-size: 22px; }
+    }
+
     .print-sheet { display: none; }
 
     .mode-switch {
@@ -447,9 +524,9 @@
       <button type="button" data-tab="expenses" onclick="switchTab('expenses')">Expenses</button>
       <button type="button" data-tab="udhari" onclick="switchTab('udhari')">Udhari</button>
       <button type="button" data-tab="pnl" onclick="switchTab('pnl')">Profit / Loss (2-Day)</button>
-      <button type="button" data-tab="seats" onclick="switchTab('seats')">Seats &amp; Agents</button>
-      <button type="button" data-tab="pending" onclick="switchTab('pending')">Pending Dates</button>
-      <button type="button" data-tab="received" onclick="switchTab('received')">Received Dates</button>
+      <button type="button" data-tab="seats" onclick="switchTab('seats')">Seat &amp; Agent</button>
+      <button type="button" data-tab="pending" onclick="switchTab('pending')">Pending Agent</button>
+      <button type="button" data-tab="received" onclick="switchTab('received')">Received Agent</button>
     </nav>
 
     <section class="filter-card">
@@ -557,9 +634,9 @@
             <option value="expenses_udhari">Expenses</option>
             <option value="udhari_only">Udhari (Unpaid Only)</option>
             <option value="pnl_2day">Profit / Loss (2-Day)</option>
-            <option value="seats_agents">Seats &amp; Agents</option>
-            <option value="pending_dates">Pending Dates (Red)</option>
-            <option value="received_dates">Received Dates (Green)</option>
+            <option value="seats_agents">Seat &amp; Agent</option>
+            <option value="pending_dates">Pending Agent (Red)</option>
+            <option value="received_dates">Received Agent (Green)</option>
           </select>
         </div>
         <div class="field">
@@ -657,8 +734,8 @@
       document.getElementById('printTitle').textContent = isHi ? 'रंगीन PDF रिपोर्ट' : 'Executive PDF Report';
       document.getElementById('rangeBannerLabel').textContent = isHi ? 'चुनी गई तारीखों की रेंज:' : 'Showing selected dates range:';
       const labels = isHi
-        ? { overview: 'ओवरव्यू', expenses: 'खर्च', udhari: 'उधारी', pnl: 'लाभ / हानि (2-दिन)', seats: 'सीट व एजेंट', pending: 'पेंडिंग तारीखें', received: 'प्राप्त तारीखें' }
-        : { overview: 'Overview', expenses: 'Expenses', udhari: 'Udhari', pnl: 'Profit / Loss (2-Day)', seats: 'Seats & Agents', pending: 'Pending Dates', received: 'Received Dates' };
+        ? { overview: 'ओवरव्यू', expenses: 'खर्च', udhari: 'उधारी', pnl: 'लाभ / हानि (2-दिन)', seats: 'सीट व एजेंट', pending: 'पेंडिंग एजेंट', received: 'प्राप्त एजेंट' }
+        : { overview: 'Overview', expenses: 'Expenses', udhari: 'Udhari', pnl: 'Profit / Loss (2-Day)', seats: 'Seat & Agent', pending: 'Pending Agent', received: 'Received Agent' };
       document.querySelectorAll('#tabBar button[data-tab]').forEach(btn => {
         const k = btn.dataset.tab;
         if (labels[k]) btn.textContent = labels[k];
@@ -718,6 +795,119 @@
       }
       renderActiveTab();
     }
+    function toggleAgentNode(btn) {
+      const node = btn.closest('.agent-node');
+      if (node) node.classList.toggle('open');
+    }
+    function buildAgentBranchHtml(tickets, mode) {
+      // mode: 'all' | 'pending' | 'received'
+      const filtered = mode === 'pending'
+        ? tickets.filter(t => t.status !== 'DONE')
+        : mode === 'received'
+          ? tickets.filter(t => t.status === 'DONE')
+          : tickets.slice();
+
+      const totalSeats = filtered.reduce((s, t) => s + Number(t.seats || 0), 0);
+      const totalAmt = filtered.reduce((s, t) => s + Number(t.amount || 0), 0);
+      const doneSeats = filtered.filter(t => t.status === 'DONE').reduce((s, t) => s + Number(t.seats || 0), 0);
+      const pendSeats = filtered.filter(t => t.status !== 'DONE').reduce((s, t) => s + Number(t.seats || 0), 0);
+
+      let bannerHtml = '';
+      let headingHtml = '';
+      if (mode === 'all') {
+        bannerHtml = `<div class="tab-pill-banner">
+          <div class="tab-pill-card total">
+            <div class="lbl">TOTAL</div>
+            <div class="val c-purple">${totalSeats}</div>
+            <div class="sub">Total Amount: ${fmtINR(totalAmt)} · Received: ${doneSeats} · Pending: ${pendSeats}</div>
+          </div>
+        </div>`;
+        headingHtml = `<div class="panel-head"><h3>Seat &amp; Agent (A–Z · Tap agent for branch details)</h3><span class="badge badge-sky">${new Set(filtered.map(t=>t.agent)).size} Agents</span></div>`;
+      } else if (mode === 'pending') {
+        bannerHtml = `<div class="tab-pill-banner">
+          <div class="tab-pill-card pend">
+            <div class="lbl">PENDING</div>
+            <div class="val c-red">${totalSeats}</div>
+            <div class="sub">Pending Amount: <strong class="c-red">${fmtINR(totalAmt)}</strong></div>
+          </div>
+        </div>`;
+        headingHtml = `<div class="panel-head"><h3 class="c-red">Pending Agent (A–Z · Unpaid details for follow-up)</h3><span class="badge badge-pending">${new Set(filtered.map(t=>t.agent)).size} Agents</span></div>`;
+      } else {
+        bannerHtml = `<div class="tab-pill-banner">
+          <div class="tab-pill-card done">
+            <div class="lbl">RECEIVED</div>
+            <div class="val c-green">${totalSeats}</div>
+            <div class="sub">Received Amount: <strong class="c-green">${fmtINR(totalAmt)}</strong></div>
+          </div>
+        </div>`;
+        headingHtml = `<div class="panel-head"><h3 class="c-green">Received Agent (A–Z · Paid ticket details)</h3><span class="badge badge-done">${new Set(filtered.map(t=>t.agent)).size} Agents</span></div>`;
+      }
+
+      if (!filtered.length) {
+        const msg = mode === 'pending' ? 'No pending agent tickets in selected date range.' :
+                    mode === 'received' ? 'No received agent tickets in selected date range.' :
+                    'No agent tickets in selected date range.';
+        return bannerHtml + headingHtml + `<p class="brand-sub">${msg}</p>`;
+      }
+
+      const map = new Map();
+      filtered.forEach(t => {
+        if (!map.has(t.agent)) map.set(t.agent, []);
+        map.get(t.agent).push(t);
+      });
+      const sortedAgents = Array.from(map.keys()).sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+
+      const listHtml = sortedAgents.map(agentName => {
+        const rows = map.get(agentName).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
+        const aTotal = rows.reduce((s, t) => s + Number(t.seats || 0), 0);
+        const aDone = rows.filter(t => t.status === 'DONE').reduce((s, t) => s + Number(t.seats || 0), 0);
+        const aPend = rows.filter(t => t.status !== 'DONE').reduce((s, t) => s + Number(t.seats || 0), 0);
+        const aAmt = rows.reduce((s, t) => s + Number(t.amount || 0), 0);
+        const nodeCls = mode === 'pending' ? 'pend-node' : mode === 'received' ? 'done-node' : (aPend === 0 ? 'done-node' : 'pend-node');
+
+        const metaHtml = mode === 'all'
+          ? `<span class="badge badge-sky">${aTotal} Seats</span>
+             ${aDone ? `<span class="badge badge-done">Rec: ${aDone}</span>` : ''}
+             ${aPend ? `<span class="badge badge-pending">Pend: ${aPend}</span>` : ''}
+             <strong>${fmtINR(aAmt)}</strong>`
+          : mode === 'pending'
+            ? `<span class="badge badge-pending">${aTotal} Seats Pending</span>
+               <strong class="c-red">${fmtINR(aAmt)}</strong>`
+            : `<span class="badge badge-done">${aTotal} Seats Received</span>
+               <strong class="c-green">${fmtINR(aAmt)}</strong>`;
+
+        const rowsHtml = rows.map(t => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}">
+            <td>${esc(t.date)}</td>
+            <td><span class="badge badge-sky">${esc(t.direction || '-')}</span></td>
+            <td>${esc(t.seat_numbers || '-')}</td>
+            <td class="num"><strong>${t.seats}</strong></td>
+            <td class="num ${t.status==='DONE'?'c-green':'c-red'}"><strong>${fmtINR(t.amount || 0)}</strong></td>
+            <td><span class="badge ${t.status==='DONE'?'badge-done':'badge-pending'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</span></td>
+          </tr>`).join('');
+
+        return `<div class="agent-node ${nodeCls}">
+          <button type="button" class="agent-node-head" onclick="toggleAgentNode(this)">
+            <span class="agent-name-wrap">
+              <span class="agent-chevron">&#9654;</span>
+              <span>${esc(agentName)}</span>
+            </span>
+            <span class="agent-meta">${metaHtml}</span>
+          </button>
+          <div class="agent-branch-body">
+            <div class="branch-item-note">${rows.length} date-wise booking${rows.length>1?'s':''} (Route, Seat No., Amount &amp; Status)</div>
+            <div class="branch-table-wrap">
+              <table>
+                <thead><tr><th>Date</th><th>Route (From → To)</th><th>Seat Numbers</th><th class="num">Seats</th><th class="num">Amount</th><th>Status</th></tr></thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      return bannerHtml + headingHtml + `<div class="agent-branch-list">${listHtml}</div>`;
+    }
+
     function renderActiveTab() {
       const f = getFiltered();
       const el = document.getElementById('mainView');
@@ -755,22 +945,11 @@
               </div></div>`;
           }).join('') || `<p>No round-trip data in selected date range.</p>`) + `</div>`;
       } else if (currentTab === 'seats') {
-        el.innerHTML = `<div class="panel-head"><h3>Seats &amp; Agents (Date-wise Status)</h3><span class="badge badge-sky">${f.tickets.length} Records</span></div>
-          <div class="table-wrap"><table><thead><tr><th>Date</th><th>Agent</th><th>Seat Numbers</th><th class="num">Seats</th><th>Status</th></tr></thead><tbody>` +
-          (f.tickets.map(t => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}" onclick="openDrawer('seats', ${JSON.stringify(t.agent)})"><td>${esc(t.date)}</td><td><strong>${esc(t.agent)}</strong></td><td>${esc(t.seat_numbers)}</td><td class="num"><strong>${t.seats}</strong></td><td><span class="badge ${t.status==='DONE'?'badge-done':'badge-pending'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</span></td></tr>`).join('') || `<tr><td colspan="5">No tickets in selected date range.</td></tr>`) +
-          `</tbody></table></div>`;
+        el.innerHTML = buildAgentBranchHtml(f.tickets, 'all');
       } else if (currentTab === 'pending') {
-        const pend = f.tickets.filter(t => t.status !== 'DONE');
-        el.innerHTML = `<div class="panel-head"><h3 class="c-red">Pending Dates (Unpaid Tickets)</h3><span class="badge badge-pending">${pend.reduce((s,t)=>s+t.seats,0)} Seats Pending</span></div>
-          <div class="table-wrap"><table><thead><tr><th>Date</th><th>Agent</th><th>Seat Numbers</th><th class="num">Seats</th><th>Status</th></tr></thead><tbody>` +
-          (pend.map(t => `<tr class="row-pending" onclick="openDrawer('seats','PENDING')"><td>${esc(t.date)}</td><td><strong class="c-red">${esc(t.agent)}</strong></td><td>${esc(t.seat_numbers)}</td><td class="num c-red"><strong>${t.seats}</strong></td><td><span class="badge badge-pending">PENDING</span></td></tr>`).join('') || `<tr><td colspan="5">No pending tickets in selected date range.</td></tr>`) +
-          `</tbody></table></div>`;
+        el.innerHTML = buildAgentBranchHtml(f.tickets, 'pending');
       } else {
-        const done = f.tickets.filter(t => t.status === 'DONE');
-        el.innerHTML = `<div class="panel-head"><h3 class="c-green">Received Dates (Paid Tickets)</h3><span class="badge badge-done">${done.reduce((s,t)=>s+t.seats,0)} Seats Received</span></div>
-          <div class="table-wrap"><table><thead><tr><th>Date</th><th>Agent</th><th>Seat Numbers</th><th class="num">Seats</th><th>Status</th></tr></thead><tbody>` +
-          (done.map(t => `<tr class="row-done" onclick="openDrawer('seats','DONE')"><td>${esc(t.date)}</td><td><strong class="c-green">${esc(t.agent)}</strong></td><td>${esc(t.seat_numbers)}</td><td class="num c-green"><strong>${t.seats}</strong></td><td><span class="badge badge-done">RECEIVED</span></td></tr>`).join('') || `<tr><td colspan="5">No received tickets in selected date range.</td></tr>`) +
-          `</tbody></table></div>`;
+        el.innerHTML = buildAgentBranchHtml(f.tickets, 'received');
       }
     }
     function openDrawer(kind, filterKey) {
