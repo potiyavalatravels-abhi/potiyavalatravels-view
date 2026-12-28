@@ -112,6 +112,7 @@
     body.light-theme .badge-done { background: #dcfce7; color: #166534; border-color: rgba(22, 163, 74, 0.4); }
     body.light-theme .badge-pending { background: #fee2e2; color: #991b1b; border-color: rgba(220, 38, 38, 0.4); }
     body.light-theme .badge-sky { background: #e0f2fe; color: #0369a1; border-color: rgba(2, 132, 199, 0.35); }
+    body.light-theme .badge-purple { background: #f3e8ff; color: #7e22ce; border-color: rgba(168, 85, 247, 0.45); }
     body.light-theme .c-purple { color: #7e22ce; }
     body.light-theme .brand-badge {
       background: #06090f;
@@ -339,6 +340,7 @@
     .badge-done { background: var(--green-soft); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
     .badge-pending { background: var(--red-soft); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
     .badge-sky { background: var(--sky-soft); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .badge-purple { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.45); }
 
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -1361,6 +1363,13 @@
     function esc(s) {
       return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
+    function dirBadgeCls(dir) {
+      const s = String(dir || '').trim().toUpperCase().replace(/\s+/g, '');
+      if (s.startsWith('V') && s.includes('N') && !s.includes('|') && !s.includes('/')) {
+        return 'badge-purple';
+      }
+      return 'badge-sky';
+    }
     function getRange() {
       return {
         from: document.getElementById('globalFrom').value || '2000-01-01',
@@ -1643,7 +1652,7 @@ syncDateOverlays();
           theadHtml = `<thead><tr><th>Date</th><th>Route (From → To)</th><th class="num">Seats</th><th class="num">Amount</th><th>Status</th><th>Remark</th></tr></thead>`;
           rowsHtml = rows.map(t => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}">
             <td>${esc(fmtDMY(t.date))}</td>
-            <td><span class="badge badge-sky">${esc(t.direction || '-')}</span></td>
+            <td><span class="badge ${dirBadgeCls(t.direction)}">${esc(t.direction || '-')}</span></td>
             <td class="num"><strong>${t.seats}</strong></td>
             <td class="num ${t.status==='DONE'?'c-green':'c-red'}"><strong>${fmtINR(t.amount || 0)}</strong></td>
             <td><span class="badge ${t.status==='DONE'?'badge-done':'badge-pending'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</span></td>
@@ -1654,7 +1663,7 @@ syncDateOverlays();
           theadHtml = `<thead><tr><th>Date</th><th>Trip</th><th>Boarding → Dropping</th><th>Seat Numbers</th><th>Single / Sharing</th><th class="num">Seats</th><th class="num">Amount</th><th>Status</th><th>Remark</th></tr></thead>`;
           rowsHtml = rows.map(t => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}">
             <td>${esc(fmtDMY(t.date))}</td>
-            <td><span class="badge badge-sky">${esc(t.direction || '-')}</span></td>
+            <td><span class="badge ${dirBadgeCls(t.direction)}">${esc(t.direction || '-')}</span></td>
             <td>${esc(parseBoardingDropping(t))}</td>
             <td>${esc(t.seat_numbers || '-')}</td>
             <td>${esc(parseSingleSharing(t))}</td>
@@ -1767,7 +1776,7 @@ syncDateOverlays();
         const banner = buildSummaryBanner('done', 'TOTAL EARNINGS', fmtINR(earnTot), 'c-green', `Total Number of Trips = ${f.earn.length}`);
         el.innerHTML = banner + `<div class="panel-head"><h3>Earnings by Date &amp; Trip Direction</h3><span class="badge badge-done">${f.earn.length} Trips</span></div>
           <div class="table-wrap"><table><thead><tr><th>Date</th><th>Direction</th><th class="num">Income</th><th>Note</th></tr></thead><tbody>` +
-          (f.earn.map(r => `<tr class="row-done" onclick="openDrawer('earnings')"><td>${esc(fmtDMY(r.date))}</td><td><span class="badge badge-sky">${esc(r.direction)}</span></td><td class="num c-green"><strong>${fmtINR(r.income)}</strong></td><td>${esc(r.note)}</td></tr>`).join('') || `<tr><td colspan="4">No earnings in selected date range.</td></tr>`) +
+          (f.earn.map(r => `<tr class="row-done" onclick="openDrawer('earnings')"><td>${esc(fmtDMY(r.date))}</td><td><span class="badge ${dirBadgeCls(r.direction)}">${esc(r.direction)}</span></td><td class="num c-green"><strong>${fmtINR(r.income)}</strong></td><td>${esc(r.note)}</td></tr>`).join('') || `<tr><td colspan="4">No earnings in selected date range.</td></tr>`) +
           `</tbody></table></div>`;
       } else if (currentTab === 'expenses') {
         const expTot = f.expAll.reduce((s, r) => s + Number(r.amount || 0), 0);
@@ -1783,7 +1792,7 @@ syncDateOverlays();
         const banner = buildSummaryBanner('pend', 'TOTAL UDHARI / UNPAID', fmtINR(udhTotal), 'c-red', `${f.expUnpaid.length} Unpaid Entries`);
         el.innerHTML = banner + `<div class="panel-head"><h3 class="c-red">Udhari / Unpaid Expenses Details</h3><span class="badge badge-pending">${f.expUnpaid.length} Entries · ${fmtINR(udhTotal)}</span></div>
           <div class="table-wrap"><table><thead><tr><th>Date</th><th>Direction</th><th>Category</th><th>Vendor</th><th class="num">Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
-          (f.expUnpaid.map(r => `<tr class="row-pending" onclick="openDrawer('udhari')"><td>${esc(fmtDMY(r.date))}</td><td><span class="badge badge-sky">${esc(r.direction || '-')}</span></td><td><strong>${esc(r.category)}</strong></td><td>${esc(r.vendor)}</td><td class="num c-red"><strong>${fmtINR(r.amount)}</strong></td><td><span class="badge badge-pending">UNPAID</span></td><td>${esc(r.remark)}</td></tr>`).join('') || `<tr><td colspan="7">No udhari entries in selected date range.</td></tr>`) +
+          (f.expUnpaid.map(r => `<tr class="row-pending" onclick="openDrawer('udhari')"><td>${esc(fmtDMY(r.date))}</td><td><span class="badge ${dirBadgeCls(r.direction)}">${esc(r.direction || '-')}</span></td><td><strong>${esc(r.category)}</strong></td><td>${esc(r.vendor)}</td><td class="num c-red"><strong>${fmtINR(r.amount)}</strong></td><td><span class="badge badge-pending">UNPAID</span></td><td>${esc(r.remark)}</td></tr>`).join('') || `<tr><td colspan="7">No udhari entries in selected date range.</td></tr>`) +
           `</tbody></table></div>`;
       } else if (currentTab === 'pnl') {
         const pEarn = f.pnl.reduce((s, r) => s + Number(r.earn || 0), 0);
@@ -1840,7 +1849,7 @@ syncDateOverlays();
         titleEl.textContent = 'Earnings Details';
         statsEl.innerHTML = `<div class="d-card"><div class="lbl">Total Earnings</div><div class="val c-green">${fmtINR(tot)}</div></div><div class="d-card"><div class="lbl">Trips</div><div class="val c-sky">${f.earn.length}</div></div>`;
         bodyEl.innerHTML = `<table><thead><tr><th>Date</th><th>Direction</th><th class="num">Income</th></tr></thead><tbody>` +
-          f.earn.map(r => `<tr class="row-done"><td>${esc(fmtDMY(r.date))}</td><td><span class="badge badge-sky">${esc(r.direction)}</span></td><td class="num c-green"><strong>${fmtINR(r.income)}</strong></td></tr>`).join('') + `</tbody></table>`;
+          f.earn.map(r => `<tr class="row-done"><td>${esc(fmtDMY(r.date))}</td><td><span class="badge ${dirBadgeCls(r.direction)}">${esc(r.direction)}</span></td><td class="num c-green"><strong>${fmtINR(r.income)}</strong></td></tr>`).join('') + `</tbody></table>`;
       } else if (kind === 'expenses') {
         const p = f.expPaid.reduce((s,r)=>s+r.amount,0), u = f.expUnpaid.reduce((s,r)=>s+r.amount,0);
         titleEl.textContent = 'Expenses (Paid + Unpaid)';
