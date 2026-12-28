@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Potiyavala Travels — Owner Dashboard</title>
+  <title>Potiyavala Travels — Owner Dashboard (v4)</title>
   <style>
     :root {
       --bg: #060c18;
@@ -986,17 +986,47 @@
           <input type="date" id="toDate" value="2026-12-27" onchange="syncDatesAndRender('print')" />
         </div>
         <div class="field">
-          <label for="reportSectionSelect">Report Section</label>
-          <select id="reportSectionSelect">
-            <option value="all">All Data (Full Colour Report)</option>
-            <option value="overview">Overview</option>
-            <option value="expenses_udhari">Expenses</option>
-            <option value="udhari_only">Udhari (Unpaid Only)</option>
-            <option value="pnl_2day">Profit / Loss (2-Day)</option>
-            <option value="seats_agents">Seat &amp; Agent</option>
-            <option value="pending_dates">Pending Agent (Red)</option>
-            <option value="received_dates">Received Agent (Green)</option>
-          </select>
+          <label for="reportSectionSelect">Report Sections (Select 1, 2 or All)</label>
+          <div style="position:relative;">
+            <button type="button" id="reportSectionBtn" onclick="toggleReportSectionMenu(event)" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:9px 12px;background:var(--surface-2);border:1px solid var(--border);border-radius:11px;font-weight:700;">
+              <span id="reportSectionSummary">All Data (Full Colour Report)</span>
+              <span style="opacity:0.8;">▾</span>
+            </button>
+            <div id="reportSectionMenu" style="display:none;position:fixed;z-index:1500;min-width:290px;max-width:360px;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:12px;padding:8px;box-shadow:0 16px 38px rgba(0,0,0,0.55);">
+              <label style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:800;border-bottom:1px solid var(--border);margin-bottom:4px;">
+                <input type="checkbox" class="report-sec-cb" value="all" onchange="onReportSectionChange(this)" />
+                <span>All Data (Full Colour Report)</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;">
+                <input type="checkbox" class="report-sec-cb" value="overview" onchange="onReportSectionChange(this)" />
+                <span>Overview</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;">
+                <input type="checkbox" class="report-sec-cb" value="expenses_udhari" onchange="onReportSectionChange(this)" />
+                <span>Expenses</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;">
+                <input type="checkbox" class="report-sec-cb" value="udhari_only" onchange="onReportSectionChange(this)" />
+                <span>Udhari (Unpaid Only)</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;">
+                <input type="checkbox" class="report-sec-cb" value="pnl_2day" onchange="onReportSectionChange(this)" />
+                <span>Profit / Loss (2-Day)</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;">
+                <input type="checkbox" class="report-sec-cb" value="seats_agents" onchange="onReportSectionChange(this)" />
+                <span>Seat &amp; Agent</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;">
+                <input type="checkbox" class="report-sec-cb" value="pending_dates" onchange="onReportSectionChange(this)" />
+                <span>Pending Agent (Red)</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;">
+                <input type="checkbox" class="report-sec-cb" value="received_dates" onchange="onReportSectionChange(this)" />
+                <span>Received Agent (Green)</span>
+              </label>
+            </div>
+          </div>
         </div>
         <div class="field">
           <button type="button" class="primary" style="width:100%" onclick="buildPrintReport(); window.print();">Print PDF</button>
@@ -1513,7 +1543,7 @@ renderAll();
       const f = getFiltered();
       const from = document.getElementById('fromDate').value;
       const to = document.getElementById('toDate').value;
-      const section = document.getElementById('reportSectionSelect').value || 'all';
+      const selectedSections = getSelectedReportSections();
       const earnSum = f.earn.reduce((s,r)=>s+r.income,0);
       const expSum = f.expAll.reduce((s,r)=>s+r.amount,0);
       const paidSum = f.expPaid.reduce((s,r)=>s+r.amount,0);
@@ -1579,20 +1609,96 @@ renderAll();
         `<table class="p-table"><thead><tr><th>Date</th><th>Trip</th><th>Agent</th><th>Boarding → Dropping</th><th>Seat Numbers</th><th>Single / Sharing</th><th>Seats</th><th>Amount</th><th>Remark</th></tr></thead><tbody>` +
         recTickets.map(t => `<tr class="p-done"><td>${esc(fmtDMY(t.date))}</td><td>${esc(t.direction || '-')}</td><td>${esc(t.agent)}</td><td>${esc(parseBoardingDropping(t))}</td><td>${esc(t.seat_numbers)}</td><td>${esc(parseSingleSharing(t))}</td><td>${t.seats}</td><td>${fmtINR(t.amount || 0)}</td><td>${esc(t.remark || '-')}</td></tr>`).join('') + `</tbody></table></div>`;
 
+      const udhariOnlyBox = `<div class="p-box"><div class="p-title">Udhari / Unpaid Expenses (All Details)</div><table class="p-table"><thead><tr><th>Date</th><th>Direction</th><th>Category</th><th>Vendor</th><th>Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
+        f.expUnpaid.map(r => `<tr class="p-pend"><td>${esc(fmtDMY(r.date))}</td><td>${esc(r.direction || '-')}</td><td>${esc(r.category)}</td><td>${esc(r.vendor)}</td><td>${fmtINR(r.amount)}</td><td>UNPAID</td><td>${esc(r.remark)}</td></tr>`).join('') + `</tbody></table></div>`;
+      const sectionMap = {
+        overview: kpis,
+        expenses_udhari: expBox,
+        udhari_only: udhariOnlyBox,
+        pnl_2day: pnlBox,
+        seats_agents: seatBox,
+        pending_dates: pendBox,
+        received_dates: recBox
+      };
       let body = '';
-      if (section === 'overview') body = kpis;
-      else if (section === 'expenses_udhari') body = expBox;
-      else if (section === 'udhari_only') {
-        body = `<div class="p-box"><div class="p-title">Udhari / Unpaid Expenses (All Details)</div><table class="p-table"><thead><tr><th>Date</th><th>Direction</th><th>Category</th><th>Vendor</th><th>Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
-          f.expUnpaid.map(r => `<tr class="p-pend"><td>${esc(fmtDMY(r.date))}</td><td>${esc(r.direction || '-')}</td><td>${esc(r.category)}</td><td>${esc(r.vendor)}</td><td>${fmtINR(r.amount)}</td><td>UNPAID</td><td>${esc(r.remark)}</td></tr>`).join('') + `</tbody></table></div>`;
+      if (!selectedSections.length || selectedSections.includes('all')) {
+        body = kpis + earnBox + expBox + pnlBox + '<div class="p-break"></div>' + seatBox + pendBox + recBox;
+      } else {
+        body = selectedSections.map(sec => sectionMap[sec] || '').join('');
       }
-      else if (section === 'pnl_2day') body = pnlBox;
-      else if (section === 'seats_agents') body = seatBox;
-      else if (section === 'pending_dates') body = pendBox;
-      else if (section === 'received_dates') body = recBox;
-      else body = kpis + earnBox + expBox + pnlBox + '<div class="p-break"></div>' + seatBox + pendBox + recBox;
       document.getElementById('printSheet').innerHTML = banner + body;
     }
+
+
+    const REPORT_SECTION_LABELS = {
+      all: 'All Data (Full Colour Report)',
+      overview: 'Overview',
+      expenses_udhari: 'Expenses',
+      udhari_only: 'Udhari (Unpaid Only)',
+      pnl_2day: 'Profit / Loss (2-Day)',
+      seats_agents: 'Seat & Agent',
+      pending_dates: 'Pending Agent (Red)',
+      received_dates: 'Received Agent (Green)'
+    };
+    function toggleReportSectionMenu(ev) {
+      if (ev) ev.stopPropagation();
+      const menu = document.getElementById('reportSectionMenu');
+      const btn = document.getElementById('reportSectionBtn');
+      if (!menu || !btn) return;
+      const isOpen = menu.style.display === 'block';
+      if (isOpen) { menu.style.display = 'none'; return; }
+      const rect = btn.getBoundingClientRect();
+      const menuH = 315;
+      const top = Math.max(8, rect.top - menuH - 6);
+      const left = Math.min(window.innerWidth - 310, Math.max(8, rect.left));
+      menu.style.top = top + 'px';
+      menu.style.left = left + 'px';
+      menu.style.width = Math.max(280, rect.width) + 'px';
+      menu.style.display = 'block';
+    }
+    function getSelectedReportSections() {
+      const cbs = Array.from(document.querySelectorAll('.report-sec-cb:checked'));
+      const vals = cbs.map(cb => cb.value);
+      return vals.length ? vals : ['all'];
+    }
+    function updateReportSectionSummary() {
+      const sumEl = document.getElementById('reportSectionSummary');
+      if (!sumEl) return;
+      const vals = getSelectedReportSections();
+      if (vals.includes('all')) {
+        sumEl.textContent = REPORT_SECTION_LABELS.all;
+      } else if (vals.length === 1) {
+        sumEl.textContent = REPORT_SECTION_LABELS[vals[0]] || vals[0];
+      } else {
+        sumEl.textContent = vals.map(v => REPORT_SECTION_LABELS[v] || v).join(' + ');
+      }
+    }
+    function onReportSectionChange(changedCb) {
+      const allCb = document.querySelector('.report-sec-cb[value="all"]');
+      const itemCbs = Array.from(document.querySelectorAll('.report-sec-cb:not([value="all"])'));
+      if (changedCb.value === 'all' && changedCb.checked) {
+        itemCbs.forEach(cb => { cb.checked = false; });
+      } else if (changedCb.value !== 'all' && changedCb.checked && allCb) {
+        allCb.checked = false;
+      }
+      if (!document.querySelector('.report-sec-cb:checked') && allCb) {
+        allCb.checked = true;
+      }
+      updateReportSectionSummary();
+    }
+    document.addEventListener('click', function(e) {
+      const menu = document.getElementById('reportSectionMenu');
+      const btn = document.getElementById('reportSectionBtn');
+      if (!menu || menu.style.display !== 'block') return;
+      if (!menu.contains(e.target) && (!btn || !btn.contains(e.target))) {
+        menu.style.display = 'none';
+      }
+    });
+    (function initReportSectionPicker() {
+      const allCb = document.querySelector('.report-sec-cb[value="all"]');
+      if (allCb) allCb.checked = true;
+      updateReportSectionSummary();
+    })();
 
     function setLayoutMode(mode) {
       const chosen = (mode === 'android' || mode === 'pc') ? mode : 'auto';
