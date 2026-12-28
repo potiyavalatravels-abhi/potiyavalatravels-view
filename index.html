@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Potiyavala Travels — Owner Dashboard (v6)</title>
+  <title>Potiyavala Travels — Owner Dashboard (v6.1)</title>
   <style>
     :root {
       --bg: #060c18;
@@ -369,27 +369,41 @@
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
     }
     .excel-summary-title {
-      background: linear-gradient(90deg, #1e3a8a, #2563eb);
-      color: #f8fafc;
+      background: linear-gradient(135deg, #2b1d06 0%, #5c3d0c 45%, #2b1d06 100%);
+      color: #fef08a;
       text-align: center;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 900;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding: 9px 14px;
+      padding: 11px 16px;
       border-radius: 10px 10px 0 0;
-      border: 1px solid rgba(147, 197, 253, 0.35);
+      border: 1.5px solid rgba(251, 191, 36, 0.72);
+      text-shadow: 0 1px 8px rgba(251, 191, 36, 0.45);
+    }
+    .excel-summary-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #fde68a;
+      margin-bottom: 2px;
     }
     body.light-theme .excel-summary-title {
-      background: #bfdbfe;
-      color: #0f172a;
-      border-color: #64748b;
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #fef3c7 100%);
+      color: #78350f;
+      border-color: #d97706;
+      text-shadow: none;
+    }
+    body.light-theme .excel-summary-sub {
+      color: #92400e;
     }
     .excel-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
     .excel-tbl th, .excel-tbl td {
       border: 1px solid rgba(148, 163, 184, 0.24);
       padding: 9px 12px;
       white-space: nowrap;
+      text-align: center;
     }
     body.light-theme .excel-tbl th, body.light-theme .excel-tbl td {
       border-color: #64748b;
@@ -407,7 +421,8 @@
       color: #0f172a;
     }
     .excel-tbl tr.total-sum-row td {
-      background: rgba(30, 58, 138, 0.28);
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(251, 191, 36, 0.45);
       font-weight: 900;
     }
     body.light-theme .excel-tbl tr.total-sum-row td {
@@ -1558,37 +1573,37 @@ renderAll();
         const sumPend = rows.reduce((s, r) => s + r.pend, 0);
         const sumRecAmt = rows.reduce((s, r) => s + r.recAmt, 0);
         el.innerHTML = `<div class="excel-summary-card">
-          <div class="excel-summary-title">TOTAL SEATS / TICKETS</div>
+          <div class="excel-summary-title"><span class="excel-summary-sub">AGENT WISE</span>TOTAL SEATS / SALES</div>
           <div class="table-wrap">
             <table class="excel-tbl">
               <thead>
                 <tr>
-                  <th style="text-align:left;">AGENT NAME</th>
-                  <th>TOTAL TICKET</th>
-                  <th>TOTAL TICKETS MONEY RECEIVED</th>
-                  <th>TOTAL TICKETS MONEY PENDING</th>
-                  <th>TOTAL RECEIVED AMOUNT (₹)</th>
+                  <th style="text-align:center;">AGENT NAME</th>
+                  <th style="text-align:center;">TOTAL TICKET</th>
+                  <th style="text-align:center;">TOTAL TICKETS MONEY RECEIVED</th>
+                  <th style="text-align:center;">TOTAL TICKETS MONEY PENDING</th>
+                  <th style="text-align:center;">TOTAL RECEIVED AMOUNT (₹)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr class="total-sum-row">
-                  <td><strong>TOTAL SUM</strong></td>
-                  <td class="num ex-purple">${sumTotal}</td>
-                  <td class="num ex-green">${sumRec}</td>
-                  <td class="num ex-red">${sumPend}</td>
-                  <td class="num ex-green">${fmtINR(sumRecAmt)}</td>
+                  <td style="text-align:center;"><strong>TOTAL SUM</strong></td>
+                  <td class="ex-purple" style="text-align:center;">${sumTotal}</td>
+                  <td class="ex-green" style="text-align:center;">${sumRec}</td>
+                  <td class="ex-red" style="text-align:center;">${sumPend}</td>
+                  <td class="ex-green" style="text-align:center;">${fmtINR(sumRecAmt)}</td>
                 </tr>
                 <tr><td colspan="5" style="padding:5px;background:transparent;"></td></tr>
                 ${rows.map(r => {
                   const isAllPend = r.rec === 0 && r.pend > 0;
                   return `<tr class="agent-row" onclick="openDrawer('seats', ${JSON.stringify(r.agent)})">
-                    <td class="${isAllPend ? 'ex-red' : ''}"><strong>${esc(r.agent)}</strong></td>
-                    <td class="num ex-purple">${r.total}</td>
-                    <td class="num ex-green">${r.rec ? r.rec : ''}</td>
-                    <td class="num ex-red">${r.pend ? r.pend : ''}</td>
-                    <td class="num ex-green">${r.recAmt ? fmtINR(r.recAmt) : ''}</td>
+                    <td class="${isAllPend ? 'ex-red' : ''}" style="text-align:center;"><strong>${esc(r.agent)}</strong></td>
+                    <td class="ex-purple" style="text-align:center;">${r.total}</td>
+                    <td class="ex-green" style="text-align:center;">${r.rec ? r.rec : ''}</td>
+                    <td class="ex-red" style="text-align:center;">${r.pend ? r.pend : ''}</td>
+                    <td class="ex-green" style="text-align:center;">${r.recAmt ? fmtINR(r.recAmt) : ''}</td>
                   </tr>`;
-                }).join('') || `<tr><td colspan="5">No ticket summary in selected date range.</td></tr>`}
+                }).join('') || `<tr><td colspan="5" style="text-align:center;">No ticket summary in selected date range.</td></tr>`}
               </tbody>
             </table>
           </div>
@@ -1800,10 +1815,33 @@ renderAll();
         `<table class="p-table"><thead><tr><th>Date</th><th>Trip</th><th>Agent</th><th>Boarding → Dropping</th><th>Seat Numbers</th><th>Single / Sharing</th><th>Seats</th><th>Amount</th><th>Remark</th></tr></thead><tbody>` +
         recTickets.map(t => `<tr class="p-done"><td>${esc(fmtDMY(t.date))}</td><td>${esc(t.direction || '-')}</td><td>${esc(t.agent)}</td><td>${esc(parseBoardingDropping(t))}</td><td>${esc(t.seat_numbers)}</td><td>${esc(parseSingleSharing(t))}</td><td>${t.seats}</td><td>${fmtINR(t.amount || 0)}</td><td>${esc(t.remark || '-')}</td></tr>`).join('') + `</tbody></table></div>`;
 
+      const agentMap = new Map();
+      f.tickets.forEach(t => {
+        const name = String(t.agent || '-').trim() || '-';
+        if (t.is_blocked || name.toUpperCase() === 'BLOCKED SEAT') return;
+        const cur = agentMap.get(name) || { agent: name, total: 0, rec: 0, pend: 0, recAmt: 0 };
+        const seats = Number(t.seats || 0);
+        const amt = Number(t.amount || 0);
+        cur.total += seats;
+        if (t.status === 'DONE') { cur.rec += seats; cur.recAmt += amt; }
+        else if (t.status === 'PENDING') { cur.pend += seats; }
+        agentMap.set(name, cur);
+      });
+      const agentRows = Array.from(agentMap.values()).sort((a, b) => b.total - a.total || a.agent.localeCompare(b.agent));
+      const agTot = agentRows.reduce((s, r) => s + r.total, 0);
+      const agRec = agentRows.reduce((s, r) => s + r.rec, 0);
+      const agPend = agentRows.reduce((s, r) => s + r.pend, 0);
+      const agRecAmt = agentRows.reduce((s, r) => s + r.recAmt, 0);
+      const agentWiseBox = `<div class="p-box"><div class="p-title a">AGENT WISE · TOTAL SEATS / SALES</div>` +
+        pSecBanner('a', 'AGENT WISE · TOTAL SEATS / SALES', `${agTot}`, `Received: ${agRec} · Pending: ${agPend} · Amount: ${fmtINR(agRecAmt)}`) +
+        `<table class="p-table"><thead><tr><th style="text-align:center;">AGENT NAME</th><th style="text-align:center;">TOTAL TICKET</th><th style="text-align:center;">MONEY RECEIVED</th><th style="text-align:center;">MONEY PENDING</th><th style="text-align:center;">RECEIVED AMOUNT (₹)</th></tr></thead><tbody>` +
+        `<tr style="background:#fef3c7 !important;font-weight:900;"><td style="text-align:center;">TOTAL SUM</td><td style="text-align:center;color:#7e22ce;">${agTot}</td><td style="text-align:center;color:#15803d;">${agRec}</td><td style="text-align:center;color:#b91c1c;">${agPend}</td><td style="text-align:center;color:#15803d;">${fmtINR(agRecAmt)}</td></tr>` +
+        agentRows.map(r => `<tr><td style="text-align:center;${r.rec===0&&r.pend>0?'color:#b91c1c;':''}"><strong>${esc(r.agent)}</strong></td><td style="text-align:center;color:#7e22ce;">${r.total}</td><td style="text-align:center;color:#15803d;">${r.rec||''}</td><td style="text-align:center;color:#b91c1c;">${r.pend||''}</td><td style="text-align:center;color:#15803d;">${r.recAmt?fmtINR(r.recAmt):''}</td></tr>`).join('') +
+        `</tbody></table></div>`;
       const udhariOnlyBox = `<div class="p-box"><div class="p-title">Udhari / Unpaid Expenses (All Details)</div><table class="p-table"><thead><tr><th>Date</th><th>Direction</th><th>Category</th><th>Vendor</th><th>Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
         f.expUnpaid.map(r => `<tr class="p-pend"><td>${esc(fmtDMY(r.date))}</td><td>${esc(r.direction || '-')}</td><td>${esc(r.category)}</td><td>${esc(r.vendor)}</td><td>${fmtINR(r.amount)}</td><td>UNPAID</td><td>${esc(r.remark)}</td></tr>`).join('') + `</tbody></table></div>`;
       const sectionMap = {
-        overview: kpis,
+        overview: kpis + agentWiseBox,
         expenses_udhari: expBox,
         udhari_only: udhariOnlyBox,
         pnl_2day: pnlBox,
@@ -1813,7 +1851,7 @@ renderAll();
       };
       let body = '';
       if (!selectedSections.length || selectedSections.includes('all')) {
-        body = kpis + earnBox + expBox + pnlBox + '<div class="p-break"></div>' + seatBox + pendBox + recBox;
+        body = kpis + agentWiseBox + earnBox + expBox + pnlBox + '<div class="p-break"></div>' + seatBox + pendBox + recBox;
       } else {
         body = selectedSections.map(sec => sectionMap[sec] || '').join('');
       }
