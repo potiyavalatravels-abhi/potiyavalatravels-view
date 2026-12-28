@@ -1517,6 +1517,81 @@
       max-width: 100% !important;
     }
 
+
+    /* v37: Unbreakable single-row 1x3 flexbox for TOTAL | RECEIVED | PENDING (never wraps on phone/Android) */
+    .kpi.wide .seat-summary,
+    body.android-layout .kpi.wide .seat-summary,
+    body:not(.pc-layout) .kpi.wide .seat-summary,
+    body.pc-layout .kpi.wide .seat-summary {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      align-items: stretch !important;
+      justify-content: space-between !important;
+      gap: 6px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+    }
+    .kpi.wide .seat-pill,
+    .kpi.wide .seat-pill.total,
+    .kpi.wide .seat-pill.done,
+    .kpi.wide .seat-pill.pend,
+    body.android-layout .kpi.wide .seat-pill,
+    body.android-layout .kpi.wide .seat-pill.total,
+    body.android-layout .kpi.wide .seat-pill.done,
+    body.android-layout .kpi.wide .seat-pill.pend,
+    body:not(.pc-layout) .kpi.wide .seat-pill,
+    body:not(.pc-layout) .kpi.wide .seat-pill.total,
+    body:not(.pc-layout) .kpi.wide .seat-pill.done,
+    body:not(.pc-layout) .kpi.wide .seat-pill.pend,
+    body.pc-layout .kpi.wide .seat-pill,
+    body.pc-layout .kpi.wide .seat-pill.total,
+    body.pc-layout .kpi.wide .seat-pill.done,
+    body.pc-layout .kpi.wide .seat-pill.pend {
+      flex: 1 1 0 !important;
+      width: 0 !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      grid-area: unset !important;
+      grid-column: unset !important;
+      grid-row: unset !important;
+      padding: 8px 4px !important;
+      margin: 0 !important;
+      border-radius: 12px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      text-align: center !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+    }
+    .kpi.wide .seat-pill .kpi-label,
+    body.android-layout .kpi.wide .seat-pill .kpi-label,
+    body:not(.pc-layout) .kpi.wide .seat-pill .kpi-label {
+      font-size: clamp(8.5px, 2.5vw, 11px) !important;
+      letter-spacing: 0.02em !important;
+      line-height: 1.15 !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+    }
+    .kpi.wide .seat-pill .kpi-value,
+    .kpi.wide .seat-pill.total .kpi-value,
+    body.android-layout .kpi.wide .seat-pill .kpi-value,
+    body.android-layout .kpi.wide .seat-pill.total .kpi-value,
+    body:not(.pc-layout) .kpi.wide .seat-pill .kpi-value,
+    body:not(.pc-layout) .kpi.wide .seat-pill.total .kpi-value {
+      font-size: clamp(18px, 5vw, 26px) !important;
+      line-height: 1.1 !important;
+      margin: 3px 0 0 !important;
+      white-space: nowrap !important;
+      max-width: 100% !important;
+    }
   </style>
 </head>
 <body class="locked">
@@ -1534,7 +1609,7 @@
       <div class="header-actions">
         <div class="meta-stack">
           <span class="status-chip" id="uiUpdated">Excel Updated: 28-Dec-2026 09:54 PM IST</span>
-          <span class="patch-note-chip" id="uiPatchNote">Index v36 Patched: 28-12-2026 · 11:07 PM IST</span>
+          <span class="patch-note-chip" id="uiPatchNote">Index v37 Patched: 28-12-2026 · 11:19 PM IST</span>
         </div>
         <div class="controls-row">
           <div class="mode-switch" role="group" aria-label="Layout Mode">
@@ -1859,7 +1934,7 @@
       const uChip = document.getElementById('uiUpdated');
       const pChip = document.getElementById('uiPatchNote');
       if (uChip) uChip.textContent = (isHi ? 'एक्सेल अपडेट: ' : 'Excel Updated: ') + (DATA.last_updated || '28-Dec-2026 09:24 PM IST');
-      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v36 पैच: ' : 'Index v36 Patched: ') + (DATA.patch_updated || DATA.last_updated || '28-12-2026 · 11:07 PM IST');
+      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v37 पैच: ' : 'Index v37 Patched: ') + '28-12-2026 · 11:19 PM IST';
       const labels = isHi
         ? { overview: 'ओवरव्यू', income: 'आय', expenses: 'खर्च', udhari: 'उधारी', pnl: 'लाभ / हानि', seats: 'सीट व एजेंट', pending: 'पेंडिंग एजेंट', received: 'प्राप्त एजेंट' }
         : { overview: 'Overview', income: 'Income', expenses: 'Expenses', udhari: 'Udhari', pnl: 'Profit / Loss', seats: 'Seat & Agent', pending: 'Pending Agent', received: 'Received Agent' };
