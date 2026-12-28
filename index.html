@@ -1677,12 +1677,10 @@ syncDateOverlays();
             <td>${esc(t.remark || '-')}</td>
           </tr>`).join('');
         } else if (mode === 'received') {
-          noteHtml = `${rows.length} date-wise booking${rows.length>1?'s':''} (Date, Received Date, Payment Mode, Trip, Boarding → Dropping, Seat No., Single/Sharing, Seats, Amount &amp; Status)`;
-          theadHtml = `<thead><tr><th>Date</th><th>Received Date</th><th>Payment Mode</th><th>Trip</th><th>Boarding → Dropping</th><th>Seat Numbers</th><th>Single / Sharing</th><th class="num">Seats</th><th class="num">Amount</th><th>Status</th><th>Remark</th></tr></thead>`;
+          noteHtml = `${rows.length} date-wise booking${rows.length>1?'s':''} (Date, Trip, Boarding → Dropping, Seat No., Single/Sharing, Seats, Amount, Status, Received Date &amp; Payment Mode)`;
+          theadHtml = `<thead><tr><th>Date</th><th>Trip</th><th>Boarding → Dropping</th><th>Seat Numbers</th><th>Single / Sharing</th><th class="num">Seats</th><th class="num">Amount</th><th>Status</th><th>Received Date</th><th>Payment Mode</th><th>Remark</th></tr></thead>`;
           rowsHtml = rows.map(t => `<tr class="row-done">
             <td>${esc(fmtDMY(t.date))}</td>
-            <td><strong class="c-sky">${esc(t.payment_date && t.payment_date !== '-' ? fmtDMY(t.payment_date) : '-')}</strong></td>
-            <td><span class="badge badge-sky">${esc(t.payment_type || 'Cash')}</span></td>
             <td><span class="badge ${dirBadgeCls(t.direction)}">${esc(t.direction || '-')}</span></td>
             <td>${esc(parseBoardingDropping(t))}</td>
             <td>${esc(t.seat_numbers || '-')}</td>
@@ -1690,6 +1688,8 @@ syncDateOverlays();
             <td class="num"><strong>${t.seats}</strong></td>
             <td class="num c-green"><strong>${fmtINR(t.amount || 0)}</strong></td>
             <td><span class="badge badge-done">RECEIVED</span></td>
+            <td><strong class="c-sky">${esc(t.payment_date && t.payment_date !== '-' ? fmtDMY(t.payment_date) : '-')}</strong></td>
+            <td><span class="badge badge-sky">${esc(t.payment_type || 'Cash')}</span></td>
             <td>${esc(t.remark || '-')}</td>
           </tr>`).join('');
         } else {
@@ -2010,8 +2010,8 @@ syncDateOverlays();
       const recAmt = recTickets.reduce((s,t)=>s+Number(t.amount||0),0);
       const recBox = `<div class="p-box"><div class="p-title g">Received Agents (Paid Ticket Details)</div>` +
         pSecBanner('g', 'RECEIVED SEATS', `${doneSeats}`, `Received Amount: ${fmtINR(recAmt)}`) +
-        `<table class="p-table"><thead><tr><th>Date</th><th>Received Date</th><th>Payment Mode</th><th>Trip</th><th>Agent</th><th>Boarding → Dropping</th><th>Seat Numbers</th><th>Single / Sharing</th><th>Seats</th><th>Amount</th><th>Remark</th></tr></thead><tbody>` +
-        recTickets.map(t => `<tr class="p-done"><td>${esc(fmtDMY(t.date))}</td><td>${esc(t.payment_date && t.payment_date !== '-' ? fmtDMY(t.payment_date) : '-')}</td><td>${esc(t.payment_type || 'Cash')}</td><td>${esc(t.direction || '-')}</td><td>${esc(t.agent)}</td><td>${esc(parseBoardingDropping(t))}</td><td>${esc(t.seat_numbers)}</td><td>${esc(parseSingleSharing(t))}</td><td class="p-tot">${t.seats}</td><td class="p-rec">${fmtINR(t.amount || 0)}</td><td>${esc(t.remark || '-')}</td></tr>`).join('') + `</tbody></table></div>`;
+        `<table class="p-table"><thead><tr><th>Date</th><th>Trip</th><th>Agent</th><th>Boarding → Dropping</th><th>Seat Numbers</th><th>Single / Sharing</th><th>Seats</th><th>Amount</th><th>Received Date</th><th>Payment Mode</th><th>Remark</th></tr></thead><tbody>` +
+        recTickets.map(t => `<tr class="p-done"><td>${esc(fmtDMY(t.date))}</td><td>${esc(t.direction || '-')}</td><td>${esc(t.agent)}</td><td>${esc(parseBoardingDropping(t))}</td><td>${esc(t.seat_numbers)}</td><td>${esc(parseSingleSharing(t))}</td><td class="p-tot">${t.seats}</td><td class="p-rec">${fmtINR(t.amount || 0)}</td><td>${esc(t.payment_date && t.payment_date !== '-' ? fmtDMY(t.payment_date) : '-')}</td><td>${esc(t.payment_type || 'Cash')}</td><td>${esc(t.remark || '-')}</td></tr>`).join('') + `</tbody></table></div>`;
 
       const agentMap = new Map();
       f.tickets.forEach(t => {
