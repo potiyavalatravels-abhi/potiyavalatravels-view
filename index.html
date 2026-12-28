@@ -103,7 +103,15 @@
     body.light-theme .tab-pill-card.total { background: #eff6ff; border-color: rgba(2, 132, 199, 0.35); }
     body.light-theme .tab-pill-card.done { background: #f0fdf4; border-color: rgba(22, 163, 74, 0.35); }
     body.light-theme .tab-pill-card.pend { background: #fef2f2; border-color: rgba(220, 38, 38, 0.35); }
-    body.light-theme .tab-pill-card .lbl { color: #334155; }
+    body.light-theme .tab-pill-card .lbl { color: #0f172a !important; }
+    body.light-theme .tab-pill-card .sub-pill { color: #0f172a !important; background: #ffffff; border-color: rgba(15, 23, 42, 0.22); }
+    body.light-theme .date-range-pill { background: #fef3c7; border-color: rgba(217, 119, 6, 0.65); color: #92400e !important; }
+    body.light-theme .version-gold-badge {
+      background: linear-gradient(110deg, #92400e 0%, #d97706 45%, #b45309 100%);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent; -webkit-text-fill-color: transparent;
+      filter: none; animation: none;
+    }
     body.light-theme .drawer {
       background: linear-gradient(180deg, #ffffff, #f8fafc);
       border-left-color: rgba(2, 132, 199, 0.35);
@@ -824,14 +832,18 @@
     body.android-layout .filter-card .field:nth-child(3) { grid-column: span 2; }
     body.android-layout .filter-card .field:nth-child(4) { grid-column: span 2; }
     body.android-layout .range-banner {
-      grid-template-columns: 1fr auto;
-      gap: 6px 10px;
+      grid-template-columns: 1fr;
+      gap: 6px;
       padding: 9px 12px;
       border-radius: 12px;
+      overflow: hidden;
     }
-    body.android-layout .range-label { grid-column: 1; font-size: 12px; }
-    body.android-layout .version-gold-badge { grid-column: 2; justify-self: end; font-size: 12px; }
-    body.android-layout .range-center { grid-column: span 2; justify-self: start; }
+    body.android-layout .range-label { grid-column: 1; font-size: 12px; white-space: normal; }
+    body.android-layout .range-center { grid-column: 1; justify-self: start; }
+    body.android-layout .version-gold-badge {
+      grid-column: 1; justify-self: start; font-size: 11px;
+      max-width: 100%; white-space: normal; word-break: break-word; letter-spacing: 0.05em;
+    }
     body.android-layout .range-dates-pill { font-size: 12px; padding: 3px 10px; }
     body.android-layout .kpi-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -893,10 +905,13 @@
       body:not(.pc-layout) .filter-card { grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; border-radius: 12px; }
       body:not(.pc-layout) .filter-card .field:nth-child(3),
       body:not(.pc-layout) .filter-card .field:nth-child(4) { grid-column: span 2; }
-      body:not(.pc-layout) .range-banner { grid-template-columns: 1fr auto; gap: 6px 10px; padding: 9px 12px; border-radius: 12px; }
-      body:not(.pc-layout) .range-label { grid-column: 1; font-size: 12px; }
-      body:not(.pc-layout) .version-gold-badge { grid-column: 2; justify-self: end; font-size: 12px; }
-      body:not(.pc-layout) .range-center { grid-column: span 2; justify-self: start; }
+      body:not(.pc-layout) .range-banner { grid-template-columns: 1fr; gap: 6px; padding: 9px 12px; border-radius: 12px; overflow: hidden; }
+      body:not(.pc-layout) .range-label { grid-column: 1; font-size: 12px; white-space: normal; }
+      body:not(.pc-layout) .range-center { grid-column: 1; justify-self: start; }
+      body:not(.pc-layout) .version-gold-badge {
+        grid-column: 1; justify-self: start; font-size: 11px;
+        max-width: 100%; white-space: normal; word-break: break-word; letter-spacing: 0.05em;
+      }
       body:not(.pc-layout) .range-dates-pill { font-size: 12px; padding: 3px 10px; }
       body:not(.pc-layout) .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
       body:not(.pc-layout) .kpi { padding: 10px 10px; border-radius: 12px; }
@@ -1760,13 +1775,13 @@ syncDateOverlays();
         const sumRecAmt = rows.reduce((s, r) => s + r.recAmt, 0);
         const overviewBanner = `<div class="tab-pill-banner">
           <div class="tab-pill-card done">
-            <div class="lbl" style="color:#ffffff;font-size:12px;font-weight:800;letter-spacing:0.08em;">AGENT WISE · TOTAL SEATS / SALES</div>
+            <div class="lbl" style="font-size:12px;font-weight:800;letter-spacing:0.08em;">AGENT WISE · TOTAL SEATS / SALES</div>
             <div class="val c-purple">${sumTotal}</div>
             <div class="sub-pills">
-              <span class="sub-pill" style="color:#ffffff;">TOTAL TICKET: <strong class="c-purple" style="margin-left:3px;">${sumTotal}</strong></span>
-              <span class="sub-pill" style="color:#ffffff;">TOTAL TICKETS MONEY RECEIVED: <strong class="c-green" style="margin-left:3px;">${sumRec}</strong></span>
-              <span class="sub-pill" style="color:#ffffff;">TOTAL TICKETS MONEY PENDING: <strong class="c-red" style="margin-left:3px;">${sumPend}</strong></span>
-              <span class="sub-pill" style="color:#ffffff;">TOTAL RECEIVED AMOUNT (₹): <strong class="c-green" style="margin-left:3px;font-weight:900;">${fmtINR(sumRecAmt)}</strong></span>
+              <span class="sub-pill">TOTAL TICKET: <strong class="c-purple" style="margin-left:3px;">${sumTotal}</strong></span>
+              <span class="sub-pill">TOTAL TICKETS MONEY RECEIVED: <strong class="c-green" style="margin-left:3px;">${sumRec}</strong></span>
+              <span class="sub-pill">TOTAL TICKETS MONEY PENDING: <strong class="c-red" style="margin-left:3px;">${sumPend}</strong></span>
+              <span class="sub-pill">TOTAL RECEIVED AMOUNT (₹): <strong class="c-green" style="margin-left:3px;font-weight:900;">${fmtINR(sumRecAmt)}</strong></span>
             </div>
             <div><span class="date-range-pill">&#128197; Selected Date Range: ${esc(rangeLabelText())}</span></div>
           </div>
