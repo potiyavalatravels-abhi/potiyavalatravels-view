@@ -357,6 +357,72 @@
 
     /* Print Bar */
     .print-grid { display: grid; grid-template-columns: 170px 170px 1fr 180px; gap: 12px; align-items: end; }
+    .report-sec-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      text-align: left; padding: 9px 13px; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 11px; font-weight: 700;
+    }
+    .report-sec-btn:hover, .report-sec-btn.open {
+      border-color: rgba(251, 191, 36, 0.72);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25);
+    }
+    .report-sec-menu {
+      display: none; position: fixed; z-index: 1500; min-width: 300px; max-width: 380px;
+      background: linear-gradient(180deg, #0d1a33, #081122);
+      border: 1.5px solid rgba(251, 191, 36, 0.65); border-radius: 14px; padding: 8px;
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.68), 0 0 22px rgba(245, 158, 11, 0.16);
+    }
+    body.light-theme .report-sec-menu {
+      background: linear-gradient(180deg, #ffffff, #f8fafc);
+      border-color: rgba(217, 119, 6, 0.65);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
+    }
+    .report-sec-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 10px; border-radius: 10px; cursor: pointer;
+      font-size: 13px; font-weight: 700; color: var(--text);
+      border: 1px solid transparent; transition: all 0.14s ease; margin-bottom: 3px;
+      user-select: none;
+    }
+    .report-sec-item.all-item {
+      border-bottom: 1px solid var(--border); border-radius: 10px 10px 6px 6px;
+      margin-bottom: 6px; padding-bottom: 9px; font-weight: 800;
+    }
+    .report-sec-item:hover {
+      background: rgba(245, 158, 11, 0.08);
+      border-color: rgba(251, 191, 36, 0.32);
+    }
+    .report-sec-item.selected {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.24), rgba(254, 240, 138, 0.14));
+      border-color: rgba(251, 191, 36, 0.85);
+      color: #fef08a;
+      box-shadow: inset 0 0 0 1px rgba(254, 240, 138, 0.25), 0 0 14px rgba(245, 158, 11, 0.22);
+    }
+    body.light-theme .report-sec-item.selected {
+      background: linear-gradient(90deg, rgba(254, 243, 199, 0.95), rgba(253, 230, 138, 0.55));
+      border-color: #d97706;
+      color: #78350f;
+    }
+    .report-sec-left { display: flex; align-items: center; gap: 9px; }
+    .report-sec-box {
+      width: 17px; height: 17px; border-radius: 5px;
+      border: 1.5px solid rgba(148, 163, 184, 0.55);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 900; color: transparent; background: rgba(15, 23, 42, 0.5);
+      flex: 0 0 auto;
+    }
+    .report-sec-item.selected .report-sec-box {
+      background: linear-gradient(135deg, #fde047, #d97706);
+      border-color: #fef08a; color: #08101c;
+    }
+    .report-sec-tag {
+      font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 2px 7px; border-radius: 999px;
+      background: rgba(251, 191, 36, 0.22); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.55);
+      opacity: 0; transition: opacity 0.14s ease;
+    }
+    .report-sec-item.selected .report-sec-tag { opacity: 1; }
+    body.light-theme .report-sec-tag { background: #fef3c7; color: #92400e; border-color: #d97706; }
 
     /* Drawer */
     .drawer-backdrop {
@@ -988,43 +1054,43 @@
         <div class="field">
           <label for="reportSectionSelect">Report Sections (Select 1, 2 or All)</label>
           <div style="position:relative;">
-            <button type="button" id="reportSectionBtn" onclick="toggleReportSectionMenu(event)" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:9px 12px;background:var(--surface-2);border:1px solid var(--border);border-radius:11px;font-weight:700;">
+            <button type="button" id="reportSectionBtn" class="report-sec-btn" onclick="toggleReportSectionMenu(event)">
               <span id="reportSectionSummary">All Data (Full Colour Report)</span>
-              <span style="opacity:0.8;">▾</span>
+              <span style="opacity:0.85;">▾</span>
             </button>
-            <div id="reportSectionMenu" style="display:none;position:fixed;z-index:1500;min-width:290px;max-width:360px;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:12px;padding:8px;box-shadow:0 16px 38px rgba(0,0,0,0.55);">
-              <label style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:800;border-bottom:1px solid var(--border);margin-bottom:4px;">
-                <input type="checkbox" class="report-sec-cb" value="all" onchange="onReportSectionChange(this)" />
-                <span>All Data (Full Colour Report)</span>
-              </label>
-              <label style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;">
-                <input type="checkbox" class="report-sec-cb" value="overview" onchange="onReportSectionChange(this)" />
-                <span>Overview</span>
-              </label>
-              <label style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;">
-                <input type="checkbox" class="report-sec-cb" value="expenses_udhari" onchange="onReportSectionChange(this)" />
-                <span>Expenses</span>
-              </label>
-              <label style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;">
-                <input type="checkbox" class="report-sec-cb" value="udhari_only" onchange="onReportSectionChange(this)" />
-                <span>Udhari (Unpaid Only)</span>
-              </label>
-              <label style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;">
-                <input type="checkbox" class="report-sec-cb" value="pnl_2day" onchange="onReportSectionChange(this)" />
-                <span>Profit / Loss (2-Day)</span>
-              </label>
-              <label style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;">
-                <input type="checkbox" class="report-sec-cb" value="seats_agents" onchange="onReportSectionChange(this)" />
-                <span>Seat &amp; Agent</span>
-              </label>
-              <label style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;">
-                <input type="checkbox" class="report-sec-cb" value="pending_dates" onchange="onReportSectionChange(this)" />
-                <span>Pending Agent (Red)</span>
-              </label>
-              <label style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;">
-                <input type="checkbox" class="report-sec-cb" value="received_dates" onchange="onReportSectionChange(this)" />
-                <span>Received Agent (Green)</span>
-              </label>
+            <div id="reportSectionMenu" class="report-sec-menu" role="listbox" aria-multiselectable="true">
+              <div class="report-sec-item all-item selected" data-value="all" onclick="toggleReportSection(event, this)">
+                <span class="report-sec-left"><span class="report-sec-box">✓</span><span>All Data (Full Colour Report)</span></span>
+                <span class="report-sec-tag">Selected</span>
+              </div>
+              <div class="report-sec-item" data-value="overview" onclick="toggleReportSection(event, this)">
+                <span class="report-sec-left"><span class="report-sec-box">✓</span><span>Overview</span></span>
+                <span class="report-sec-tag">Selected</span>
+              </div>
+              <div class="report-sec-item" data-value="expenses_udhari" onclick="toggleReportSection(event, this)">
+                <span class="report-sec-left"><span class="report-sec-box">✓</span><span>Expenses</span></span>
+                <span class="report-sec-tag">Selected</span>
+              </div>
+              <div class="report-sec-item" data-value="udhari_only" onclick="toggleReportSection(event, this)">
+                <span class="report-sec-left"><span class="report-sec-box">✓</span><span>Udhari (Unpaid Only)</span></span>
+                <span class="report-sec-tag">Selected</span>
+              </div>
+              <div class="report-sec-item" data-value="pnl_2day" onclick="toggleReportSection(event, this)">
+                <span class="report-sec-left"><span class="report-sec-box">✓</span><span>Profit / Loss (2-Day)</span></span>
+                <span class="report-sec-tag">Selected</span>
+              </div>
+              <div class="report-sec-item" data-value="seats_agents" onclick="toggleReportSection(event, this)">
+                <span class="report-sec-left"><span class="report-sec-box">✓</span><span>Seat &amp; Agent</span></span>
+                <span class="report-sec-tag">Selected</span>
+              </div>
+              <div class="report-sec-item" data-value="pending_dates" onclick="toggleReportSection(event, this)">
+                <span class="report-sec-left"><span class="report-sec-box">✓</span><span>Pending Agent (Red)</span></span>
+                <span class="report-sec-tag">Selected</span>
+              </div>
+              <div class="report-sec-item" data-value="received_dates" onclick="toggleReportSection(event, this)">
+                <span class="report-sec-left"><span class="report-sec-box">✓</span><span>Received Agent (Green)</span></span>
+                <span class="report-sec-tag">Selected</span>
+              </div>
             </div>
           </div>
         </div>
@@ -1646,19 +1712,24 @@ renderAll();
       const btn = document.getElementById('reportSectionBtn');
       if (!menu || !btn) return;
       const isOpen = menu.style.display === 'block';
-      if (isOpen) { menu.style.display = 'none'; return; }
+      if (isOpen) {
+        menu.style.display = 'none';
+        btn.classList.remove('open');
+        return;
+      }
       const rect = btn.getBoundingClientRect();
-      const menuH = 315;
+      const menuH = 345;
       const top = Math.max(8, rect.top - menuH - 6);
-      const left = Math.min(window.innerWidth - 310, Math.max(8, rect.left));
+      const left = Math.min(window.innerWidth - 320, Math.max(8, rect.left));
       menu.style.top = top + 'px';
       menu.style.left = left + 'px';
-      menu.style.width = Math.max(280, rect.width) + 'px';
+      menu.style.width = Math.max(300, rect.width) + 'px';
       menu.style.display = 'block';
+      btn.classList.add('open');
     }
     function getSelectedReportSections() {
-      const cbs = Array.from(document.querySelectorAll('.report-sec-cb:checked'));
-      const vals = cbs.map(cb => cb.value);
+      const items = Array.from(document.querySelectorAll('.report-sec-item.selected'));
+      const vals = items.map(el => el.dataset.value);
       return vals.length ? vals : ['all'];
     }
     function updateReportSectionSummary() {
@@ -1673,16 +1744,27 @@ renderAll();
         sumEl.textContent = vals.map(v => REPORT_SECTION_LABELS[v] || v).join(' + ');
       }
     }
-    function onReportSectionChange(changedCb) {
-      const allCb = document.querySelector('.report-sec-cb[value="all"]');
-      const itemCbs = Array.from(document.querySelectorAll('.report-sec-cb:not([value="all"])'));
-      if (changedCb.value === 'all' && changedCb.checked) {
-        itemCbs.forEach(cb => { cb.checked = false; });
-      } else if (changedCb.value !== 'all' && changedCb.checked && allCb) {
-        allCb.checked = false;
+    function toggleReportSection(ev, itemEl) {
+      if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+      if (!itemEl) return;
+      const val = itemEl.dataset.value;
+      const allEl = document.querySelector('.report-sec-item[data-value="all"]');
+      const itemEls = Array.from(document.querySelectorAll('.report-sec-item:not([data-value="all"])'));
+
+      if (val === 'all') {
+        if (itemEl.classList.contains('selected')) {
+          itemEl.classList.remove('selected');
+        } else {
+          itemEls.forEach(el => el.classList.remove('selected'));
+          itemEl.classList.add('selected');
+        }
+      } else {
+        if (allEl) allEl.classList.remove('selected');
+        itemEl.classList.toggle('selected');
       }
-      if (!document.querySelector('.report-sec-cb:checked') && allCb) {
-        allCb.checked = true;
+
+      if (!document.querySelector('.report-sec-item.selected') && allEl) {
+        allEl.classList.add('selected');
       }
       updateReportSectionSummary();
     }
@@ -1692,11 +1774,12 @@ renderAll();
       if (!menu || menu.style.display !== 'block') return;
       if (!menu.contains(e.target) && (!btn || !btn.contains(e.target))) {
         menu.style.display = 'none';
+        if (btn) btn.classList.remove('open');
       }
     });
     (function initReportSectionPicker() {
-      const allCb = document.querySelector('.report-sec-cb[value="all"]');
-      if (allCb) allCb.checked = true;
+      const allEl = document.querySelector('.report-sec-item[data-value="all"]');
+      if (allEl) allEl.classList.add('selected');
       updateReportSectionSummary();
     })();
 
