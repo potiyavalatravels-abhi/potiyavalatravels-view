@@ -1666,14 +1666,16 @@ syncDateOverlays();
         let noteHtml = '';
 
         if (mode === 'all') {
-          noteHtml = `${rows.length} date-wise booking${rows.length>1?'s':''} (Date, Route, Seats, Amount &amp; Status)`;
-          theadHtml = `<thead><tr><th>Date</th><th>Route (From → To)</th><th class="num">Seats</th><th class="num">Amount</th><th>Status</th><th>Remark</th></tr></thead>`;
+          noteHtml = `${rows.length} date-wise booking${rows.length>1?'s':''} (Date, Route, Seats, Amount, Status, Payment Date &amp; Payment Mode)`;
+          theadHtml = `<thead><tr><th>Date</th><th>Route (From → To)</th><th class="num">Seats</th><th class="num">Amount</th><th>Status</th><th>Payment Date</th><th>Payment Mode</th><th>Remark</th></tr></thead>`;
           rowsHtml = rows.map(t => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}">
             <td>${esc(fmtDMY(t.date))}</td>
             <td><span class="badge ${dirBadgeCls(t.direction)}">${esc(t.direction || '-')}</span></td>
             <td class="num"><strong>${t.seats}</strong></td>
             <td class="num ${t.status==='DONE'?'c-green':'c-red'}"><strong>${fmtINR(t.amount || 0)}</strong></td>
             <td><span class="badge ${t.status==='DONE'?'badge-done':'badge-pending'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</span></td>
+            <td>${t.status==='DONE' && t.payment_date && t.payment_date !== '-' ? `<strong class="c-sky">${esc(fmtDMY(t.payment_date))}</strong>` : '-'}</td>
+            <td>${t.status==='DONE' ? `<span class="badge badge-sky">${esc(t.payment_type || 'Cash')}</span>` : '-'}</td>
             <td>${esc(t.remark || '-')}</td>
           </tr>`).join('');
         } else if (mode === 'received') {
@@ -1998,8 +2000,8 @@ syncDateOverlays();
         f.pnl.map((r, idx) => { const n = r.earn - r.exp; const colors = ['#0284c7','#7c3aed','#b45309','#059669','#be185d','#4338ca','#0f766e','#c2410c']; const c = colors[idx % colors.length]; return `<tr><td style="color:${c};font-weight:900;border-left:4px solid ${c};">&#9733; TRIP ${idx+1}</td><td>${esc(fmtDMY(r.d1))} TO ${esc(fmtDMY(r.d2))}</td><td>${esc(r.route)}</td><td class="p-done">${fmtINR(r.earn)}</td><td class="p-pend">${fmtINR(r.exp)}</td><td class="${n>=0?'p-done':'p-pend'}">${fmtINR(n)}</td><td class="${n>=0?'p-done':'p-pend'}">${n>=0?'PROFIT':'LOSS'}</td></tr>`; }).join('') + `</tbody></table></div>`;
       const seatBox = `<div class="p-box"><div class="p-title">All Seats &amp; Agents (Full Booking Details)</div>` +
         `<div class="p-sec-banner b"><div class="lbl">TOTAL SEATS</div><div class="val">${doneSeats + pendSeats}</div><div class="sub-pills"><span class="sub-pill rec">Received: ${doneSeats}</span><span class="sub-pill pend">Pending: ${pendSeats}</span></div><div><span class="dr-pill">Selected Date Range: ${esc(drText)}</span></div></div>` +
-        `<table class="p-table"><thead><tr><th>Date</th><th>Trip</th><th>Agent</th><th>Boarding → Dropping</th><th>Seat Numbers</th><th>Single / Sharing</th><th>Seats</th><th>Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
-        f.tickets.map(t => `<tr><td>${esc(fmtDMY(t.date))}</td><td>${esc(t.direction || '-')}</td><td>${esc(t.agent)}</td><td>${esc(parseBoardingDropping(t))}</td><td>${esc(t.seat_numbers)}</td><td>${esc(parseSingleSharing(t))}</td><td class="p-tot">${t.seats}</td><td class="${t.status==='DONE'?'p-rec':'p-pend-amt'}">${fmtINR(t.amount || 0)}</td><td class="${t.status==='DONE'?'p-done':'p-pend'}">${t.status==='DONE'?'RECEIVED':t.status==='BLOCKED'?'BLOCKED':'PENDING'}</td><td>${esc(t.remark || '-')}</td></tr>`).join('') + `</tbody></table></div>`;
+        `<table class="p-table"><thead><tr><th>Date</th><th>Trip</th><th>Agent</th><th>Boarding → Dropping</th><th>Seat Numbers</th><th>Single / Sharing</th><th>Seats</th><th>Amount</th><th>Status</th><th>Payment Date</th><th>Payment Mode</th><th>Remark</th></tr></thead><tbody>` +
+        f.tickets.map(t => `<tr><td>${esc(fmtDMY(t.date))}</td><td>${esc(t.direction || '-')}</td><td>${esc(t.agent)}</td><td>${esc(parseBoardingDropping(t))}</td><td>${esc(t.seat_numbers)}</td><td>${esc(parseSingleSharing(t))}</td><td class="p-tot">${t.seats}</td><td class="${t.status==='DONE'?'p-rec':'p-pend-amt'}">${fmtINR(t.amount || 0)}</td><td class="${t.status==='DONE'?'p-done':'p-pend'}">${t.status==='DONE'?'RECEIVED':t.status==='BLOCKED'?'BLOCKED':'PENDING'}</td><td>${t.status==='DONE' && t.payment_date && t.payment_date !== '-' ? esc(fmtDMY(t.payment_date)) : '-'}</td><td>${t.status==='DONE' ? esc(t.payment_type || 'Cash') : '-'}</td><td>${esc(t.remark || '-')}</td></tr>`).join('') + `</tbody></table></div>`;
       const pendTickets = f.tickets.filter(t=>t.status==='PENDING');
       const pendAmt = pendTickets.reduce((s,t)=>s+Number(t.amount||0),0);
       const pendBox = `<div class="p-box"><div class="p-title r">Pending Agents (Unpaid Details for Follow-up)</div>` +
