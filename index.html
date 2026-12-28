@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <title>Potiyavala Travels — Owner Dashboard (v39)</title>
+  <title>Potiyavala Travels — Owner Dashboard (v40)</title>
   <style>
     :root {
       --bg: #060c18;
@@ -1261,11 +1261,35 @@
       padding-right: 10px;
       font-size: 13px;
     }
-    body.android-layout .date-picker-wrap input[type="date"] {
+    body.android-layout .date-picker-wrap input[type="date"],
+    body.android-layout .date-picker-wrap input[type="date"]::-webkit-datetime-edit,
+    body.android-layout .date-picker-wrap input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+    body.android-layout .date-picker-wrap input[type="date"]::-webkit-datetime-edit-text,
+    body.android-layout .date-picker-wrap input[type="date"]::-webkit-datetime-edit-month-field,
+    body.android-layout .date-picker-wrap input[type="date"]::-webkit-datetime-edit-day-field,
+    body.android-layout .date-picker-wrap input[type="date"]::-webkit-datetime-edit-year-field {
       color: transparent !important;
       -webkit-text-fill-color: transparent !important;
       caret-color: transparent;
+    }
+    body.android-layout .date-picker-wrap input[type="date"] {
       padding-right: 38px;
+    }
+    @media (max-width: 880px) {
+      body:not(.pc-layout) .date-picker-wrap input[type="date"],
+      body:not(.pc-layout) .date-picker-wrap input[type="date"]::-webkit-datetime-edit,
+      body:not(.pc-layout) .date-picker-wrap input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+      body:not(.pc-layout) .date-picker-wrap input[type="date"]::-webkit-datetime-edit-text,
+      body:not(.pc-layout) .date-picker-wrap input[type="date"]::-webkit-datetime-edit-month-field,
+      body:not(.pc-layout) .date-picker-wrap input[type="date"]::-webkit-datetime-edit-day-field,
+      body:not(.pc-layout) .date-picker-wrap input[type="date"]::-webkit-datetime-edit-year-field {
+        color: transparent !important;
+        -webkit-text-fill-color: transparent !important;
+        caret-color: transparent;
+      }
+      body:not(.pc-layout) .date-picker-wrap input[type="date"] {
+        padding-right: 38px;
+      }
     }
     .date-display-overlay {
       display: none;
@@ -1674,7 +1698,7 @@
       <div class="header-actions">
         <div class="meta-stack">
           <span class="status-chip" id="uiUpdated">Excel Updated: 28-Dec-2026 09:54 PM IST</span>
-          <span class="patch-note-chip" id="uiPatchNote">Index v39 Patched: 28-12-2026 · 11:38 PM IST</span>
+          <span class="patch-note-chip" id="uiPatchNote">Index v40 Patched: 28-12-2026 · 11:48 PM IST</span>
         </div>
         <div class="controls-row">
           <div class="mode-switch" role="group" aria-label="Layout Mode">
@@ -1999,7 +2023,7 @@
       const uChip = document.getElementById('uiUpdated');
       const pChip = document.getElementById('uiPatchNote');
       if (uChip) uChip.textContent = (isHi ? 'एक्सेल अपडेट: ' : 'Excel Updated: ') + (DATA.last_updated || '28-Dec-2026 09:24 PM IST');
-      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v39 पैच: ' : 'Index v39 Patched: ') + '28-12-2026 · 11:38 PM IST';
+      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v40 पैच: ' : 'Index v40 Patched: ') + '28-12-2026 · 11:48 PM IST';
       const labels = isHi
         ? { overview: 'ओवरव्यू', income: 'आय', expenses: 'खर्च', udhari: 'उधारी', pnl: 'लाभ / हानि', seats: 'सीट व एजेंट', pending: 'पेंडिंग एजेंट', received: 'प्राप्त एजेंट' }
         : { overview: 'Overview', income: 'Income', expenses: 'Expenses', udhari: 'Udhari', pnl: 'Profit / Loss', seats: 'Seat & Agent', pending: 'Pending Agent', received: 'Received Agent' };
