@@ -2787,16 +2787,30 @@
     }
     @media (max-width: 520px) {
       .seat-pop-item-top {
-        gap: 6px;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 6px !important;
+      }
+      .seat-pop-top-left {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
       }
       .seat-pop-top-right {
-        width: 100%;
-        justify-content: space-between;
+        width: auto !important;
+        flex-shrink: 0 !important;
+        justify-content: flex-end !important;
+        gap: 4px !important;
         margin-left: 0;
       }
-      .seat-pop-sd-pill {
-        font-size: 10.5px;
-        padding: 3.5px 9px;
+      .seat-pop-sd-pill,
+      .seat-pop-top-right .badge {
+        font-size: 10px !important;
+        padding: 3px 7px !important;
       }
       .seat-pop-pay-amt {
         font-size: 12px;
@@ -4119,7 +4133,7 @@
           const recDateInline = isDone ? `<span class="seat-pop-rec-date" title="Payment Received Date">Rec Date: <strong>${esc(recDateStr)}</strong></span>` : '';
           const sCnt = Number(t.single_seats || 0);
           const dCnt = Number(t.sharing_seats || 0);
-          const sdText = `(S:"${sCnt}"/D:"${dCnt}")`;
+          const sdText = `(S:${sCnt}/D:${dCnt})`;
           const sdBadge = `<span class="seat-pop-sd-pill ${isDone ? '' : 'pend'}" title="Single &amp; Sharing Seats">${esc(sdText)}</span>`;
           const payTypeBadge = (isDone && t.payment_type) ? `<span class="badge badge-sky seat-pop-pay-mode">${esc(t.payment_type)}</span>` : '';
           const payAmtHtml = (isDone && Number(t.amount || 0) > 0) ? `<strong class="c-green seat-pop-pay-amt">${fmtINR(t.amount)}</strong>` : '';
