@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <title>Potiyavala Travels — Owner Dashboard (v18)</title>
+  <title>Potiyavala Travels — Owner Dashboard (v16)</title>
   <style>
     :root {
       --bg: #060c18;
@@ -3220,105 +3220,6 @@
       color: #0369a1;
     }
 
-
-    /* Index v18: Clean single unified seat box (S + D + Route inside one box, no duplicate Seats line) */
-    .seat-pop-unified-box {
-      margin-top: 7px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: linear-gradient(180deg, rgba(15, 29, 56, 0.9), rgba(10, 20, 41, 0.95));
-      border: 1px solid rgba(56, 189, 248, 0.36);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    body.light-theme .seat-pop-unified-box {
-      background: #f8fafc;
-      border-color: rgba(2, 132, 199, 0.32);
-    }
-    .seat-pop-sd-line {
-      font-size: 12px;
-      line-height: 1.45;
-      color: #f8fafc;
-      word-break: break-word;
-    }
-    body.light-theme .seat-pop-sd-line {
-      color: #0f172a;
-    }
-    .seat-pop-sd-lbl {
-      font-weight: 900;
-      color: #f59e0b;
-      margin-right: 4px;
-    }
-    body.light-theme .seat-pop-sd-lbl {
-      color: #b45309;
-    }
-    .seat-pop-sd-vals {
-      font-weight: 800;
-      color: #f8fafc;
-    }
-    body.light-theme .seat-pop-sd-vals {
-      color: #0f172a;
-    }
-    .seat-pop-route-pill {
-      display: inline-flex;
-      align-items: center;
-      align-self: flex-start;
-      margin-top: 2px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #fde68a;
-    }
-    body.light-theme .seat-pop-route-pill {
-      background: #e0f2fe;
-      border-color: #0284c7;
-      color: #0369a1;
-    }
-    /* Index v17: Separate S(x) and D(y) seat rows matching reference format */
-    .seat-pop-sd-rows {
-      margin-top: 7px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .seat-pop-sd-row {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      padding: 4px 9px;
-      border-radius: 9px;
-      background: rgba(15, 23, 42, 0.45);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      font-size: 11.5px;
-      line-height: 1.35;
-      word-break: break-word;
-    }
-    body.light-theme .seat-pop-sd-row {
-      background: #f8fafc;
-      border-color: rgba(15, 23, 42, 0.14);
-    }
-    .seat-pop-sd-lbl {
-      font-weight: 900;
-      color: #fde68a;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    body.light-theme .seat-pop-sd-lbl {
-      color: #92400e;
-    }
-    .seat-pop-sd-vals {
-      font-weight: 700;
-      color: #f8fafc;
-    }
-    body.light-theme .seat-pop-sd-vals {
-      color: #0f172a;
-    }
-
   </style>
 </head>
 <body class="locked">
@@ -3336,7 +3237,7 @@
       <div class="header-actions">
         <div class="meta-stack">
           <span class="status-chip" id="uiUpdated">Excel Updated: 30-Dec-2026 12:16 AM IST</span>
-          <span class="patch-note-chip" id="uiPatchNote">Index v18 Patched: 30-12-2026 · 04.45 PM IST</span>
+          <span class="patch-note-chip" id="uiPatchNote">Index v16 Patched: 30-12-2026 · 04.10 PM IST</span>
           <span style="font-size:8.5px;color:var(--muted);opacity:0.85;letter-spacing:0.01em;margin-top:-2px;">Filter Updated</span>
         </div>
         <div class="controls-row">
@@ -3678,7 +3579,7 @@
       const uChip = document.getElementById('uiUpdated');
       const pChip = document.getElementById('uiPatchNote');
       if (uChip) uChip.textContent = (isHi ? 'एक्सेल अपडेट: ' : 'Excel Updated: ') + (DATA.last_updated || '28-Dec-2026 09:24 PM IST');
-      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v17 पैच: ' : 'Index v14 Patched: ') + '30-12-2026 · 04.25 PM IST';
+      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v16 पैच: ' : 'Index v14 Patched: ') + '30-12-2026 · 04.10 PM IST';
       const labels = isHi
         ? { overview: 'ओवरव्यू', income: 'आय', expenses: 'खर्च', udhari: 'उधारी', pnl: 'लाभ / हानि', seats: 'सीट व एजेंट', pending: 'पेंडिंग एजेंट', received: 'प्राप्त एजेंट' }
         : { overview: 'Overview', income: 'Income', expenses: 'Expenses', udhari: 'Udhari', pnl: 'Profit / Loss', seats: 'Seat & Agent', pending: 'Pending Agent', received: 'Received Agent' };
@@ -4522,48 +4423,18 @@
             routeGroupsMap.set(key, cur);
           });
           const routeGroups = Array.from(routeGroupsMap.values());
-          const splitSeats = splitSingleSharingSeats(rawSeats, sCnt, dCnt);
-          const sDispCount = splitSeats.single.length || sCnt;
-          const dDispCount = splitSeats.sharing.length || dCnt;
-          const unifiedLines = [];
-          if (splitSeats.single.length > 0 || sCnt > 0) {
-            const sText = splitSeats.single.length ? splitSeats.single.join(', ') : '-';
-            unifiedLines.push(`<div class="seat-pop-sd-line"><span class="seat-pop-sd-lbl">S(${sDispCount}):</span> <span class="seat-pop-sd-vals">${esc(sText)}</span></div>`);
-          }
-          if (splitSeats.sharing.length > 0 || dCnt > 0) {
-            const dText = splitSeats.sharing.length ? splitSeats.sharing.join(', ') : '-';
-            unifiedLines.push(`<div class="seat-pop-sd-line"><span class="seat-pop-sd-lbl">D(${dDispCount}):</span> <span class="seat-pop-sd-vals">${esc(dText)}</span></div>`);
-          }
-          if (!unifiedLines.length && rawSeats && rawSeats !== '-') {
-            unifiedLines.push(`<div class="seat-pop-sd-line"><span class="seat-pop-sd-vals">${esc(rawSeats)}</span></div>`);
-          }
-          const routeLines = routeGroups.map(g =>
-            `<div class="seat-pop-route-pill">(${esc(g.route)})</div>`
-          ).join('');
-          const sdRowsHtml = '';
-          const seatsHeaderHtml = '';
-          const stationWiseHtml = (unifiedLines.length || routeLines)
-            ? `<div class="seat-pop-unified-box">${unifiedLines.join('')}${routeLines}</div>`
+          const stationWiseHtml = !isDone
+            ? `<div class="seat-pop-route-groups">${routeGroups.map(g => {
+                const seatsJoined = g.seats.join(', ') || '-';
+                return `<div class="seat-pop-route-group">
+                  <div class="seat-pop-route-seats">Seats: <strong>${esc(seatsJoined)}</strong>${g.cnt ? ` <span style="opacity:0.8;font-size:10.5px;">(${g.cnt})</span>` : ''}</div>
+                  <div class="seat-pop-route-label">(${esc(g.route)})</div>
+                </div>`;
+              }).join('')}</div>`
             : '';
-
-    function splitSingleSharingSeats(seatNumbersStr, singleCount, sharingCount) {
-      const raw = String(seatNumbersStr || '').trim();
-      if (!raw || /LOCAL\s*\(No Seat No\.\)/i.test(raw)) {
-        return { single: [], sharing: [] };
-      }
-      const tokens = raw.split(/[,;/]+/).map(s => s.trim()).filter(Boolean);
-      const single = [];
-      const sharing = [];
-      tokens.forEach(tok => {
-        if (/[A-Za-z]$/.test(tok) && /\d[A-Za-z]$/.test(tok)) {
-          sharing.push(tok);
-        } else {
-          single.push(tok);
-        }
-      });
-      return { single, sharing };
-    }
-
+          const seatsHeaderHtml = isDone
+            ? `<div class="seat-pop-seats-bold" style="margin-top:4px;">Seats: <strong>${esc(rawSeats)}</strong></div>`
+            : '';
           return `<div class="seat-pop-item">
             <div class="seat-pop-item-top">
               <span class="seat-pop-top-left seat-pop-date">&#128197; <strong>${esc(fmtDMY(t.date))}</strong>${agLabel}</span>
@@ -4572,7 +4443,6 @@
             <div class="seat-pop-divider"></div>
             ${payMetaBlock}
             ${seatsHeaderHtml}
-            ${sdRowsHtml}
             ${stationWiseHtml}
             ${(() => {
               const rawRemark = String(t.remark || '').trim();
@@ -4623,7 +4493,7 @@
             <span class="p-banner-title">Potiyavala Travels — Financial Report</span>
           </div>
           <div class="p-banner-meta-right">
-            <div>Build: <strong style="color:#fde68a;">v18</strong> · Excel: <strong style="color:#fde68a;">${esc(DATA.excel_version || 'v83_30.12.2026.12.00AM')}</strong></div>
+            <div>Build: <strong style="color:#fde68a;">v16</strong> · Excel: <strong style="color:#fde68a;">${esc(DATA.excel_version || 'v83_30.12.2026.12.00AM')}</strong></div>
             <div>Printed: <strong>${esc(printDateStr)}</strong></div>
           </div>
         </div>
