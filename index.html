@@ -3577,7 +3577,7 @@
           <label>Selective Agents for PDF Print (Optional — Default: All Agents)</label>
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
             <div class="ov-dd-wrap">
-              <button type="button" id="printAgentBtn" class="ov-dd-btn" onclick="togglePrintAgentMenu(event)">&#128100; <span id="printAgentSummary">All Agents (Selected)</span> ▾</button>
+              <button type="button" id="printAgentBtn" class="ov-dd-btn" onclick="togglePrintAgentMenu(event)">&#128100; <span id="printAgentSummary">All Agents (Selected)</span> <span id="printAgentCaret">▴</span></button>
               <div class="ov-dd-menu" id="printAgentMenu">
                 <label class="ov-dd-all"><input type="checkbox" id="printAgentAllCb" checked onchange="togglePrintAgentAll(this.checked)" /><span>Select All Agents</span></label>
                 <div class="ov-dd-list" id="printAgentList"></div>
@@ -4201,6 +4201,8 @@
     document.addEventListener('click', function(e) {
       if (!e.target.closest('.ov-dd-wrap')) {
         document.querySelectorAll('.ov-dd-menu.open').forEach(m => { m.classList.remove('open'); m.style.display = 'none'; });
+        const cEl = document.getElementById('printAgentCaret');
+        if (cEl) cEl.textContent = '▴';
       }
     });
 
@@ -4717,6 +4719,8 @@
       if (wasOpen) {
         menu.classList.remove('open');
         menu.style.display = 'none';
+        const cEl = document.getElementById('printAgentCaret');
+        if (cEl) cEl.textContent = '▴';
         return;
       }
       menu.style.position = 'fixed';
@@ -4743,6 +4747,8 @@
       menu.style.top = Math.max(8, top) + 'px';
       menu.style.maxHeight = maxH + 'px';
       menu.style.visibility = 'visible';
+      const cEl = document.getElementById('printAgentCaret');
+      if (cEl) cEl.textContent = '▾';
     }
     function togglePrintAgentAll(checked) {
       document.querySelectorAll('.print-agent-cb').forEach(cb => { cb.checked = checked; });
@@ -4759,6 +4765,8 @@
       renderPrintAgentMenu();
       const menu = document.getElementById('printAgentMenu');
       if (menu) { menu.classList.remove('open'); menu.style.display = 'none'; }
+      const cEl = document.getElementById('printAgentCaret');
+      if (cEl) cEl.textContent = '▴';
     }
     function selectOnlyPendingAgentsForPrint() {
       const pendSet = new Set(
