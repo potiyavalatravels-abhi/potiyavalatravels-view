@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <title>Potiyavala Travels — Owner Dashboard (v23)</title>
+  <title>Potiyavala Travels — Owner Dashboard (v24)</title>
   <style>
     :root {
       --bg: #060c18;
@@ -3570,6 +3570,106 @@
       .mark-row-pay-grid { grid-template-columns: 1fr; }
     }
 
+  
+    /* === Index v24: Marked Tab Full Hisab Kitab Editable Table & Modal === */
+    .marked-table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(12, 22, 43, 0.72);
+    }
+    body.light-theme .marked-table-wrap {
+      background: #ffffff;
+      border-color: #cbd5e1;
+    }
+    .marked-hk-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+    .marked-hk-tbl th, .marked-hk-tbl td {
+      padding: 8px 9px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid rgba(148, 163, 184, 0.12);
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .marked-hk-tbl th {
+      background: #12213d;
+      color: #fde68a;
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+    body.light-theme .marked-hk-tbl th {
+      background: #f1f5f9;
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
+    .marked-hk-tbl tr:hover td {
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .marked-hk-tbl tr.mk-selected td {
+      background: rgba(245, 158, 11, 0.15) !important;
+    }
+    .mk-cb {
+      width: 16px;
+      height: 16px;
+      accent-color: #f59e0b;
+      cursor: pointer;
+    }
+    .mk-edit-btn {
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #7dd3fc;
+      cursor: pointer;
+    }
+    .mk-edit-btn:hover {
+      background: rgba(56, 189, 248, 0.28);
+    }
+    body.light-theme .mk-edit-btn {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #0369a1;
+    }
+    .mk-modal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+    .mk-modal-grid .full {
+      grid-column: 1 / -1;
+    }
+    .mk-modal-grid label {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .mk-modal-grid input, .mk-modal-grid select, .mk-modal-grid textarea {
+      width: 100%;
+      padding: 7px 9px;
+      font-size: 12px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      box-sizing: border-box;
+    }
+    @media (max-width: 560px) {
+      .mk-modal-grid { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 <body class="locked">
@@ -3587,7 +3687,7 @@
       <div class="header-actions">
         <div class="meta-stack">
           <span class="status-chip" id="uiUpdated">Excel Updated: 30-Dec-2026 12:16 AM IST</span>
-          <span class="patch-note-chip" id="uiPatchNote">Index v23 Marked + Excel Export: 30-12-2026 · 07.05 PM IST</span>
+          <span class="patch-note-chip" id="uiPatchNote">Index v24 Marked Editor + Excel: 30-12-2026 · 07.05 PM IST</span>
           <span style="font-size:8.5px;color:var(--muted);opacity:0.85;letter-spacing:0.01em;margin-top:-2px;">Filter Updated</span>
         </div>
         <div class="controls-row">
@@ -3762,7 +3862,7 @@
           </div>
         </div>
         <div class="field">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="primary" style="flex:1;min-width:110px;" onclick="buildPrintReport(); window.print();">Print PDF</button><button type="button" class="btn-excel-export" style="flex:1;min-width:115px;" onclick="exportHisabExcel()">Export Excel</button></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="primary" style="flex:1;min-width:110px;" onclick="buildPrintReport(); window.print();">Print PDF</button></div>
         </div>
       </div>
     </section>
@@ -3826,7 +3926,7 @@
   <div id="printSheet" class="print-sheet"></div>
 
   <script>
-    const DATA = {"last_updated": "30-Dec-2026 12:16 AM IST", "range_from": "2026-12-16", "range_to": "2026-12-29", "excel_version": "v83_30.12.2026.12.00AM", "patch_updated": "30-12-2026 · 02.00 PM IST", "build_version": "v23", "earnings_details": [{"date": "2026-12-16", "direction": "N → V", "income": 7550.0, "note": "Seat collections"}, {"date": "2026-12-17", "direction": "V → N", "income": 3550.0, "note": "Seat collections"}, {"date": "2026-12-18", "direction": "N → V", "income": 8150.0, "note": "Seat collections"}, {"date": "2026-12-19", "direction": "V → N", "income": 20250.0, "note": "Seat collections"}, {"date": "2026-12-20", "direction": "N → V", "income": 26900.0, "note": "Seat collections"}, {"date": "2026-12-21", "direction": "V → N", "income": 7100.0, "note": "Seat collections"}, {"date": "2026-12-22", "direction": "N → V", "income": 28960.0, "note": "Seat collections"}, {"date": "2026-12-23", "direction": "V → N", "income": 3500.0, "note": "Seat collections"}, {"date": "2026-12-24", "direction": "N → V", "income": 13400.0, "note": "Seat collections"}, {"date": "2026-12-25", "direction": "V → N", "income": 6900.0, "note": "Seat collections"}, {"date": "2026-12-26", "direction": "N → V", "income": 3150.0, "note": "Seat collections"}, {"date": "2026-12-27", "direction": "V → N", "income": 18700.0, "note": "Seat collections"}], "expenses_all": [{"date": "2026-12-16", "direction": "N→ V | V→ N", "category": "Fuel", "vendor": "Diesel 200 ltr", "amount": 20598.0, "paid": "Yes", "remark": "", "return_date": "2026-12-17"}, {"date": "2026-12-16", "direction": "N→ V | V→ N", "category": "Fuel", "vendor": "Diesel 115 ltr", "amount": 11843.85, "paid": "Yes", "remark": "", "return_date": "2026-12-17"}, {"date": "2026-12-16", "direction": "N→ V | V→ N", "category": "Driver", "vendor": "-", "amount": 5000.0, "paid": "Yes", "remark": "", "return_date": "2026-12-17"}, {"date": "2026-12-16", "direction": "N→ V | V→ N", "category": "Other", "vendor": "-", "amount": 2880.0, "paid": "Yes", "remark": "", "return_date": "2026-12-17"}, {"date": "2026-12-18", "direction": "N→ V | V→ N", "category": "Fuel", "vendor": "-", "amount": 29867.1, "paid": "No", "remark": "AMBEY FUEL ME UDHARI HAI 18dec 290LTR", "return_date": "2026-12-19"}, {"date": "2026-12-18", "direction": "N→ V | V→ N", "category": "Driver", "vendor": "-", "amount": 5000.0, "paid": "Yes", "remark": "", "return_date": "2026-12-19"}, {"date": "2026-12-18", "direction": "N→ V | V→ N", "category": "Parking", "vendor": "-", "amount": 200.0, "paid": "Yes", "remark": "", "return_date": "2026-12-19"}, {"date": "2026-12-18", "direction": "N→ V | V→ N", "category": "UK Union old", "vendor": "-", "amount": 130.0, "paid": "Yes", "remark": "", "return_date": "2026-12-19"}, {"date": "2026-12-20", "direction": "N→ V | V→ N", "category": "Fuel", "vendor": "-", "amount": 31411.95, "paid": "No", "remark": "AMBEY FUEL ME UDHARI HAI 20 dec 305LTR", "return_date": "2026-12-21"}, {"date": "2026-12-20", "direction": "N→ V | V→ N", "category": "Other", "vendor": "-", "amount": 780.0, "paid": "Yes", "remark": "", "return_date": "2026-12-21"}, {"date": "2026-12-20", "direction": "N→ V | V→ N", "category": "UK Union old", "vendor": "-", "amount": 130.0, "paid": "Yes", "remark": "", "return_date": "2026-12-21"}, {"date": "2026-12-20", "direction": "N→ V | V→ N", "category": "Driver", "vendor": "-", "amount": 5000.0, "paid": "Yes", "remark": "", "return_date": "2026-12-21"}, {"date": "2026-12-22", "direction": "N→ V | V→ N", "category": "Fuel", "vendor": "-", "amount": 28631.22, "paid": "No", "remark": "AMBEY FUEL ME UDHARI HAI 22 dec 278LTR", "return_date": "2026-12-23"}, {"date": "2026-12-22", "direction": "N→ V | V→ N", "category": "Driver", "vendor": "-", "amount": 5000.0, "paid": "Yes", "remark": "", "return_date": "2026-12-23"}, {"date": "2026-12-22", "direction": "N→ V | V→ N", "category": "Other", "vendor": "-", "amount": 500.0, "paid": "Yes", "remark": "", "return_date": "2026-12-23"}, {"date": "2026-12-24", "direction": "N→ V | V→ N", "category": "Fuel", "vendor": "Diesel 200 ltr 20598 + Diesel 75 ltr 7724.25", "amount": 28322.25, "paid": "No", "remark": "AMBEY FUEL ME UDHARI HAI 24 dec (Diesel 200 ltr 20598 + Diesel 75 ltr 7724.25 )", "return_date": "2026-12-25"}, {"date": "2026-12-24", "direction": "N→ V | V→ N", "category": "Driver", "vendor": "driver+co-driver+conductor", "amount": 5000.0, "paid": "Yes", "remark": "done", "return_date": "2026-12-25"}, {"date": "2026-12-24", "direction": "N→ V | V→ N", "category": "Other", "vendor": "other parking toll", "amount": 500.0, "paid": "Yes", "remark": "done", "return_date": "2026-12-25"}, {"date": "2026-12-26", "direction": "N→ V | V→ N", "category": "Fuel", "vendor": "Diesel 200 ltr 20598 + Diesel 60 ltr 6179.40", "amount": 26777.4, "paid": "No", "remark": "AMBEY FUEL ME UDHARI HAI 26 dec", "return_date": "2026-12-27"}, {"date": "2026-12-26", "direction": "N→ V | V→ N", "category": "Urea", "vendor": "teen balti 4500 ka urea", "amount": 4500.0, "paid": "Yes", "remark": "purana1+new2 balti ka ek sath", "return_date": "2026-12-27"}, {"date": "2026-12-26", "direction": "N→ V | V→ N", "category": "Driver", "vendor": "-", "amount": 5000.0, "paid": "Yes", "remark": "done", "return_date": "2026-12-27"}, {"date": "2026-12-26", "direction": "N→ V | V→ N", "category": "Other", "vendor": "-", "amount": 500.0, "paid": "Yes", "remark": "done", "return_date": "2026-12-27"}, {"date": "2026-12-28", "direction": "N→ V | V→ N", "category": "Fuel", "vendor": "udhair ( 200 ltr )28DEC2026", "amount": 20598.0, "paid": "No", "remark": "AMBEY FUEL ME UDHARI HAI 28 dec 200LTR", "return_date": "2026-12-29"}, {"date": "2026-12-28", "direction": "N→ V | V→ N", "category": "Fuel", "vendor": "paid ( 73 ltr) 28DEC2026", "amount": 7518.27, "paid": "Yes", "remark": "73 LTR ka payment iliyas bhaiya kr diye hai", "return_date": "2026-12-29"}, {"date": "2026-12-28", "direction": "N→ V | V→ N", "category": "Driver", "vendor": "-", "amount": 5000.0, "paid": "Yes", "remark": "done", "return_date": "2026-12-29"}, {"date": "2026-12-28", "direction": "N→ V | V→ N", "category": "Other", "vendor": "-", "amount": 500.0, "paid": "Yes", "remark": "done", "return_date": "2026-12-29"}], "pnl_details": [{"d1": "2026-12-16", "d2": "2026-12-17", "route": "N → V / V → N", "earn": 11100.0, "exp": 40321.85, "status": "PENDING"}, {"d1": "2026-12-18", "d2": "2026-12-19", "route": "N → V / V → N", "earn": 28400.0, "exp": 35197.1, "status": "PENDING"}, {"d1": "2026-12-20", "d2": "2026-12-21", "route": "N → V / V → N", "earn": 34000.0, "exp": 37321.95, "status": "PENDING"}, {"d1": "2026-12-22", "d2": "2026-12-23", "route": "N → V / V → N", "earn": 32460.0, "exp": 34131.22, "status": "PENDING"}, {"d1": "2026-12-24", "d2": "2026-12-25", "route": "N → V / V → N", "earn": 20300.0, "exp": 33822.25, "status": "PENDING"}, {"d1": "2026-12-26", "d2": "2026-12-27", "route": "N → V / V → N", "earn": 21850.0, "exp": 36777.4, "status": "PENDING"}, {"d1": "2026-12-28", "d2": "2026-12-29", "route": "N → V / V → N", "earn": 0, "exp": 33616.27, "status": "PENDING"}], "tickets_all": [{"date": "2026-12-16", "direction": "N → V", "boarding": "UMERKOT", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 0, "agent": "BLOCKED SEAT", "seat_numbers": "L4", "seats": 0, "amount": 0.0, "status": "BLOCKED SEAT", "is_local": false, "is_blocked": true, "remark": "BLOCKED: Staff/Driver use (₹0, not counted in seats)", "payment_date": "", "payment_type": "", "note": "L4: BLOCKED BY UMERKOT MAHANTI BABU. NOT PAYEBLE"}, {"date": "2026-12-16", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 0, "agent": "ANUP", "seat_numbers": "U2", "seats": 1, "amount": 1100.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "2026-12-17", "payment_type": "", "note": ""}, {"date": "2026-12-16", "direction": "N → V", "boarding": "UMERKOT", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 8, "agent": "MOHANTI BABU", "seat_numbers": "L3, L1A, L1B, U4A, U4B, U5A, U5B, U6A, U6B", "seats": 9, "amount": 6450.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "2026-12-17", "payment_type": "", "note": ""}, {"date": "2026-12-16", "direction": "N → V", "boarding": "NABARANGPUR", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 0, "agent": "RED BUS", "seat_numbers": "U3", "seats": 1, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-17", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "UMERKOT", "single_seats": 1, "sharing_seats": 2, "agent": "NEELU", "seat_numbers": "L2, L2A, L2B", "seats": 3, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "NEELU REDBUS ALTRNET ADJUSTMENT OF 16.12 BUS6200 (pending hai)", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-17", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "NARAYANPUR", "single_seats": 1, "sharing_seats": 0, "agent": "ILIYAS", "seat_numbers": "L5", "seats": 1, "amount": 1100.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "2026-12-17", "payment_type": "", "note": ""}, {"date": "2026-12-17", "direction": "V → N", "boarding": "JAYAPUR", "dropping": "NARAYANPUR", "single_seats": 1, "sharing_seats": 0, "agent": "SHAHRUKH", "seat_numbers": "L1", "seats": 1, "amount": 850.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "2026-12-17", "payment_type": "", "note": ""}, {"date": "2026-12-17", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "UMERKOT", "single_seats": 0, "sharing_seats": 2, "agent": "MOHANTI BABU", "seat_numbers": "U2A, U2B", "seats": 2, "amount": 1600.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "2026-12-17", "payment_type": "", "note": ""}, {"date": "2026-12-17", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "NABARANGPUR", "single_seats": 1, "sharing_seats": 4, "agent": "RED BUS", "seat_numbers": "L4, L3A, L3B, L4A, L4B", "seats": 5, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-18", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 2, "agent": "NEELU", "seat_numbers": "L4, L1A, L1B", "seats": 3, "amount": 3100.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "2026-12-20", "payment_type": "", "note": ""}, {"date": "2026-12-18", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 0, "agent": "ANUP", "seat_numbers": "U2", "seats": 1, "amount": 1100.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "2026-12-20", "payment_type": "", "note": ""}, {"date": "2026-12-18", "direction": "N → V", "boarding": "KONDAGAON", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 0, "agent": "SOMU", "seat_numbers": "L1", "seats": 1, "amount": 900.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "2026-12-20", "payment_type": "", "note": ""}, {"date": "2026-12-18", "direction": "N → V", "boarding": "UMERKOT", "dropping": "VISAKHAPATNAM", "single_seats": 3, "sharing_seats": 0, "agent": "MOHANTI BABU", "seat_numbers": "L2, L3, L5", "seats": 3, "amount": 2350.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "2026-12-20", "payment_type": "", "note": ""}, {"date": "2026-12-18", "direction": "N → V", "boarding": "UMERKOT", "dropping": "VIJAYNAGRAM", "single_seats": 1, "sharing_seats": 0, "agent": "MOHANTI BABU", "seat_numbers": "U3", "seats": 1, "amount": 700.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "2026-12-20", "payment_type": "", "note": ""}, {"date": "2026-12-19", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "VIZIANAGARAM", "single_seats": 0, "sharing_seats": 0, "agent": "LOCAL", "seat_numbers": "LOCAL (No Seat No.)", "seats": 4, "amount": 1050.0, "status": "DONE", "is_local": true, "is_blocked": false, "remark": "LOCAL | LOCAL: total seats & amount only", "payment_date": "2026-12-22", "payment_type": "", "note": "LOCAL: LOCAL (₹1,050 received in HISAB KITAB)"}, {"date": "2026-12-19", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "JEYPORE", "single_seats": 1, "sharing_seats": 2, "agent": "MOHANTI BABU", "seat_numbers": "U4, L5A, L5B", "seats": 3, "amount": 0.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "mb - 3+3 seat combined payment-19DEC", "payment_date": "2026-12-20", "payment_type": "", "note": ""}, {"date": "2026-12-19", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "UMERKOTE", "single_seats": 1, "sharing_seats": 2, "agent": "MOHANTI BABU", "seat_numbers": "L1, U1A, U1B", "seats": 3, "amount": 3800.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "mb - 3+3 seat combined payment-19DEC", "payment_date": "2026-12-20", "payment_type": "", "note": ""}, {"date": "2026-12-19", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "NARAYANPUR", "single_seats": 1, "sharing_seats": 14, "agent": "ANUP", "seat_numbers": "U2, L1A, L1B, L2A, L2B, L3A, L3B, L4A, L4B, U2A, U2B, U3A, U3B, U4A, U4B", "seats": 15, "amount": 15400.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "Paid (Paid 7:48AM)", "payment_date": "2026-12-22", "payment_type": "", "note": ""}, {"date": "2026-12-19", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "UMERKOTE", "single_seats": 2, "sharing_seats": 0, "agent": "RED BUS", "seat_numbers": "L2, L3", "seats": 2, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "X", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-20", "direction": "N → V", "boarding": "KONDAGAON", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 2, "agent": "SOMU", "seat_numbers": "U6, U6A, U6B", "seats": 3, "amount": 3600.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "3600 charo seat ka sohel oline payment kiya 25 ko rat ko(3+1=4SEAT COMBINED PAYMENT of 20DEC)", "payment_date": "2026-12-25", "payment_type": "", "note": ""}, {"date": "2026-12-20", "direction": "N → V", "boarding": "KONDAGAON", "dropping": "VIZIANAGARAM", "single_seats": 1, "sharing_seats": 0, "agent": "SOMU", "seat_numbers": "L2", "seats": 1, "amount": 0.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "3600 charo seat ka sohel oline payment kiya 25 ko rat ko(3+1=4SEAT COMBINED PAYMENT of 20DEC)", "payment_date": "2026-12-25", "payment_type": "", "note": ""}, {"date": "2026-12-20", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "KONDAGAON", "single_seats": 0, "sharing_seats": 0, "agent": "LOCAL", "seat_numbers": "LOCAL (No Seat No.)", "seats": 1, "amount": 100.0, "status": "DONE", "is_local": true, "is_blocked": false, "remark": "LOCAL - Iliyas saiyyad | LOCAL: total seats & amount only", "payment_date": "2026-12-22", "payment_type": "", "note": "LOCAL: LOCAL - Iliyas saiyyad (₹100 received in HISAB KITAB) | LOCAL: LOCAL (₹700 received in HISAB KITAB) | LOCAL: Mohanti babu ka diya 2 seat adjustment- iliyas LOCAL - Iliyas (₹1,600 received)"}, {"date": "2026-12-20", "direction": "N → V", "boarding": "VISAKHAPATNAM", "dropping": "JEYPORE", "single_seats": 0, "sharing_seats": 0, "agent": "LOCAL", "seat_numbers": "LOCAL (No Seat No.)", "seats": 4, "amount": 700.0, "status": "DONE", "is_local": true, "is_blocked": false, "remark": "LOCAL | LOCAL: total seats & amount only", "payment_date": "2026-12-22", "payment_type": "", "note": "LOCAL: LOCAL - Iliyas saiyyad (₹100 received in HISAB KITAB) | LOCAL: LOCAL (₹700 received in HISAB KITAB) | LOCAL: Mohanti babu ka diya 2 seat adjustment- iliyas LOCAL - Iliyas (₹1,600 received)"}, {"date": "2026-12-20", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "", "single_seats": 0, "sharing_seats": 0, "agent": "LOCAL", "seat_numbers": "LOCAL (No Seat No.)", "seats": 2, "amount": 1600.0, "status": "DONE", "is_local": true, "is_blocked": false, "remark": "Mohanti babu ka diya 2 seat adjustment- iliyas LOCAL - Iliyas | LOCAL: total seats & amount only", "payment_date": "2026-12-22", "payment_type": "", "note": "LOCAL: LOCAL - Iliyas saiyyad (₹100 received in HISAB KITAB) | LOCAL: LOCAL (₹700 received in HISAB KITAB) | LOCAL: Mohanti babu ka diya 2 seat adjustment- iliyas LOCAL - Iliyas (₹1,600 received)"}, {"date": "2026-12-20", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 0, "agent": "ANUP", "seat_numbers": "U1", "seats": 1, "amount": 1050.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "Paid", "payment_date": "2026-12-22", "payment_type": "", "note": ""}, {"date": "2026-12-20", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 3, "sharing_seats": 6, "agent": "ILIYAS", "seat_numbers": "U3, U4, U5, L2A, L2B, U4A, U4B, U5A, U5B", "seats": 9, "amount": 5250.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "Paid", "payment_date": "2026-12-22", "payment_type": "", "note": ""}, {"date": "2026-12-20", "direction": "N → V", "boarding": "UMERKOTE", "dropping": "VISAKHAPATNAM", "single_seats": 5, "sharing_seats": 14, "agent": "MOHANTI BABU", "seat_numbers": "L1, L3, L4, L6, U2, L1A, L1B, L3A, L3B, L4A, L4B, L5A, L5B, L6A, L6B, U2A, U2B, U3A, U3B", "seats": 19, "amount": 14600.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "Paid (Paid 6:09PM)", "payment_date": "2026-12-21", "payment_type": "Online", "note": ""}, {"date": "2026-12-20", "direction": "N → V", "boarding": "NABARANGPUR", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 2, "agent": "RED BUS", "seat_numbers": "L5, U1A, U1B", "seats": 3, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "X", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-21", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "NARAYANPUR", "single_seats": 2, "sharing_seats": 0, "agent": "BLOCKED SEAT", "seat_numbers": "U2, U4", "seats": 0, "amount": 0.0, "status": "BLOCKED SEAT", "is_local": false, "is_blocked": true, "remark": "Blk No: QT10006 | Default Head Office (T) | BLOCKED: Staff/Driver use (₹0, not counted in seats)", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-21", "direction": "V → N", "boarding": "NABARANGPUR", "dropping": "VISAKHAPATNAM", "single_seats": 0, "sharing_seats": 0, "agent": "LOCAL", "seat_numbers": "LOCAL (No Seat No.)", "seats": 1, "amount": 100.0, "status": "DONE", "is_local": true, "is_blocked": false, "remark": "LOCAL - saiyyad | LOCAL: total seats & amount only", "payment_date": "2026-12-22", "payment_type": "", "note": "LOCAL: LOCAL - saiyyad (₹100 received in HISAB KITAB)"}, {"date": "2026-12-21", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "UMERKOTE", "single_seats": 0, "sharing_seats": 4, "agent": "NEELU", "seat_numbers": "L3A, L3B, L4A, L4B", "seats": 4, "amount": 3400.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "PAID", "payment_date": "2026-12-22", "payment_type": "", "note": ""}, {"date": "2026-12-21", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "UMERKOTE", "single_seats": 1, "sharing_seats": 4, "agent": "MOHANTI BABU", "seat_numbers": "L3, L1A, L1B, U3A, U3B", "seats": 5, "amount": 3600.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "Paid (Paid 5:16PM)", "payment_date": "2026-12-22", "payment_type": "", "note": ""}, {"date": "2026-12-21", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "KONDAGAON", "single_seats": 0, "sharing_seats": 2, "agent": "RED BUS", "seat_numbers": "U4A, U4B", "seats": 2, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "X", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-21", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "KORAPUT", "single_seats": 2, "sharing_seats": 1, "agent": "RED BUS", "seat_numbers": "U3, U6, U1B", "seats": 3, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "X", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-21", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "UMERKOTE", "single_seats": 0, "sharing_seats": 2, "agent": "RED BUS", "seat_numbers": "U2A, U2B", "seats": 2, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "X", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-22", "direction": "N → V", "boarding": "KONDAGAON", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 16, "agent": "ASHIF AHMAD", "seat_numbers": "U6, L5A, L5B, L6A, L6B, U1A, U1B, U2A, U2B, U3A, U3B, U4A, U4B, U5A, U5B, U6A, U6B", "seats": 17, "amount": 15300.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "17000 ME COMMISION KAT KE DIYA", "payment_date": "2026-12-24", "payment_type": "", "note": ""}, {"date": "2026-12-22", "direction": "N → V", "boarding": "LOCAL", "dropping": "LOCAL", "single_seats": 0, "sharing_seats": 0, "agent": "LOCAL", "seat_numbers": "LOCAL (No Seat No.)", "seats": 1, "amount": 160.0, "status": "DONE", "is_local": true, "is_blocked": false, "remark": "LOCAL 1 SEAT | LOCAL: total seats & amount only", "payment_date": "2026-12-24", "payment_type": "Cash", "note": "LOCAL: LOCAL - saiyyad (₹160 received in HISAB KITAB)"}, {"date": "2026-12-22", "direction": "N → V", "boarding": "UMERKOTE", "dropping": "VISAKHAPATNAM", "single_seats": 7, "sharing_seats": 4, "agent": "MOHANTI BABU", "seat_numbers": "L3, L4, L5, L6, U1, U4, U5, L1A, L1B, L3A, L3B", "seats": 11, "amount": 12450.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "MOHANTI BABU KA 13 SEAT KA PAYMENT DONE OF 22DEC (combined payment 11+2=13SEAT of 22DEC)", "payment_date": "2026-12-24", "payment_type": "Online", "note": ""}, {"date": "2026-12-22", "direction": "N → V", "boarding": "UMERKOTE", "dropping": "VIJAYNAGRAM", "single_seats": 0, "sharing_seats": 2, "agent": "MOHANTI BABU", "seat_numbers": "L2A, L2B", "seats": 2, "amount": 0.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "MOHANTI BABU KA 13 SEAT KA PAYMENT DONE OF 22DEC (combined payment 11+2=13SEAT of 22DEC)", "payment_date": "2026-12-24", "payment_type": "Online", "note": ""}, {"date": "2026-12-22", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 0, "agent": "ANUP", "seat_numbers": "L2", "seats": 1, "amount": 1050.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "PAID", "payment_date": "2026-12-22", "payment_type": "Cash", "note": ""}, {"date": "2026-12-22", "direction": "N → V", "boarding": "UMERKOTE", "dropping": "VISAKHAPATNAM", "single_seats": 0, "sharing_seats": 2, "agent": "RED BUS", "seat_numbers": "L4A, L4B", "seats": 2, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-23", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "UMERKOTE", "single_seats": 0, "sharing_seats": 2, "agent": "MOHANTI BABU", "seat_numbers": "L4A, L4B", "seats": 2, "amount": 1500.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "PAYMENT DONE ON 26DEC KO SOHEL lake diya jo hisab usme", "payment_date": "2026-12-26", "payment_type": "Cash", "note": ""}, {"date": "2026-12-23", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "NARAYANPUR", "single_seats": 0, "sharing_seats": 2, "agent": "SOHEL", "seat_numbers": "L3A, L3B", "seats": 2, "amount": 2000.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "SOHELX2 23DEC= 2000 +26 ILIYAS X5 = 3000 PAYMENT DONE", "payment_date": "2026-12-26", "payment_type": "Online", "note": ""}, {"date": "2026-12-23", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "UMERKOTE", "single_seats": 0, "sharing_seats": 2, "agent": "RED BUS", "seat_numbers": "L2A, L2B", "seats": 2, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-24", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 0, "agent": "ANUP", "seat_numbers": "L1", "seats": 1, "amount": 6100.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "24dec ka 6 seat 5neelu+1anup payment ek sath TOTAL = 6100ru PAYMENT DONE", "payment_date": "2026-12-29", "payment_type": "Cash", "note": ""}, {"date": "2026-12-24", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 3, "sharing_seats": 2, "agent": "NEELU", "seat_numbers": "U1, U2, U4, U1A, U1B", "seats": 5, "amount": 0.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "24dec ka 6 seat 5neelu+1anup payment ek sath TOTAL = 6100ru PAYMENT DONE", "payment_date": "2026-12-29", "payment_type": "Cash", "note": ""}, {"date": "2026-12-24", "direction": "N → V", "boarding": "UMERKOTE", "dropping": "VISAKHAPATNAM", "single_seats": 0, "sharing_seats": 10, "agent": "MOHANTI BABU", "seat_numbers": "L1A, L1B, L2A, L2B, L3A, L3B, L4A, L4B, L5A, L5B", "seats": 10, "amount": 7300.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "PAYMEND DONE ON 26DEC HISAB BY - SOHEL", "payment_date": "2026-12-26", "payment_type": "Cash", "note": ""}, {"date": "2026-12-24", "direction": "N → V", "boarding": "KONDAGAON", "dropping": "VISAKHAPATNAM", "single_seats": 8, "sharing_seats": 10, "agent": "RED BUS", "seat_numbers": "L2, L3, L4, L5, L6, U3, U5, U6, L6A, L6B, U2A, U2B, U3A, U3B, U4A, U4B, U5A, U5B", "seats": 18, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-24", "direction": "N → V", "boarding": "UMERKOTE", "dropping": "VISAKHAPATNAM", "single_seats": 0, "sharing_seats": 2, "agent": "RED BUS", "seat_numbers": "U6A, U6B", "seats": 2, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-25", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "SIMILIGUDA", "single_seats": 1, "sharing_seats": 0, "agent": "NARESH VJK", "seat_numbers": "U2", "seats": 1, "amount": 1000.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "online done 26dec", "payment_date": "2026-12-26", "payment_type": "Online", "note": ""}, {"date": "2026-12-25", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "NARAYANPUR", "single_seats": 1, "sharing_seats": 4, "agent": "ILIYAS", "seat_numbers": "L3, L3A, L3B, L4A, L4B", "seats": 5, "amount": 5100.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "pahle 3000 fir 2100 total=5100 (SOHELX2 23DEC= 2000 +26 ILIYAS X5 = 3000 PAYMENT DONE)", "payment_date": "2026-12-26", "payment_type": "Online", "note": ""}, {"date": "2026-12-25", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "UMERKOTE", "single_seats": 1, "sharing_seats": 0, "agent": "MOHANTI BABU", "seat_numbers": "L1", "seats": 1, "amount": 800.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "PAYMENT RECEIVED ON - 29DEC", "payment_date": "2026-12-29", "payment_type": "Cash", "note": ""}, {"date": "2026-12-25", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "JEYPORE", "single_seats": 1, "sharing_seats": 0, "agent": "RED BUS", "seat_numbers": "L2", "seats": 1, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-25", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "PAPADAHANDI", "single_seats": 0, "sharing_seats": 2, "agent": "RED BUS", "seat_numbers": "L1A, L1B", "seats": 2, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-25", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "KONDAGAON", "single_seats": 0, "sharing_seats": 2, "agent": "RED BUS", "seat_numbers": "L2A, L2B", "seats": 2, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-26", "direction": "N → V", "boarding": "UMERKOTE", "dropping": "VIZIANAGARAM", "single_seats": 0, "sharing_seats": 2, "agent": "MOHANTI BABU", "seat_numbers": "L2A, L2B", "seats": 2, "amount": 1250.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "PAID", "payment_date": "2026-12-29", "payment_type": "Cash", "note": ""}, {"date": "2026-12-26", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 0, "sharing_seats": 2, "agent": "NEELU", "seat_numbers": "L4A, L4B", "seats": 2, "amount": 1900.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "PAID", "payment_date": "2026-12-29", "payment_type": "Cash", "note": ""}, {"date": "2026-12-26", "direction": "N → V", "boarding": "KONDAGAON", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 2, "agent": "RED BUS", "seat_numbers": "L3, L3A, L3B", "seats": 3, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-26", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 0, "sharing_seats": 2, "agent": "RED BUS", "seat_numbers": "U2A, U2B", "seats": 2, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-26", "direction": "N → V", "boarding": "UMERKOTE", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 2, "agent": "RED BUS", "seat_numbers": "U3, U3A, U3B", "seats": 3, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-27", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "NARAYANPUR", "single_seats": 0, "sharing_seats": 2, "agent": "SHAHRUKH", "seat_numbers": "U1A, U1B", "seats": 2, "amount": 5000.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "5000ru pasanger name mr Subhir total 5 seat. (SHAHRUKHx2=\"U1A,U1B\" / SOHELx3=\"L5, L5A,L5B\") EK sath payment hua 29 ko 5000", "payment_date": "2026-12-29", "payment_type": "Cash", "note": ""}, {"date": "2026-12-27", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "NARAYANPUR", "single_seats": 1, "sharing_seats": 2, "agent": "SOHEL", "seat_numbers": "L5, L5A, L5B", "seats": 3, "amount": 0.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "5000ru pasanger name mr Subhir total 5 seat. (SHAHRUKHx2=\"U1A,U1B\" / SOHELx3=\"L5, L5A,L5B\") EK sath payment hua 29 ko 5000", "payment_date": "2026-12-29", "payment_type": "Cash", "note": ""}, {"date": "2026-12-27", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "NARAYANPUR", "single_seats": 3, "sharing_seats": 2, "agent": "ANUP", "seat_numbers": "U1, L1, U3, U3A, U3B", "seats": 5, "amount": 9900.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "ANUP 5 + NEELU 5 = 9900 (COMBINED PAYMENT OF 27 DEC OF TOTAL 10 SEAT 5+5)", "payment_date": "2026-12-29", "payment_type": "Cash", "note": ""}, {"date": "2026-12-27", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "NARAYANPUR", "single_seats": 1, "sharing_seats": 4, "agent": "NEELU", "seat_numbers": "L2, L2A, L2B, L3A, L3B", "seats": 5, "amount": 0.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "ANUP 5 + NEELU 5 = 9900 (COMBINED PAYMENT OF 27 DEC OF TOTAL 10 SEAT 5+5)", "payment_date": "2026-12-29", "payment_type": "Cash", "note": ""}, {"date": "2026-12-27", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "KONDAGAON", "single_seats": 2, "sharing_seats": 2, "agent": "SOHEL", "seat_numbers": "U4, U5, U4A, U4B", "seats": 4, "amount": 3800.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "PAYMENT DONE(yah 3800 driver\"26-27trip\" ka bhatta me kata gya)", "payment_date": "2026-12-29", "payment_type": "Cash", "note": ""}, {"date": "2026-12-27", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "UMERKOTE", "single_seats": 1, "sharing_seats": 0, "agent": "MOHANTI BABU", "seat_numbers": "U6", "seats": 1, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-27", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "KONDAGAON", "single_seats": 2, "sharing_seats": 6, "agent": "RED BUS", "seat_numbers": "L3, L4, L1A, L1B, L4A, L4B, U2A, U2B", "seats": 8, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-27", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "KONDAGAON", "single_seats": 2, "sharing_seats": 2, "agent": "TINKU SAHU", "seat_numbers": "U2, L6, U5A, U5B", "seats": 4, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-28", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 2, "agent": "ANUP", "seat_numbers": "L4, L4A, L4B", "seats": 3, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-28", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 0, "sharing_seats": 3, "agent": "ASHIF AHMAD", "seat_numbers": "U3A, U3B, U4B", "seats": 3, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-28", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 0, "sharing_seats": 2, "agent": "ILIYAS", "seat_numbers": "U1A, U1B", "seats": 2, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "ashif pendig", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-28", "direction": "N → V", "boarding": "UMERKOTE", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 8, "agent": "MOHANTI BABU", "seat_numbers": "L2, L1A, L1B, L2A, L2B, L3A, L3B, U5A, U5B", "seats": 9, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-28", "direction": "N → V", "boarding": "UMERKOTE", "dropping": "VISAKHAPATNAM", "single_seats": 0, "sharing_seats": 2, "agent": "RED BUS", "seat_numbers": "L5A, L5B", "seats": 2, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": "L5A: TS261228143707771337FLCY | L5B: TS261228143707771337FLCY"}, {"date": "2026-12-28", "direction": "N → V", "boarding": "KONDAGAON", "dropping": "VISAKHAPATNAM", "single_seats": 2, "sharing_seats": 0, "agent": "SOHEL", "seat_numbers": "L1, L3", "seats": 2, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-28", "direction": "N → V", "boarding": "KONDAGAON", "dropping": "VISAKHAPATNAM", "single_seats": 2, "sharing_seats": 2, "agent": "SOMU", "seat_numbers": "U3, L5, U2A, U2B", "seats": 4, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}]};
+    const DATA = {"last_updated": "30-Dec-2026 12:16 AM IST", "range_from": "2026-12-16", "range_to": "2026-12-29", "excel_version": "v83_30.12.2026.12.00AM", "patch_updated": "30-12-2026 · 02.00 PM IST", "build_version": "v24", "earnings_details": [{"date": "2026-12-16", "direction": "N → V", "income": 7550.0, "note": "Seat collections"}, {"date": "2026-12-17", "direction": "V → N", "income": 3550.0, "note": "Seat collections"}, {"date": "2026-12-18", "direction": "N → V", "income": 8150.0, "note": "Seat collections"}, {"date": "2026-12-19", "direction": "V → N", "income": 20250.0, "note": "Seat collections"}, {"date": "2026-12-20", "direction": "N → V", "income": 26900.0, "note": "Seat collections"}, {"date": "2026-12-21", "direction": "V → N", "income": 7100.0, "note": "Seat collections"}, {"date": "2026-12-22", "direction": "N → V", "income": 28960.0, "note": "Seat collections"}, {"date": "2026-12-23", "direction": "V → N", "income": 3500.0, "note": "Seat collections"}, {"date": "2026-12-24", "direction": "N → V", "income": 13400.0, "note": "Seat collections"}, {"date": "2026-12-25", "direction": "V → N", "income": 6900.0, "note": "Seat collections"}, {"date": "2026-12-26", "direction": "N → V", "income": 3150.0, "note": "Seat collections"}, {"date": "2026-12-27", "direction": "V → N", "income": 18700.0, "note": "Seat collections"}], "expenses_all": [{"date": "2026-12-16", "direction": "N→ V | V→ N", "category": "Fuel", "vendor": "Diesel 200 ltr", "amount": 20598.0, "paid": "Yes", "remark": "", "return_date": "2026-12-17"}, {"date": "2026-12-16", "direction": "N→ V | V→ N", "category": "Fuel", "vendor": "Diesel 115 ltr", "amount": 11843.85, "paid": "Yes", "remark": "", "return_date": "2026-12-17"}, {"date": "2026-12-16", "direction": "N→ V | V→ N", "category": "Driver", "vendor": "-", "amount": 5000.0, "paid": "Yes", "remark": "", "return_date": "2026-12-17"}, {"date": "2026-12-16", "direction": "N→ V | V→ N", "category": "Other", "vendor": "-", "amount": 2880.0, "paid": "Yes", "remark": "", "return_date": "2026-12-17"}, {"date": "2026-12-18", "direction": "N→ V | V→ N", "category": "Fuel", "vendor": "-", "amount": 29867.1, "paid": "No", "remark": "AMBEY FUEL ME UDHARI HAI 18dec 290LTR", "return_date": "2026-12-19"}, {"date": "2026-12-18", "direction": "N→ V | V→ N", "category": "Driver", "vendor": "-", "amount": 5000.0, "paid": "Yes", "remark": "", "return_date": "2026-12-19"}, {"date": "2026-12-18", "direction": "N→ V | V→ N", "category": "Parking", "vendor": "-", "amount": 200.0, "paid": "Yes", "remark": "", "return_date": "2026-12-19"}, {"date": "2026-12-18", "direction": "N→ V | V→ N", "category": "UK Union old", "vendor": "-", "amount": 130.0, "paid": "Yes", "remark": "", "return_date": "2026-12-19"}, {"date": "2026-12-20", "direction": "N→ V | V→ N", "category": "Fuel", "vendor": "-", "amount": 31411.95, "paid": "No", "remark": "AMBEY FUEL ME UDHARI HAI 20 dec 305LTR", "return_date": "2026-12-21"}, {"date": "2026-12-20", "direction": "N→ V | V→ N", "category": "Other", "vendor": "-", "amount": 780.0, "paid": "Yes", "remark": "", "return_date": "2026-12-21"}, {"date": "2026-12-20", "direction": "N→ V | V→ N", "category": "UK Union old", "vendor": "-", "amount": 130.0, "paid": "Yes", "remark": "", "return_date": "2026-12-21"}, {"date": "2026-12-20", "direction": "N→ V | V→ N", "category": "Driver", "vendor": "-", "amount": 5000.0, "paid": "Yes", "remark": "", "return_date": "2026-12-21"}, {"date": "2026-12-22", "direction": "N→ V | V→ N", "category": "Fuel", "vendor": "-", "amount": 28631.22, "paid": "No", "remark": "AMBEY FUEL ME UDHARI HAI 22 dec 278LTR", "return_date": "2026-12-23"}, {"date": "2026-12-22", "direction": "N→ V | V→ N", "category": "Driver", "vendor": "-", "amount": 5000.0, "paid": "Yes", "remark": "", "return_date": "2026-12-23"}, {"date": "2026-12-22", "direction": "N→ V | V→ N", "category": "Other", "vendor": "-", "amount": 500.0, "paid": "Yes", "remark": "", "return_date": "2026-12-23"}, {"date": "2026-12-24", "direction": "N→ V | V→ N", "category": "Fuel", "vendor": "Diesel 200 ltr 20598 + Diesel 75 ltr 7724.25", "amount": 28322.25, "paid": "No", "remark": "AMBEY FUEL ME UDHARI HAI 24 dec (Diesel 200 ltr 20598 + Diesel 75 ltr 7724.25 )", "return_date": "2026-12-25"}, {"date": "2026-12-24", "direction": "N→ V | V→ N", "category": "Driver", "vendor": "driver+co-driver+conductor", "amount": 5000.0, "paid": "Yes", "remark": "done", "return_date": "2026-12-25"}, {"date": "2026-12-24", "direction": "N→ V | V→ N", "category": "Other", "vendor": "other parking toll", "amount": 500.0, "paid": "Yes", "remark": "done", "return_date": "2026-12-25"}, {"date": "2026-12-26", "direction": "N→ V | V→ N", "category": "Fuel", "vendor": "Diesel 200 ltr 20598 + Diesel 60 ltr 6179.40", "amount": 26777.4, "paid": "No", "remark": "AMBEY FUEL ME UDHARI HAI 26 dec", "return_date": "2026-12-27"}, {"date": "2026-12-26", "direction": "N→ V | V→ N", "category": "Urea", "vendor": "teen balti 4500 ka urea", "amount": 4500.0, "paid": "Yes", "remark": "purana1+new2 balti ka ek sath", "return_date": "2026-12-27"}, {"date": "2026-12-26", "direction": "N→ V | V→ N", "category": "Driver", "vendor": "-", "amount": 5000.0, "paid": "Yes", "remark": "done", "return_date": "2026-12-27"}, {"date": "2026-12-26", "direction": "N→ V | V→ N", "category": "Other", "vendor": "-", "amount": 500.0, "paid": "Yes", "remark": "done", "return_date": "2026-12-27"}, {"date": "2026-12-28", "direction": "N→ V | V→ N", "category": "Fuel", "vendor": "udhair ( 200 ltr )28DEC2026", "amount": 20598.0, "paid": "No", "remark": "AMBEY FUEL ME UDHARI HAI 28 dec 200LTR", "return_date": "2026-12-29"}, {"date": "2026-12-28", "direction": "N→ V | V→ N", "category": "Fuel", "vendor": "paid ( 73 ltr) 28DEC2026", "amount": 7518.27, "paid": "Yes", "remark": "73 LTR ka payment iliyas bhaiya kr diye hai", "return_date": "2026-12-29"}, {"date": "2026-12-28", "direction": "N→ V | V→ N", "category": "Driver", "vendor": "-", "amount": 5000.0, "paid": "Yes", "remark": "done", "return_date": "2026-12-29"}, {"date": "2026-12-28", "direction": "N→ V | V→ N", "category": "Other", "vendor": "-", "amount": 500.0, "paid": "Yes", "remark": "done", "return_date": "2026-12-29"}], "pnl_details": [{"d1": "2026-12-16", "d2": "2026-12-17", "route": "N → V / V → N", "earn": 11100.0, "exp": 40321.85, "status": "PENDING"}, {"d1": "2026-12-18", "d2": "2026-12-19", "route": "N → V / V → N", "earn": 28400.0, "exp": 35197.1, "status": "PENDING"}, {"d1": "2026-12-20", "d2": "2026-12-21", "route": "N → V / V → N", "earn": 34000.0, "exp": 37321.95, "status": "PENDING"}, {"d1": "2026-12-22", "d2": "2026-12-23", "route": "N → V / V → N", "earn": 32460.0, "exp": 34131.22, "status": "PENDING"}, {"d1": "2026-12-24", "d2": "2026-12-25", "route": "N → V / V → N", "earn": 20300.0, "exp": 33822.25, "status": "PENDING"}, {"d1": "2026-12-26", "d2": "2026-12-27", "route": "N → V / V → N", "earn": 21850.0, "exp": 36777.4, "status": "PENDING"}, {"d1": "2026-12-28", "d2": "2026-12-29", "route": "N → V / V → N", "earn": 0, "exp": 33616.27, "status": "PENDING"}], "tickets_all": [{"date": "2026-12-16", "direction": "N → V", "boarding": "UMERKOT", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 0, "agent": "BLOCKED SEAT", "seat_numbers": "L4", "seats": 0, "amount": 0.0, "status": "BLOCKED SEAT", "is_local": false, "is_blocked": true, "remark": "BLOCKED: Staff/Driver use (₹0, not counted in seats)", "payment_date": "", "payment_type": "", "note": "L4: BLOCKED BY UMERKOT MAHANTI BABU. NOT PAYEBLE"}, {"date": "2026-12-16", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 0, "agent": "ANUP", "seat_numbers": "U2", "seats": 1, "amount": 1100.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "2026-12-17", "payment_type": "", "note": ""}, {"date": "2026-12-16", "direction": "N → V", "boarding": "UMERKOT", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 8, "agent": "MOHANTI BABU", "seat_numbers": "L3, L1A, L1B, U4A, U4B, U5A, U5B, U6A, U6B", "seats": 9, "amount": 6450.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "2026-12-17", "payment_type": "", "note": ""}, {"date": "2026-12-16", "direction": "N → V", "boarding": "NABARANGPUR", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 0, "agent": "RED BUS", "seat_numbers": "U3", "seats": 1, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-17", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "UMERKOT", "single_seats": 1, "sharing_seats": 2, "agent": "NEELU", "seat_numbers": "L2, L2A, L2B", "seats": 3, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "NEELU REDBUS ALTRNET ADJUSTMENT OF 16.12 BUS6200 (pending hai)", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-17", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "NARAYANPUR", "single_seats": 1, "sharing_seats": 0, "agent": "ILIYAS", "seat_numbers": "L5", "seats": 1, "amount": 1100.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "2026-12-17", "payment_type": "", "note": ""}, {"date": "2026-12-17", "direction": "V → N", "boarding": "JAYAPUR", "dropping": "NARAYANPUR", "single_seats": 1, "sharing_seats": 0, "agent": "SHAHRUKH", "seat_numbers": "L1", "seats": 1, "amount": 850.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "2026-12-17", "payment_type": "", "note": ""}, {"date": "2026-12-17", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "UMERKOT", "single_seats": 0, "sharing_seats": 2, "agent": "MOHANTI BABU", "seat_numbers": "U2A, U2B", "seats": 2, "amount": 1600.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "2026-12-17", "payment_type": "", "note": ""}, {"date": "2026-12-17", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "NABARANGPUR", "single_seats": 1, "sharing_seats": 4, "agent": "RED BUS", "seat_numbers": "L4, L3A, L3B, L4A, L4B", "seats": 5, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-18", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 2, "agent": "NEELU", "seat_numbers": "L4, L1A, L1B", "seats": 3, "amount": 3100.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "2026-12-20", "payment_type": "", "note": ""}, {"date": "2026-12-18", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 0, "agent": "ANUP", "seat_numbers": "U2", "seats": 1, "amount": 1100.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "2026-12-20", "payment_type": "", "note": ""}, {"date": "2026-12-18", "direction": "N → V", "boarding": "KONDAGAON", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 0, "agent": "SOMU", "seat_numbers": "L1", "seats": 1, "amount": 900.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "2026-12-20", "payment_type": "", "note": ""}, {"date": "2026-12-18", "direction": "N → V", "boarding": "UMERKOT", "dropping": "VISAKHAPATNAM", "single_seats": 3, "sharing_seats": 0, "agent": "MOHANTI BABU", "seat_numbers": "L2, L3, L5", "seats": 3, "amount": 2350.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "2026-12-20", "payment_type": "", "note": ""}, {"date": "2026-12-18", "direction": "N → V", "boarding": "UMERKOT", "dropping": "VIJAYNAGRAM", "single_seats": 1, "sharing_seats": 0, "agent": "MOHANTI BABU", "seat_numbers": "U3", "seats": 1, "amount": 700.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "2026-12-20", "payment_type": "", "note": ""}, {"date": "2026-12-19", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "VIZIANAGARAM", "single_seats": 0, "sharing_seats": 0, "agent": "LOCAL", "seat_numbers": "LOCAL (No Seat No.)", "seats": 4, "amount": 1050.0, "status": "DONE", "is_local": true, "is_blocked": false, "remark": "LOCAL | LOCAL: total seats & amount only", "payment_date": "2026-12-22", "payment_type": "", "note": "LOCAL: LOCAL (₹1,050 received in HISAB KITAB)"}, {"date": "2026-12-19", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "JEYPORE", "single_seats": 1, "sharing_seats": 2, "agent": "MOHANTI BABU", "seat_numbers": "U4, L5A, L5B", "seats": 3, "amount": 0.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "mb - 3+3 seat combined payment-19DEC", "payment_date": "2026-12-20", "payment_type": "", "note": ""}, {"date": "2026-12-19", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "UMERKOTE", "single_seats": 1, "sharing_seats": 2, "agent": "MOHANTI BABU", "seat_numbers": "L1, U1A, U1B", "seats": 3, "amount": 3800.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "mb - 3+3 seat combined payment-19DEC", "payment_date": "2026-12-20", "payment_type": "", "note": ""}, {"date": "2026-12-19", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "NARAYANPUR", "single_seats": 1, "sharing_seats": 14, "agent": "ANUP", "seat_numbers": "U2, L1A, L1B, L2A, L2B, L3A, L3B, L4A, L4B, U2A, U2B, U3A, U3B, U4A, U4B", "seats": 15, "amount": 15400.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "Paid (Paid 7:48AM)", "payment_date": "2026-12-22", "payment_type": "", "note": ""}, {"date": "2026-12-19", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "UMERKOTE", "single_seats": 2, "sharing_seats": 0, "agent": "RED BUS", "seat_numbers": "L2, L3", "seats": 2, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "X", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-20", "direction": "N → V", "boarding": "KONDAGAON", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 2, "agent": "SOMU", "seat_numbers": "U6, U6A, U6B", "seats": 3, "amount": 3600.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "3600 charo seat ka sohel oline payment kiya 25 ko rat ko(3+1=4SEAT COMBINED PAYMENT of 20DEC)", "payment_date": "2026-12-25", "payment_type": "", "note": ""}, {"date": "2026-12-20", "direction": "N → V", "boarding": "KONDAGAON", "dropping": "VIZIANAGARAM", "single_seats": 1, "sharing_seats": 0, "agent": "SOMU", "seat_numbers": "L2", "seats": 1, "amount": 0.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "3600 charo seat ka sohel oline payment kiya 25 ko rat ko(3+1=4SEAT COMBINED PAYMENT of 20DEC)", "payment_date": "2026-12-25", "payment_type": "", "note": ""}, {"date": "2026-12-20", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "KONDAGAON", "single_seats": 0, "sharing_seats": 0, "agent": "LOCAL", "seat_numbers": "LOCAL (No Seat No.)", "seats": 1, "amount": 100.0, "status": "DONE", "is_local": true, "is_blocked": false, "remark": "LOCAL - Iliyas saiyyad | LOCAL: total seats & amount only", "payment_date": "2026-12-22", "payment_type": "", "note": "LOCAL: LOCAL - Iliyas saiyyad (₹100 received in HISAB KITAB) | LOCAL: LOCAL (₹700 received in HISAB KITAB) | LOCAL: Mohanti babu ka diya 2 seat adjustment- iliyas LOCAL - Iliyas (₹1,600 received)"}, {"date": "2026-12-20", "direction": "N → V", "boarding": "VISAKHAPATNAM", "dropping": "JEYPORE", "single_seats": 0, "sharing_seats": 0, "agent": "LOCAL", "seat_numbers": "LOCAL (No Seat No.)", "seats": 4, "amount": 700.0, "status": "DONE", "is_local": true, "is_blocked": false, "remark": "LOCAL | LOCAL: total seats & amount only", "payment_date": "2026-12-22", "payment_type": "", "note": "LOCAL: LOCAL - Iliyas saiyyad (₹100 received in HISAB KITAB) | LOCAL: LOCAL (₹700 received in HISAB KITAB) | LOCAL: Mohanti babu ka diya 2 seat adjustment- iliyas LOCAL - Iliyas (₹1,600 received)"}, {"date": "2026-12-20", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "", "single_seats": 0, "sharing_seats": 0, "agent": "LOCAL", "seat_numbers": "LOCAL (No Seat No.)", "seats": 2, "amount": 1600.0, "status": "DONE", "is_local": true, "is_blocked": false, "remark": "Mohanti babu ka diya 2 seat adjustment- iliyas LOCAL - Iliyas | LOCAL: total seats & amount only", "payment_date": "2026-12-22", "payment_type": "", "note": "LOCAL: LOCAL - Iliyas saiyyad (₹100 received in HISAB KITAB) | LOCAL: LOCAL (₹700 received in HISAB KITAB) | LOCAL: Mohanti babu ka diya 2 seat adjustment- iliyas LOCAL - Iliyas (₹1,600 received)"}, {"date": "2026-12-20", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 0, "agent": "ANUP", "seat_numbers": "U1", "seats": 1, "amount": 1050.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "Paid", "payment_date": "2026-12-22", "payment_type": "", "note": ""}, {"date": "2026-12-20", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 3, "sharing_seats": 6, "agent": "ILIYAS", "seat_numbers": "U3, U4, U5, L2A, L2B, U4A, U4B, U5A, U5B", "seats": 9, "amount": 5250.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "Paid", "payment_date": "2026-12-22", "payment_type": "", "note": ""}, {"date": "2026-12-20", "direction": "N → V", "boarding": "UMERKOTE", "dropping": "VISAKHAPATNAM", "single_seats": 5, "sharing_seats": 14, "agent": "MOHANTI BABU", "seat_numbers": "L1, L3, L4, L6, U2, L1A, L1B, L3A, L3B, L4A, L4B, L5A, L5B, L6A, L6B, U2A, U2B, U3A, U3B", "seats": 19, "amount": 14600.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "Paid (Paid 6:09PM)", "payment_date": "2026-12-21", "payment_type": "Online", "note": ""}, {"date": "2026-12-20", "direction": "N → V", "boarding": "NABARANGPUR", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 2, "agent": "RED BUS", "seat_numbers": "L5, U1A, U1B", "seats": 3, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "X", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-21", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "NARAYANPUR", "single_seats": 2, "sharing_seats": 0, "agent": "BLOCKED SEAT", "seat_numbers": "U2, U4", "seats": 0, "amount": 0.0, "status": "BLOCKED SEAT", "is_local": false, "is_blocked": true, "remark": "Blk No: QT10006 | Default Head Office (T) | BLOCKED: Staff/Driver use (₹0, not counted in seats)", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-21", "direction": "V → N", "boarding": "NABARANGPUR", "dropping": "VISAKHAPATNAM", "single_seats": 0, "sharing_seats": 0, "agent": "LOCAL", "seat_numbers": "LOCAL (No Seat No.)", "seats": 1, "amount": 100.0, "status": "DONE", "is_local": true, "is_blocked": false, "remark": "LOCAL - saiyyad | LOCAL: total seats & amount only", "payment_date": "2026-12-22", "payment_type": "", "note": "LOCAL: LOCAL - saiyyad (₹100 received in HISAB KITAB)"}, {"date": "2026-12-21", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "UMERKOTE", "single_seats": 0, "sharing_seats": 4, "agent": "NEELU", "seat_numbers": "L3A, L3B, L4A, L4B", "seats": 4, "amount": 3400.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "PAID", "payment_date": "2026-12-22", "payment_type": "", "note": ""}, {"date": "2026-12-21", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "UMERKOTE", "single_seats": 1, "sharing_seats": 4, "agent": "MOHANTI BABU", "seat_numbers": "L3, L1A, L1B, U3A, U3B", "seats": 5, "amount": 3600.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "Paid (Paid 5:16PM)", "payment_date": "2026-12-22", "payment_type": "", "note": ""}, {"date": "2026-12-21", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "KONDAGAON", "single_seats": 0, "sharing_seats": 2, "agent": "RED BUS", "seat_numbers": "U4A, U4B", "seats": 2, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "X", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-21", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "KORAPUT", "single_seats": 2, "sharing_seats": 1, "agent": "RED BUS", "seat_numbers": "U3, U6, U1B", "seats": 3, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "X", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-21", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "UMERKOTE", "single_seats": 0, "sharing_seats": 2, "agent": "RED BUS", "seat_numbers": "U2A, U2B", "seats": 2, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "X", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-22", "direction": "N → V", "boarding": "KONDAGAON", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 16, "agent": "ASHIF AHMAD", "seat_numbers": "U6, L5A, L5B, L6A, L6B, U1A, U1B, U2A, U2B, U3A, U3B, U4A, U4B, U5A, U5B, U6A, U6B", "seats": 17, "amount": 15300.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "17000 ME COMMISION KAT KE DIYA", "payment_date": "2026-12-24", "payment_type": "", "note": ""}, {"date": "2026-12-22", "direction": "N → V", "boarding": "LOCAL", "dropping": "LOCAL", "single_seats": 0, "sharing_seats": 0, "agent": "LOCAL", "seat_numbers": "LOCAL (No Seat No.)", "seats": 1, "amount": 160.0, "status": "DONE", "is_local": true, "is_blocked": false, "remark": "LOCAL 1 SEAT | LOCAL: total seats & amount only", "payment_date": "2026-12-24", "payment_type": "Cash", "note": "LOCAL: LOCAL - saiyyad (₹160 received in HISAB KITAB)"}, {"date": "2026-12-22", "direction": "N → V", "boarding": "UMERKOTE", "dropping": "VISAKHAPATNAM", "single_seats": 7, "sharing_seats": 4, "agent": "MOHANTI BABU", "seat_numbers": "L3, L4, L5, L6, U1, U4, U5, L1A, L1B, L3A, L3B", "seats": 11, "amount": 12450.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "MOHANTI BABU KA 13 SEAT KA PAYMENT DONE OF 22DEC (combined payment 11+2=13SEAT of 22DEC)", "payment_date": "2026-12-24", "payment_type": "Online", "note": ""}, {"date": "2026-12-22", "direction": "N → V", "boarding": "UMERKOTE", "dropping": "VIJAYNAGRAM", "single_seats": 0, "sharing_seats": 2, "agent": "MOHANTI BABU", "seat_numbers": "L2A, L2B", "seats": 2, "amount": 0.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "MOHANTI BABU KA 13 SEAT KA PAYMENT DONE OF 22DEC (combined payment 11+2=13SEAT of 22DEC)", "payment_date": "2026-12-24", "payment_type": "Online", "note": ""}, {"date": "2026-12-22", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 0, "agent": "ANUP", "seat_numbers": "L2", "seats": 1, "amount": 1050.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "PAID", "payment_date": "2026-12-22", "payment_type": "Cash", "note": ""}, {"date": "2026-12-22", "direction": "N → V", "boarding": "UMERKOTE", "dropping": "VISAKHAPATNAM", "single_seats": 0, "sharing_seats": 2, "agent": "RED BUS", "seat_numbers": "L4A, L4B", "seats": 2, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-23", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "UMERKOTE", "single_seats": 0, "sharing_seats": 2, "agent": "MOHANTI BABU", "seat_numbers": "L4A, L4B", "seats": 2, "amount": 1500.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "PAYMENT DONE ON 26DEC KO SOHEL lake diya jo hisab usme", "payment_date": "2026-12-26", "payment_type": "Cash", "note": ""}, {"date": "2026-12-23", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "NARAYANPUR", "single_seats": 0, "sharing_seats": 2, "agent": "SOHEL", "seat_numbers": "L3A, L3B", "seats": 2, "amount": 2000.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "SOHELX2 23DEC= 2000 +26 ILIYAS X5 = 3000 PAYMENT DONE", "payment_date": "2026-12-26", "payment_type": "Online", "note": ""}, {"date": "2026-12-23", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "UMERKOTE", "single_seats": 0, "sharing_seats": 2, "agent": "RED BUS", "seat_numbers": "L2A, L2B", "seats": 2, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-24", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 0, "agent": "ANUP", "seat_numbers": "L1", "seats": 1, "amount": 6100.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "24dec ka 6 seat 5neelu+1anup payment ek sath TOTAL = 6100ru PAYMENT DONE", "payment_date": "2026-12-29", "payment_type": "Cash", "note": ""}, {"date": "2026-12-24", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 3, "sharing_seats": 2, "agent": "NEELU", "seat_numbers": "U1, U2, U4, U1A, U1B", "seats": 5, "amount": 0.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "24dec ka 6 seat 5neelu+1anup payment ek sath TOTAL = 6100ru PAYMENT DONE", "payment_date": "2026-12-29", "payment_type": "Cash", "note": ""}, {"date": "2026-12-24", "direction": "N → V", "boarding": "UMERKOTE", "dropping": "VISAKHAPATNAM", "single_seats": 0, "sharing_seats": 10, "agent": "MOHANTI BABU", "seat_numbers": "L1A, L1B, L2A, L2B, L3A, L3B, L4A, L4B, L5A, L5B", "seats": 10, "amount": 7300.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "PAYMEND DONE ON 26DEC HISAB BY - SOHEL", "payment_date": "2026-12-26", "payment_type": "Cash", "note": ""}, {"date": "2026-12-24", "direction": "N → V", "boarding": "KONDAGAON", "dropping": "VISAKHAPATNAM", "single_seats": 8, "sharing_seats": 10, "agent": "RED BUS", "seat_numbers": "L2, L3, L4, L5, L6, U3, U5, U6, L6A, L6B, U2A, U2B, U3A, U3B, U4A, U4B, U5A, U5B", "seats": 18, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-24", "direction": "N → V", "boarding": "UMERKOTE", "dropping": "VISAKHAPATNAM", "single_seats": 0, "sharing_seats": 2, "agent": "RED BUS", "seat_numbers": "U6A, U6B", "seats": 2, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-25", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "SIMILIGUDA", "single_seats": 1, "sharing_seats": 0, "agent": "NARESH VJK", "seat_numbers": "U2", "seats": 1, "amount": 1000.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "online done 26dec", "payment_date": "2026-12-26", "payment_type": "Online", "note": ""}, {"date": "2026-12-25", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "NARAYANPUR", "single_seats": 1, "sharing_seats": 4, "agent": "ILIYAS", "seat_numbers": "L3, L3A, L3B, L4A, L4B", "seats": 5, "amount": 5100.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "pahle 3000 fir 2100 total=5100 (SOHELX2 23DEC= 2000 +26 ILIYAS X5 = 3000 PAYMENT DONE)", "payment_date": "2026-12-26", "payment_type": "Online", "note": ""}, {"date": "2026-12-25", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "UMERKOTE", "single_seats": 1, "sharing_seats": 0, "agent": "MOHANTI BABU", "seat_numbers": "L1", "seats": 1, "amount": 800.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "PAYMENT RECEIVED ON - 29DEC", "payment_date": "2026-12-29", "payment_type": "Cash", "note": ""}, {"date": "2026-12-25", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "JEYPORE", "single_seats": 1, "sharing_seats": 0, "agent": "RED BUS", "seat_numbers": "L2", "seats": 1, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-25", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "PAPADAHANDI", "single_seats": 0, "sharing_seats": 2, "agent": "RED BUS", "seat_numbers": "L1A, L1B", "seats": 2, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-25", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "KONDAGAON", "single_seats": 0, "sharing_seats": 2, "agent": "RED BUS", "seat_numbers": "L2A, L2B", "seats": 2, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-26", "direction": "N → V", "boarding": "UMERKOTE", "dropping": "VIZIANAGARAM", "single_seats": 0, "sharing_seats": 2, "agent": "MOHANTI BABU", "seat_numbers": "L2A, L2B", "seats": 2, "amount": 1250.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "PAID", "payment_date": "2026-12-29", "payment_type": "Cash", "note": ""}, {"date": "2026-12-26", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 0, "sharing_seats": 2, "agent": "NEELU", "seat_numbers": "L4A, L4B", "seats": 2, "amount": 1900.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "PAID", "payment_date": "2026-12-29", "payment_type": "Cash", "note": ""}, {"date": "2026-12-26", "direction": "N → V", "boarding": "KONDAGAON", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 2, "agent": "RED BUS", "seat_numbers": "L3, L3A, L3B", "seats": 3, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-26", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 0, "sharing_seats": 2, "agent": "RED BUS", "seat_numbers": "U2A, U2B", "seats": 2, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-26", "direction": "N → V", "boarding": "UMERKOTE", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 2, "agent": "RED BUS", "seat_numbers": "U3, U3A, U3B", "seats": 3, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-27", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "NARAYANPUR", "single_seats": 0, "sharing_seats": 2, "agent": "SHAHRUKH", "seat_numbers": "U1A, U1B", "seats": 2, "amount": 5000.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "5000ru pasanger name mr Subhir total 5 seat. (SHAHRUKHx2=\"U1A,U1B\" / SOHELx3=\"L5, L5A,L5B\") EK sath payment hua 29 ko 5000", "payment_date": "2026-12-29", "payment_type": "Cash", "note": ""}, {"date": "2026-12-27", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "NARAYANPUR", "single_seats": 1, "sharing_seats": 2, "agent": "SOHEL", "seat_numbers": "L5, L5A, L5B", "seats": 3, "amount": 0.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "5000ru pasanger name mr Subhir total 5 seat. (SHAHRUKHx2=\"U1A,U1B\" / SOHELx3=\"L5, L5A,L5B\") EK sath payment hua 29 ko 5000", "payment_date": "2026-12-29", "payment_type": "Cash", "note": ""}, {"date": "2026-12-27", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "NARAYANPUR", "single_seats": 3, "sharing_seats": 2, "agent": "ANUP", "seat_numbers": "U1, L1, U3, U3A, U3B", "seats": 5, "amount": 9900.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "ANUP 5 + NEELU 5 = 9900 (COMBINED PAYMENT OF 27 DEC OF TOTAL 10 SEAT 5+5)", "payment_date": "2026-12-29", "payment_type": "Cash", "note": ""}, {"date": "2026-12-27", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "NARAYANPUR", "single_seats": 1, "sharing_seats": 4, "agent": "NEELU", "seat_numbers": "L2, L2A, L2B, L3A, L3B", "seats": 5, "amount": 0.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "ANUP 5 + NEELU 5 = 9900 (COMBINED PAYMENT OF 27 DEC OF TOTAL 10 SEAT 5+5)", "payment_date": "2026-12-29", "payment_type": "Cash", "note": ""}, {"date": "2026-12-27", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "KONDAGAON", "single_seats": 2, "sharing_seats": 2, "agent": "SOHEL", "seat_numbers": "U4, U5, U4A, U4B", "seats": 4, "amount": 3800.0, "status": "DONE", "is_local": false, "is_blocked": false, "remark": "PAYMENT DONE(yah 3800 driver\"26-27trip\" ka bhatta me kata gya)", "payment_date": "2026-12-29", "payment_type": "Cash", "note": ""}, {"date": "2026-12-27", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "UMERKOTE", "single_seats": 1, "sharing_seats": 0, "agent": "MOHANTI BABU", "seat_numbers": "U6", "seats": 1, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-27", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "KONDAGAON", "single_seats": 2, "sharing_seats": 6, "agent": "RED BUS", "seat_numbers": "L3, L4, L1A, L1B, L4A, L4B, U2A, U2B", "seats": 8, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-27", "direction": "V → N", "boarding": "VISAKHAPATNAM", "dropping": "KONDAGAON", "single_seats": 2, "sharing_seats": 2, "agent": "TINKU SAHU", "seat_numbers": "U2, L6, U5A, U5B", "seats": 4, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-28", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 2, "agent": "ANUP", "seat_numbers": "L4, L4A, L4B", "seats": 3, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-28", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 0, "sharing_seats": 3, "agent": "ASHIF AHMAD", "seat_numbers": "U3A, U3B, U4B", "seats": 3, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-28", "direction": "N → V", "boarding": "NARAYANPUR", "dropping": "VISAKHAPATNAM", "single_seats": 0, "sharing_seats": 2, "agent": "ILIYAS", "seat_numbers": "U1A, U1B", "seats": 2, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "ashif pendig", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-28", "direction": "N → V", "boarding": "UMERKOTE", "dropping": "VISAKHAPATNAM", "single_seats": 1, "sharing_seats": 8, "agent": "MOHANTI BABU", "seat_numbers": "L2, L1A, L1B, L2A, L2B, L3A, L3B, U5A, U5B", "seats": 9, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-28", "direction": "N → V", "boarding": "UMERKOTE", "dropping": "VISAKHAPATNAM", "single_seats": 0, "sharing_seats": 2, "agent": "RED BUS", "seat_numbers": "L5A, L5B", "seats": 2, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": "L5A: TS261228143707771337FLCY | L5B: TS261228143707771337FLCY"}, {"date": "2026-12-28", "direction": "N → V", "boarding": "KONDAGAON", "dropping": "VISAKHAPATNAM", "single_seats": 2, "sharing_seats": 0, "agent": "SOHEL", "seat_numbers": "L1, L3", "seats": 2, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}, {"date": "2026-12-28", "direction": "N → V", "boarding": "KONDAGAON", "dropping": "VISAKHAPATNAM", "single_seats": 2, "sharing_seats": 2, "agent": "SOMU", "seat_numbers": "U3, L5, U2A, U2B", "seats": 4, "amount": 0.0, "status": "PENDING", "is_local": false, "is_blocked": false, "remark": "", "payment_date": "", "payment_type": "", "note": ""}]};
     let currentTab = 'overview';
 
     function fmtINR(n) {
@@ -5773,7 +5873,109 @@
           <td>${safe(e.remark)}</td>
         </tr>`;
       });
-      xls += `</table></body></html>`;
+      xls += `</table>
+  <div class="mark-modal-backdrop" id="mkEditModalBackdrop" onclick="if(event.target===this) closeMarkedEditModal();">
+    <form class="mark-modal-card" style="width:min(640px,100%);max-height:92vh;overflow-y:auto;" onsubmit="saveMarkedEditModal(event)">
+      <div class="mark-modal-head">
+        <div>
+          <h4 class="mark-modal-title">Edit Marked Entry (HISAB KITAB)</h4>
+          <div class="mark-modal-sub">Sare columns edit karke Save karein — Marked Excel export me yahi data niklega.</div>
+        </div>
+        <button type="button" class="seat-pop-close" onclick="closeMarkedEditModal()">✕</button>
+      </div>
+      <input type="hidden" id="mkEditKey" />
+      <div class="mk-modal-grid">
+        <div>
+          <label for="mkEditDate">Date</label>
+          <input type="date" id="mkEditDate" />
+        </div>
+        <div>
+          <label for="mkEditDir">Trip Direction</label>
+          <input type="text" id="mkEditDir" placeholder="N → V / V → N" />
+        </div>
+        <div>
+          <label for="mkEditAgent">Agent Name</label>
+          <input type="text" id="mkEditAgent" />
+        </div>
+        <div>
+          <label for="mkEditTag">Mark Tag</label>
+          <select id="mkEditTag">
+            <option value="imp">★ IMP</option>
+            <option value="verified">✓ VERIFIED</option>
+            <option value="followup">⚑ FOLLOW-UP</option>
+            <option value="hold">● HOLD</option>
+          </select>
+        </div>
+        <div>
+          <label for="mkEditBoarding">Boarding</label>
+          <input type="text" id="mkEditBoarding" />
+        </div>
+        <div>
+          <label for="mkEditDropping">Dropping</label>
+          <input type="text" id="mkEditDropping" />
+        </div>
+        <div class="full">
+          <label for="mkEditSeatsNo">Seat Numbers</label>
+          <input type="text" id="mkEditSeatsNo" placeholder="e.g. L1, L2, U4A, U4B" />
+        </div>
+        <div>
+          <label for="mkEditSingle">Single Seats</label>
+          <input type="number" id="mkEditSingle" min="0" />
+        </div>
+        <div>
+          <label for="mkEditSharing">Sharing Seats</label>
+          <input type="number" id="mkEditSharing" min="0" />
+        </div>
+        <div>
+          <label for="mkEditSeatsCnt">Total Seats</label>
+          <input type="number" id="mkEditSeatsCnt" min="0" />
+        </div>
+        <div>
+          <label for="mkEditAmount">Amount (₹)</label>
+          <input type="number" id="mkEditAmount" step="0.01" />
+        </div>
+        <div>
+          <label for="mkEditStatus">Payment Status</label>
+          <select id="mkEditStatus">
+            <option value="PENDING">PENDING</option>
+            <option value="DONE">DONE</option>
+            <option value="BLOCKED SEAT">BLOCKED SEAT</option>
+          </select>
+        </div>
+        <div>
+          <label for="mkEditPayDate">Payment Received Date</label>
+          <input type="date" id="mkEditPayDate" />
+        </div>
+        <div>
+          <label for="mkEditPayMode">Payment Mode</label>
+          <select id="mkEditPayMode">
+            <option value="">-- Select --</option>
+            <option value="Cash">Cash</option>
+            <option value="Online">Online</option>
+            <option value="UPI">UPI</option>
+            <option value="Bank">Bank</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="mkEditRemark">Remark</label>
+          <textarea id="mkEditRemark" rows="2" placeholder="Payment remark..."></textarea>
+        </div>
+        <div class="full">
+          <label for="mkEditNote">Personal Note</label>
+          <input type="text" id="mkEditNote" placeholder="Optional note..." />
+        </div>
+      </div>
+      <div class="mark-modal-actions">
+        <span style="font-size:11px;color:var(--muted);">Auto-saves to browser storage</span>
+        <div class="mark-modal-actions-right">
+          <button type="button" onclick="closeMarkedEditModal()">Cancel</button>
+          <button type="submit" class="primary">Save Changes</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+</body></html>`;
 
       const blob = new Blob([xls], { type: 'application/vnd.ms-excel;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
@@ -5785,6 +5987,330 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }
+  
+    /* === Index v24: Full Hisab Kitab Editing & Marked-Only Excel Export === */
+    let MARKED_SELECTED_KEYS = new Set();
+
+    function ensureMarkHisabFields(key, v) {
+      const base = Object.assign({}, v || {});
+      if (!base.hk) {
+        let matched = null;
+        if (Array.isArray(DATA.tickets_all)) {
+          matched = DATA.tickets_all.find(t => ticketMarkKey(t) === key);
+        }
+        if (matched) {
+          base.hk = {
+            date: matched.date || '',
+            direction: matched.direction || '',
+            agent: matched.agent || '',
+            boarding: matched.boarding || '',
+            dropping: matched.dropping || '',
+            seat_numbers: matched.seat_numbers || '',
+            single_seats: Number(matched.single_seats || 0),
+            sharing_seats: Number(matched.sharing_seats || 0),
+            seats: Number(matched.seats || 0),
+            amount: Number(matched.amount || 0),
+            status: matched.status || 'PENDING',
+            payment_date: matched.payment_date || '',
+            payment_type: matched.payment_type || '',
+            remark: matched.remark || ''
+          };
+        } else {
+          let expMatch = null;
+          if (Array.isArray(DATA.expenses_all)) {
+            expMatch = DATA.expenses_all.find(r => expenseMarkKey(r) === key);
+          }
+          if (expMatch) {
+            base.hk = {
+              date: expMatch.date || '',
+              direction: expMatch.direction || '',
+              agent: expMatch.category || '',
+              boarding: expMatch.vendor || '',
+              dropping: '',
+              seat_numbers: '',
+              single_seats: 0,
+              sharing_seats: 0,
+              seats: 1,
+              amount: Number(expMatch.amount || 0),
+              status: expMatch.paid === 'Yes' ? 'DONE' : 'PENDING',
+              payment_date: '',
+              payment_type: '',
+              remark: expMatch.remark || ''
+            };
+          } else {
+            base.hk = {
+              date: '', direction: '', agent: base.label || '', boarding: '', dropping: '',
+              seat_numbers: '', single_seats: 0, sharing_seats: 0, seats: 0, amount: 0,
+              status: 'PENDING', payment_date: '', payment_type: '', remark: base.note || ''
+            };
+          }
+        }
+      }
+      return base;
+    }
+
+    function toggleMarkedRowSelect(key, checked) {
+      if (checked) MARKED_SELECTED_KEYS.add(key);
+      else MARKED_SELECTED_KEYS.delete(key);
+      const tr = document.querySelector(`tr[data-mk-row="${CSS.escape(key)}"]`);
+      if (tr) tr.classList.toggle('mk-selected', checked);
+      updateMarkedSelectSummary();
+    }
+
+    function toggleMarkedSelectAll(checked) {
+      document.querySelectorAll('.mk-row-cb').forEach(cb => {
+        cb.checked = checked;
+        const k = cb.dataset.key;
+        if (k) {
+          if (checked) MARKED_SELECTED_KEYS.add(k);
+          else MARKED_SELECTED_KEYS.delete(k);
+          const tr = cb.closest('tr');
+          if (tr) tr.classList.toggle('mk-selected', checked);
+        }
+      });
+      updateMarkedSelectSummary();
+    }
+
+    function updateMarkedSelectSummary() {
+      const btn = document.getElementById('btnExportMarkedExcel');
+      if (btn) {
+        const cnt = MARKED_SELECTED_KEYS.size;
+        btn.textContent = cnt > 0 ? `Export Excel (${cnt} Selected)` : 'Export Excel (Marked Only)';
+      }
+    }
+
+    function openMarkedEditModal(key) {
+      const marks = loadMarks();
+      const raw = marks[key];
+      if (!raw) return;
+      const entry = ensureMarkHisabFields(key, raw);
+      const hk = entry.hk;
+      document.getElementById('mkEditKey').value = key;
+      document.getElementById('mkEditDate').value = hk.date || '';
+      document.getElementById('mkEditDir').value = hk.direction || '';
+      document.getElementById('mkEditAgent').value = hk.agent || '';
+      document.getElementById('mkEditBoarding').value = hk.boarding || '';
+      document.getElementById('mkEditDropping').value = hk.dropping || '';
+      document.getElementById('mkEditSeatsNo').value = hk.seat_numbers || '';
+      document.getElementById('mkEditSingle').value = hk.single_seats || 0;
+      document.getElementById('mkEditSharing').value = hk.sharing_seats || 0;
+      document.getElementById('mkEditSeatsCnt').value = hk.seats || 0;
+      document.getElementById('mkEditAmount').value = hk.amount || 0;
+      document.getElementById('mkEditStatus').value = hk.status || 'PENDING';
+      document.getElementById('mkEditPayDate').value = hk.payment_date || '';
+      document.getElementById('mkEditPayMode').value = hk.payment_type || '';
+      document.getElementById('mkEditRemark').value = hk.remark || '';
+      document.getElementById('mkEditTag').value = entry.tag || 'imp';
+      document.getElementById('mkEditNote').value = entry.note || '';
+      document.getElementById('mkEditModalBackdrop').classList.add('open');
+    }
+
+    function closeMarkedEditModal() {
+      const el = document.getElementById('mkEditModalBackdrop');
+      if (el) el.classList.remove('open');
+    }
+
+    function saveMarkedEditModal(ev) {
+      if (ev) ev.preventDefault();
+      const key = document.getElementById('mkEditKey').value;
+      if (!key) return;
+      const marks = loadMarks();
+      const existing = marks[key] || {};
+      const hk = {
+        date: (document.getElementById('mkEditDate').value || '').trim(),
+        direction: (document.getElementById('mkEditDir').value || '').trim(),
+        agent: (document.getElementById('mkEditAgent').value || '').trim(),
+        boarding: (document.getElementById('mkEditBoarding').value || '').trim(),
+        dropping: (document.getElementById('mkEditDropping').value || '').trim(),
+        seat_numbers: (document.getElementById('mkEditSeatsNo').value || '').trim(),
+        single_seats: Number(document.getElementById('mkEditSingle').value || 0),
+        sharing_seats: Number(document.getElementById('mkEditSharing').value || 0),
+        seats: Number(document.getElementById('mkEditSeatsCnt').value || 0),
+        amount: Number(document.getElementById('mkEditAmount').value || 0),
+        status: document.getElementById('mkEditStatus').value || 'PENDING',
+        payment_date: (document.getElementById('mkEditPayDate').value || '').trim(),
+        payment_type: (document.getElementById('mkEditPayMode').value || '').trim(),
+        remark: (document.getElementById('mkEditRemark').value || '').trim()
+      };
+      const tag = document.getElementById('mkEditTag').value || 'imp';
+      const note = (document.getElementById('mkEditNote').value || '').trim();
+      marks[key] = Object.assign({}, existing, {
+        tag,
+        note,
+        label: `${hk.agent || existing.label || 'Marked'} · ${hk.seats || 0} Seat(s)`,
+        sub: `${fmtDMY(hk.date)} · ${hk.direction || ''} · Seats: ${hk.seat_numbers || '-'}`,
+        hk,
+        updatedAt: new Date().toISOString()
+      });
+      saveMarks(marks);
+      closeMarkedEditModal();
+      renderActiveTab();
+    }
+
+    function removeMarkedRow(key) {
+      if (!confirm('Remove this marked entry?')) return;
+      const marks = loadMarks();
+      delete marks[key];
+      MARKED_SELECTED_KEYS.delete(key);
+      saveMarks(marks);
+      renderActiveTab();
+    }
+
+    function exportMarkedExcel() {
+      const marks = loadMarks();
+      let entries = Object.entries(marks).sort((a, b) => String(b[1].updatedAt || '').localeCompare(String(a[1].updatedAt || '')));
+      if (MARKED_SELECTED_KEYS.size > 0) {
+        entries = entries.filter(([k]) => MARKED_SELECTED_KEYS.has(k));
+      }
+      if (!entries.length) {
+        alert('Marked tab me koi data nahi hai export karne ke liye.');
+        return;
+      }
+      const xEsc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const headers = [
+        'SL. NO.', 'DATE', 'TRIP DIRECTION', 'AGENT NAME', 'BOARDING → DROPPING',
+        'SEAT NUMBERS', 'SINGLE / SHARING', 'SEATS', 'AMOUNT',
+        'PAYMENT STATUS', 'PAYMENT RECEIVED DATE', 'PAYMENT MODE', 'REMARK', 'MARK TAG', 'NOTE'
+      ];
+      let htmlDoc = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8" /></head><body>';
+      htmlDoc += '<table border="1" style="border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:11pt;">';
+      htmlDoc += '<thead><tr>' + headers.map(h => `<th style="background:#1e3a5f;color:#fef08a;font-weight:bold;padding:6px 8px;">${xEsc(h)}</th>`).join('') + '</tr></thead><tbody>';
+      entries.forEach(([key, raw], idx) => {
+        const entry = ensureMarkHisabFields(key, raw);
+        const hk = entry.hk;
+        const route = (hk.boarding || hk.dropping) ? `${hk.boarding || '-'} -> ${hk.dropping || '-'}` : '-';
+        const sd = `Single: ${hk.single_seats || 0} / Sharing: ${hk.sharing_seats || 0}`;
+        const stBg = hk.status === 'DONE' ? '#dcfce7' : (hk.status === 'PENDING' ? '#fee2e2' : '#f1f5f9');
+        const rowVals = [
+          idx + 1,
+          hk.date ? fmtDMY(hk.date) : '',
+          hk.direction || '',
+          hk.agent || '',
+          route,
+          hk.seat_numbers || '',
+          sd,
+          hk.seats || 0,
+          hk.amount || 0,
+          hk.status || '',
+          hk.payment_date ? fmtDMY(hk.payment_date) : '',
+          hk.payment_type || '',
+          hk.remark || '',
+          (MARK_META[entry.tag] ? MARK_META[entry.tag].label : entry.tag || ''),
+          entry.note || ''
+        ];
+        htmlDoc += '<tr>' + rowVals.map((val, cIdx) => {
+          const extra = cIdx === 9 ? `background:${stBg};font-weight:bold;` : '';
+          return `<td style="padding:5px 7px;${extra}">${xEsc(val)}</td>`;
+        }).join('') + '</tr>';
+      });
+      htmlDoc += '</tbody></table></body></html>';
+      const blob = new Blob(['\ufeff', htmlDoc], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const d = new Date();
+      const stamp = `${String(d.getDate()).padStart(2,'0')}-${String(d.getMonth()+1).padStart(2,'0')}-${d.getFullYear()}`;
+      a.download = `Potiyavala_Marked_HISAB_KITAB_${stamp}.xls`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    /* Override renderMarkedTabHtml with full editable Hisab Kitab table + Export Excel (Marked Only) */
+    renderMarkedTabHtml = function() {
+      const marks = loadMarks();
+      const entries = Object.entries(marks).sort((a, b) => String(b[1].updatedAt || '').localeCompare(String(a[1].updatedAt || '')));
+      const counts = { all: entries.length, imp: 0, verified: 0, followup: 0, hold: 0 };
+      entries.forEach(([, v]) => { if (counts[v.tag] !== undefined) counts[v.tag]++; });
+      const shown = ACTIVE_MARK_FILTER === 'all' ? entries : entries.filter(([, v]) => v.tag === ACTIVE_MARK_FILTER);
+
+      const banner = buildSummaryBanner(
+        'total',
+        'MARKED ENTRIES · FULL HISAB KITAB EDITOR',
+        String(counts.all),
+        'c-amber',
+        `★ IMP: ${counts.imp} · ✓ VERIFIED: ${counts.verified} · ⚑ FOLLOW-UP: ${counts.followup} · ● HOLD: ${counts.hold}`
+      );
+      const toolbar = `<div class="marked-toolbar">
+        <div class="marked-filter-pills">
+          <button type="button" class="marked-filter-pill ${ACTIVE_MARK_FILTER==='all'?'active':''}" onclick="setMarkedFilter('all')">All (${counts.all})</button>
+          <button type="button" class="marked-filter-pill ${ACTIVE_MARK_FILTER==='imp'?'active':''}" onclick="setMarkedFilter('imp')">★ IMP (${counts.imp})</button>
+          <button type="button" class="marked-filter-pill ${ACTIVE_MARK_FILTER==='verified'?'active':''}" onclick="setMarkedFilter('verified')">✓ VERIFIED (${counts.verified})</button>
+          <button type="button" class="marked-filter-pill ${ACTIVE_MARK_FILTER==='followup'?'active':''}" onclick="setMarkedFilter('followup')">⚑ FOLLOW-UP (${counts.followup})</button>
+          <button type="button" class="marked-filter-pill ${ACTIVE_MARK_FILTER==='hold'?'active':''}" onclick="setMarkedFilter('hold')">● HOLD (${counts.hold})</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+          <button type="button" id="btnExportMarkedExcel" class="btn-excel-export" style="padding:6px 12px;font-size:11.5px;" onclick="exportMarkedExcel()">${MARKED_SELECTED_KEYS.size > 0 ? `Export Excel (${MARKED_SELECTED_KEYS.size} Selected)` : 'Export Excel (Marked Only)'}</button>
+          <button type="button" onclick="exportMarksJson()" style="padding:5px 10px;font-size:11px;">Export JSON</button>
+          <button type="button" onclick="document.getElementById('markImportInput').click()" style="padding:5px 10px;font-size:11px;">Import JSON</button>
+          <button type="button" class="mark-del-btn" onclick="clearAllMarks()" style="padding:5px 10px;font-size:11px;">Clear All</button>
+        </div>
+      </div>`;
+      if (!shown.length) {
+        return banner + toolbar + `<div class="brand-sub" style="text-align:center;padding:24px 10px;">Koi mark abhi saved nahi hai. Expenses, Udhari, Agent rows ya Seat Breakdown popup se <strong>☆ Mark</strong> button dabayein.</div>`;
+      }
+      const allChecked = shown.every(([k]) => MARKED_SELECTED_KEYS.has(k));
+      const rowsHtml = shown.map(([key, raw], idx) => {
+        const entry = ensureMarkHisabFields(key, raw);
+        const hk = entry.hk;
+        const meta = MARK_META[entry.tag] || MARK_META.imp;
+        const isSel = MARKED_SELECTED_KEYS.has(key);
+        const safeKeyAttr = esc(key).replace(/'/g, '&#39;');
+        const route = (hk.boarding || hk.dropping) ? `${hk.boarding || '-'} → ${hk.dropping || '-'}` : '-';
+        const sd = `S:${hk.single_seats || 0} / D:${hk.sharing_seats || 0}`;
+        const stBadge = hk.status === 'DONE'
+          ? '<span class="badge badge-done">DONE</span>'
+          : (hk.status === 'BLOCKED SEAT' ? '<span class="badge badge-sky">BLOCKED</span>' : '<span class="badge badge-pending">PENDING</span>');
+        return `<tr data-mk-row="${esc(key)}" class="${isSel ? 'mk-selected' : ''}">
+          <td style="text-align:center;"><input type="checkbox" class="mk-cb mk-row-cb" data-key="${esc(key)}" ${isSel ? 'checked' : ''} onchange="toggleMarkedRowSelect('${safeKeyAttr}', this.checked)" /></td>
+          <td style="text-align:center;">${idx + 1}</td>
+          <td style="text-align:center;"><span class="mark-btn ${meta.cls}" style="cursor:default;font-size:9.5px;padding:2px 6px;">${meta.icon} ${meta.label}</span></td>
+          <td>${esc(hk.date ? fmtDMY(hk.date) : '-')}</td>
+          <td>${renderDirBadges(hk.direction || '-')}</td>
+          <td><strong>${esc(hk.agent || '-')}</strong></td>
+          <td>${esc(route)}</td>
+          <td>${formatSeatNumbersInline(hk.seat_numbers || '-')}</td>
+          <td style="text-align:center;">${esc(sd)}</td>
+          <td class="num"><strong>${hk.seats || 0}</strong></td>
+          <td class="num ${hk.status==='DONE'?'c-green':'c-red'}"><strong>${fmtINR(hk.amount || 0)}</strong></td>
+          <td style="text-align:center;">${stBadge}</td>
+          <td style="text-align:center;">${hk.payment_date ? `<strong class="c-sky">${esc(fmtDMY(hk.payment_date))}</strong>` : '-'}</td>
+          <td style="text-align:center;">${hk.payment_type ? `<span class="badge badge-sky">${esc(hk.payment_type)}</span>` : '-'}</td>
+          <td style="max-width:190px;white-space:normal;">${esc(hk.remark || entry.note || '-')}</td>
+          <td style="text-align:center;white-space:nowrap;">
+            <button type="button" class="mk-edit-btn" onclick="openMarkedEditModal('${safeKeyAttr}')">Edit</button>
+            <button type="button" class="mark-del-btn" style="padding:4px 7px;font-size:10px;margin-left:3px;" onclick="removeMarkedRow('${safeKeyAttr}')">✕</button>
+          </td>
+        </tr>`;
+      }).join('');
+      return banner + toolbar + `<div class="marked-table-wrap">
+        <table class="marked-hk-tbl">
+          <thead>
+            <tr>
+              <th><input type="checkbox" class="mk-cb" ${allChecked ? 'checked' : ''} onchange="toggleMarkedSelectAll(this.checked)" title="Select All" /></th>
+              <th>SL</th>
+              <th>TAG</th>
+              <th>DATE</th>
+              <th>TRIP</th>
+              <th>AGENT NAME</th>
+              <th>BOARDING → DROPPING</th>
+              <th>SEAT NUMBERS</th>
+              <th>S / D</th>
+              <th>SEATS</th>
+              <th>AMOUNT</th>
+              <th>STATUS</th>
+              <th>PAY DATE</th>
+              <th>MODE</th>
+              <th>REMARK</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>`;
+    };
+
   </script>
 
 </body>
