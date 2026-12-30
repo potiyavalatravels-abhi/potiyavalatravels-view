@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <title>Potiyavala Travels — Owner Dashboard (v13)</title>
+  <title>Potiyavala Travels — Owner Dashboard (v14)</title>
   <style>
     :root {
       --bg: #060c18;
@@ -3183,7 +3183,7 @@
       <div class="header-actions">
         <div class="meta-stack">
           <span class="status-chip" id="uiUpdated">Excel Updated: 30-Dec-2026 12:16 AM IST</span>
-          <span class="patch-note-chip" id="uiPatchNote">Index v13 Patched: 30-12-2026 · 03.36 PM IST</span>
+          <span class="patch-note-chip" id="uiPatchNote">Index v14 Patched: 30-12-2026 · 03.44 PM IST</span>
           <span style="font-size:8.5px;color:var(--muted);opacity:0.85;letter-spacing:0.01em;margin-top:-2px;">Filter Updated</span>
         </div>
         <div class="controls-row">
@@ -3525,7 +3525,7 @@
       const uChip = document.getElementById('uiUpdated');
       const pChip = document.getElementById('uiPatchNote');
       if (uChip) uChip.textContent = (isHi ? 'एक्सेल अपडेट: ' : 'Excel Updated: ') + (DATA.last_updated || '28-Dec-2026 09:24 PM IST');
-      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v10 पैच: ' : 'Index v13 Patched: ') + '30-12-2026 · 02.00 PM IST';
+      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v14 पैच: ' : 'Index v14 Patched: ') + '30-12-2026 · 03.44 PM IST';
       const labels = isHi
         ? { overview: 'ओवरव्यू', income: 'आय', expenses: 'खर्च', udhari: 'उधारी', pnl: 'लाभ / हानि', seats: 'सीट व एजेंट', pending: 'पेंडिंग एजेंट', received: 'प्राप्त एजेंट' }
         : { overview: 'Overview', income: 'Income', expenses: 'Expenses', udhari: 'Udhari', pnl: 'Profit / Loss', seats: 'Seat & Agent', pending: 'Pending Agent', received: 'Received Agent' };
@@ -4090,11 +4090,11 @@
         const earnSeatTot = earnRows.reduce((s, r) => s + getDateTotalSeats(r.date), 0);
         const banner = buildSummaryBanner('done', 'TOTAL EARNINGS', fmtINR(earnTot), 'c-green', `Total Number of Trips = ${earnRows.length} · Total Seats = ${earnSeatTot}`);
         const totalRow = earnRows.length
-          ? `<tr class="total-sum-row" onclick="openDrawer('earnings')"><td><strong class="dbl-ul">TOTAL</strong></td><td>-</td><td><span class="badge badge-sky">ALL AGENTS TOTAL</span></td><td class="num c-green"><span style="display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;white-space:nowrap;"><strong class="dbl-ul">${fmtINR(earnTot)}</strong><span class="badge badge-done">${earnSeatTot} SEATS</span></span></td><td>Total earnings</td></tr>`
+          ? `<tr class="total-sum-row" onclick="openDrawer('earnings')"><td><strong class="dbl-ul">TOTAL</strong></td><td>-</td><td><span class="badge badge-sky">ALL AGENTS TOTAL</span></td><td class="num c-green"><strong class="dbl-ul">${fmtINR(earnTot)}</strong></td><td style="text-align:center;"><span class="badge badge-done">${earnSeatTot} SEATS</span></td><td>Total earnings</td></tr>`
           : '';
         el.innerHTML = banner + iFilterBar + `<div class="panel-head"><h3>Earnings by Date &amp; Trip Direction</h3><span class="badge badge-done">${earnRows.length} Trips</span></div>
-          <div class="table-wrap"><table><thead><tr><th>Date</th><th>Direction</th><th>Agents Total</th><th class="num">Income</th><th>Note</th></tr></thead><tbody>` +
-          (earnRows.map(r => `<tr class="row-done" onclick="openDrawer('earnings')"><td>${esc(fmtDMY(r.date))}</td><td><span class="badge ${dirBadgeCls(r.direction)}">${esc(r.direction)}</span></td><td>${buildDateAgentBreakdown(r.date)}</td><td class="num c-green"><span style="display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;white-space:nowrap;"><strong>${fmtINR(r.income)}</strong><span class="badge badge-done">${getDateTotalSeats(r.date)} SEATS</span></span></td><td>${esc(r.note)}</td></tr>`).join('') || `<tr><td colspan="5">No earnings match selected filters.</td></tr>`) +
+          <div class="table-wrap"><table><thead><tr><th>Date</th><th>Direction</th><th>Agents Total</th><th class="num">Income</th><th style="text-align:center;">TOTAL SEATS</th><th>Note</th></tr></thead><tbody>` +
+          (earnRows.map(r => `<tr class="row-done" onclick="openDrawer('earnings')"><td>${esc(fmtDMY(r.date))}</td><td><span class="badge ${dirBadgeCls(r.direction)}">${esc(r.direction)}</span></td><td>${buildDateAgentBreakdown(r.date)}</td><td class="num c-green"><strong>${fmtINR(r.income)}</strong></td><td style="text-align:center;"><span class="badge badge-done">${getDateTotalSeats(r.date)} SEATS</span></td><td>${esc(r.note)}</td></tr>`).join('') || `<tr><td colspan="6">No earnings match selected filters.</td></tr>`) +
           totalRow +
           `</tbody></table></div>`;
       } else if (currentTab === 'expenses') {
@@ -4403,7 +4403,7 @@
             <span class="p-banner-title">Potiyavala Travels — Financial Report</span>
           </div>
           <div class="p-banner-meta-right">
-            <div>Build: <strong style="color:#fde68a;">v13</strong> · Excel: <strong style="color:#fde68a;">${esc(DATA.excel_version || 'v83_30.12.2026.12.00AM')}</strong></div>
+            <div>Build: <strong style="color:#fde68a;">v14</strong> · Excel: <strong style="color:#fde68a;">${esc(DATA.excel_version || 'v83_30.12.2026.12.00AM')}</strong></div>
             <div>Printed: <strong>${esc(printDateStr)}</strong></div>
           </div>
         </div>
@@ -4423,7 +4423,7 @@
       const earnPdfSeatTot = f.earn.reduce((s, r) => s + getDateTotalSeats(r.date), 0);
       const earnBox = `<div class="p-box"><div class="p-title g">Earnings by Date &amp; Trip Direction</div>` +
         pSecBanner('g', 'TOTAL EARNINGS', fmtINR(earnSum), `Total Number of Trips = ${f.earn.length} · Total Seats = ${earnPdfSeatTot}`) +
-        `<table class="p-table"><thead><tr><th>Date</th><th>Trip</th><th>Agents Total</th><th>Income</th><th>Note</th></tr></thead><tbody>` +
+        `<table class="p-table"><thead><tr><th>Date</th><th>Trip</th><th>Agents Total</th><th>Income</th><th style="text-align:center;">TOTAL SEATS</th><th>Note</th></tr></thead><tbody>` +
         f.earn.map(r => {
           const agList = (DATA.tickets_all || []).filter(t => t.date === r.date && t.status === 'DONE');
           const agMap = new Map();
@@ -4433,7 +4433,7 @@
             if (a > 0 || nm !== 'BLOCKED SEAT') agMap.set(nm, (agMap.get(nm) || 0) + a);
           });
           const agTxt = Array.from(agMap.entries()).filter(([,a]) => a > 0).sort((a,b) => b[1]-a[1]).map(([n,a]) => n + ': ' + fmtINR(a)).join(' | ') || '-';
-          return `<tr><td>${esc(fmtDMY(r.date))}</td><td>${esc(r.direction)}</td><td>${esc(agTxt)}</td><td class="p-done"><span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;"><strong>${fmtINR(r.income)}</strong><span class="badge badge-done" style="padding:1.5px 6px;font-size:7.5px;border-radius:999px;background:#dcfce7 !important;color:#15803d !important;border:1px solid #16a34a !important;">${getDateTotalSeats(r.date)} SEATS</span></span></td><td>${esc(r.note)}</td></tr>`;
+          return `<tr><td>${esc(fmtDMY(r.date))}</td><td>${esc(r.direction)}</td><td>${esc(agTxt)}</td><td class="p-done"><strong>${fmtINR(r.income)}</strong></td><td class="p-done" style="text-align:center;"><span class="badge badge-done" style="padding:1.5px 6px;font-size:7.5px;border-radius:999px;background:#dcfce7 !important;color:#15803d !important;border:1px solid #16a34a !important;">${getDateTotalSeats(r.date)} SEATS</span></td><td>${esc(r.note)}</td></tr>`;
         }).join('') + `</tbody></table></div>`;
       const expBox = `<div class="p-box"><div class="p-title a">Expenses &amp; Udhari (Paid = Green, Unpaid = Red)</div>` +
         pSecBanner('r', 'TOTAL EXPENSES', fmtINR(expSum), `Paid: ${fmtINR(paidSum)} · Udhari: ${fmtINR(unpaidSum)}`) +
