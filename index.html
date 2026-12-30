@@ -2888,11 +2888,11 @@
       width: 60%;
       height: 1px;
       margin: 8px auto 7px;
-      background: linear-gradient(90deg, transparent 0%, rgba(148, 163, 184, 0.10) 50%, transparent 100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(148, 163, 184, 0.40) 50%, transparent 100%);
       border-radius: 999px;
     }
     body.light-theme .seat-pop-divider {
-      background: linear-gradient(90deg, transparent 0%, rgba(15, 23, 42, 0.08) 50%, transparent 100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(15, 23, 42, 0.38) 50%, transparent 100%);
     }
     .seat-pop-pay-row {
       display: flex !important;
@@ -2984,7 +2984,7 @@
       <div class="header-actions">
         <div class="meta-stack">
           <span class="status-chip" id="uiUpdated">Excel Updated: 30-Dec-2026 12:16 AM IST</span>
-          <span class="patch-note-chip" id="uiPatchNote">Index v6 Patched: 30-12-2026 · 02.00 PM IST</span>
+          <span class="patch-note-chip" id="uiPatchNote">Index v8 Patched: 30-12-2026 · 02.41 PM IST</span>
           <span style="font-size:8.5px;color:var(--muted);opacity:0.85;letter-spacing:0.01em;margin-top:-2px;">Filter Updated</span>
         </div>
         <div class="controls-row">
@@ -3326,7 +3326,7 @@
       const uChip = document.getElementById('uiUpdated');
       const pChip = document.getElementById('uiPatchNote');
       if (uChip) uChip.textContent = (isHi ? 'एक्सेल अपडेट: ' : 'Excel Updated: ') + (DATA.last_updated || '28-Dec-2026 09:24 PM IST');
-      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v6 पैच: ' : 'Index v6 Patched: ') + '30-12-2026 · 02.00 PM IST';
+      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v8 पैच: ' : 'Index v6 Patched: ') + '30-12-2026 · 02.00 PM IST';
       const labels = isHi
         ? { overview: 'ओवरव्यू', income: 'आय', expenses: 'खर्च', udhari: 'उधारी', pnl: 'लाभ / हानि', seats: 'सीट व एजेंट', pending: 'पेंडिंग एजेंट', received: 'प्राप्त एजेंट' }
         : { overview: 'Overview', income: 'Income', expenses: 'Expenses', udhari: 'Udhari', pnl: 'Profit / Loss', seats: 'Seat & Agent', pending: 'Pending Agent', received: 'Received Agent' };
