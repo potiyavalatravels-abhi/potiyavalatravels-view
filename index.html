@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <title>Potiyavala Travels — Owner Dashboard (v15)</title>
+  <title>Potiyavala Travels — Owner Dashboard (v16)</title>
   <style>
     :root {
       --bg: #060c18;
@@ -3167,43 +3167,57 @@
     }
 
 
-    /* Index v15: Trip direction to the left of (S:x/D:y) + seat-wise boarding -> dropping pills */
+    /* Index v16: Grouped Boarding -> Dropping route blocks under seats (no per-seat spam) */
     .seat-pop-sd-wrap {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       flex-wrap: nowrap;
     }
-    .seat-pop-stations-list {
-      margin-top: 6px;
+    .seat-pop-route-groups {
+      margin-top: 7px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
+      flex-direction: column;
+      gap: 6px;
     }
-    .seat-pop-station-chip {
+    .seat-pop-route-group {
+      padding: 7px 10px;
+      border-radius: 11px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    body.light-theme .seat-pop-route-group {
+      background: #f1f5f9;
+      border-color: rgba(2, 132, 199, 0.35);
+    }
+    .seat-pop-route-seats {
+      font-size: 12px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+    body.light-theme .seat-pop-route-seats {
+      color: #0f172a;
+    }
+    .seat-pop-route-label {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 3px 9px;
+      gap: 5px;
+      margin-top: 4px;
+      padding: 2.5px 9px;
       border-radius: 999px;
       font-size: 10.5px;
       font-weight: 800;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #bae6fd;
-      line-height: 1.25;
-      word-break: break-word;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #fde68a;
+      letter-spacing: 0.02em;
     }
-    body.light-theme .seat-pop-station-chip {
+    body.light-theme .seat-pop-route-label {
       background: #e0f2fe;
       border-color: #0284c7;
       color: #0369a1;
-    }
-    .seat-pop-station-chip strong {
-      color: #fde68a;
-    }
-    body.light-theme .seat-pop-station-chip strong {
-      color: #92400e;
     }
 
   </style>
@@ -3223,7 +3237,7 @@
       <div class="header-actions">
         <div class="meta-stack">
           <span class="status-chip" id="uiUpdated">Excel Updated: 30-Dec-2026 12:16 AM IST</span>
-          <span class="patch-note-chip" id="uiPatchNote">Index v15 Patched: 30-12-2026 · 03.57 PM IST</span>
+          <span class="patch-note-chip" id="uiPatchNote">Index v16 Patched: 30-12-2026 · 04.10 PM IST</span>
           <span style="font-size:8.5px;color:var(--muted);opacity:0.85;letter-spacing:0.01em;margin-top:-2px;">Filter Updated</span>
         </div>
         <div class="controls-row">
@@ -3565,7 +3579,7 @@
       const uChip = document.getElementById('uiUpdated');
       const pChip = document.getElementById('uiPatchNote');
       if (uChip) uChip.textContent = (isHi ? 'एक्सेल अपडेट: ' : 'Excel Updated: ') + (DATA.last_updated || '28-Dec-2026 09:24 PM IST');
-      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v15 पैच: ' : 'Index v14 Patched: ') + '30-12-2026 · 03.44 PM IST';
+      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v16 पैच: ' : 'Index v14 Patched: ') + '30-12-2026 · 04.10 PM IST';
       const labels = isHi
         ? { overview: 'ओवरव्यू', income: 'आय', expenses: 'खर्च', udhari: 'उधारी', pnl: 'लाभ / हानि', seats: 'सीट व एजेंट', pending: 'पेंडिंग एजेंट', received: 'प्राप्त एजेंट' }
         : { overview: 'Overview', income: 'Income', expenses: 'Expenses', udhari: 'Udhari', pnl: 'Profit / Loss', seats: 'Seat & Agent', pending: 'Pending Agent', received: 'Received Agent' };
@@ -4389,14 +4403,37 @@
             : `<div class="seat-pop-divider"></div>`;
           const brd = String(t.boarding || '').trim() || '-';
           const drp = String(t.dropping || '').trim() || '-';
-          const rawSeats = String(t.seat_numbers || '').trim();
-          const seatTokens = rawSeats && !rawSeats.toUpperCase().startsWith('LOCAL')
-            ? rawSeats.split(',').map(s => s.trim()).filter(Boolean)
-            : [];
+          const rawSeats = String(t.seat_numbers || '').trim() || '-';
+          const routeGroupsMap = new Map();
+          const sameGroupPeers = list.filter(x =>
+            x.date === t.date &&
+            String(x.direction || '').trim() === String(t.direction || '').trim() &&
+            x.status === t.status &&
+            (agentName === '__ALL__' ? true : String(x.agent || '').trim() === String(t.agent || '').trim())
+          );
+          const groupSource = sameGroupPeers.length ? sameGroupPeers : [t];
+          groupSource.forEach(x => {
+            const b = String(x.boarding || '').trim() || '-';
+            const d = String(x.dropping || '').trim() || '-';
+            const key = `${b} → ${d}`;
+            const cur = routeGroupsMap.get(key) || { route: key, seats: [], cnt: 0 };
+            const sn = String(x.seat_numbers || '').trim();
+            if (sn && sn !== '-') cur.seats.push(sn);
+            cur.cnt += Number(x.seats || 0);
+            routeGroupsMap.set(key, cur);
+          });
+          const routeGroups = Array.from(routeGroupsMap.values());
           const stationWiseHtml = !isDone
-            ? (seatTokens.length
-                ? `<div class="seat-pop-stations-list">${seatTokens.map(sn => `<span class="seat-pop-station-chip"><strong>${esc(sn)}:</strong> ${esc(brd)} → ${esc(drp)}</span>`).join('')}</div>`
-                : `<div class="seat-pop-stations-list"><span class="seat-pop-station-chip"><strong>Route:</strong> ${esc(brd)} → ${esc(drp)}</span></div>`)
+            ? `<div class="seat-pop-route-groups">${routeGroups.map(g => {
+                const seatsJoined = g.seats.join(', ') || '-';
+                return `<div class="seat-pop-route-group">
+                  <div class="seat-pop-route-seats">Seats: <strong>${esc(seatsJoined)}</strong>${g.cnt ? ` <span style="opacity:0.8;font-size:10.5px;">(${g.cnt})</span>` : ''}</div>
+                  <div class="seat-pop-route-label">(${esc(g.route)})</div>
+                </div>`;
+              }).join('')}</div>`
+            : '';
+          const seatsHeaderHtml = isDone
+            ? `<div class="seat-pop-seats-bold" style="margin-top:4px;">Seats: <strong>${esc(rawSeats)}</strong></div>`
             : '';
           return `<div class="seat-pop-item">
             <div class="seat-pop-item-top">
@@ -4405,7 +4442,7 @@
             </div>
             <div class="seat-pop-divider"></div>
             ${payMetaBlock}
-            <div class="seat-pop-seats-bold" style="margin-top:4px;">Seats: <strong>${esc(t.seat_numbers || '-')}</strong></div>
+            ${seatsHeaderHtml}
             ${stationWiseHtml}
             ${(() => {
               const rawRemark = String(t.remark || '').trim();
@@ -4456,7 +4493,7 @@
             <span class="p-banner-title">Potiyavala Travels — Financial Report</span>
           </div>
           <div class="p-banner-meta-right">
-            <div>Build: <strong style="color:#fde68a;">v15</strong> · Excel: <strong style="color:#fde68a;">${esc(DATA.excel_version || 'v83_30.12.2026.12.00AM')}</strong></div>
+            <div>Build: <strong style="color:#fde68a;">v16</strong> · Excel: <strong style="color:#fde68a;">${esc(DATA.excel_version || 'v83_30.12.2026.12.00AM')}</strong></div>
             <div>Printed: <strong>${esc(printDateStr)}</strong></div>
           </div>
         </div>
