@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <title>Potiyavala Travels — Owner Dashboard (v14)</title>
+  <title>Potiyavala Travels — Owner Dashboard (v15)</title>
   <style>
     :root {
       --bg: #060c18;
@@ -3166,6 +3166,46 @@
       #printSheet .p-banner { break-inside: avoid !important; page-break-inside: avoid !important; }
     }
 
+
+    /* Index v15: Trip direction to the left of (S:x/D:y) + seat-wise boarding -> dropping pills */
+    .seat-pop-sd-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+    .seat-pop-stations-list {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .seat-pop-station-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    body.light-theme .seat-pop-station-chip {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #0369a1;
+    }
+    .seat-pop-station-chip strong {
+      color: #fde68a;
+    }
+    body.light-theme .seat-pop-station-chip strong {
+      color: #92400e;
+    }
+
   </style>
 </head>
 <body class="locked">
@@ -3183,7 +3223,7 @@
       <div class="header-actions">
         <div class="meta-stack">
           <span class="status-chip" id="uiUpdated">Excel Updated: 30-Dec-2026 12:16 AM IST</span>
-          <span class="patch-note-chip" id="uiPatchNote">Index v14 Patched: 30-12-2026 · 03.44 PM IST</span>
+          <span class="patch-note-chip" id="uiPatchNote">Index v15 Patched: 30-12-2026 · 03.57 PM IST</span>
           <span style="font-size:8.5px;color:var(--muted);opacity:0.85;letter-spacing:0.01em;margin-top:-2px;">Filter Updated</span>
         </div>
         <div class="controls-row">
@@ -3525,7 +3565,7 @@
       const uChip = document.getElementById('uiUpdated');
       const pChip = document.getElementById('uiPatchNote');
       if (uChip) uChip.textContent = (isHi ? 'एक्सेल अपडेट: ' : 'Excel Updated: ') + (DATA.last_updated || '28-Dec-2026 09:24 PM IST');
-      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v14 पैच: ' : 'Index v14 Patched: ') + '30-12-2026 · 03.44 PM IST';
+      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v15 पैच: ' : 'Index v14 Patched: ') + '30-12-2026 · 03.44 PM IST';
       const labels = isHi
         ? { overview: 'ओवरव्यू', income: 'आय', expenses: 'खर्च', udhari: 'उधारी', pnl: 'लाभ / हानि', seats: 'सीट व एजेंट', pending: 'पेंडिंग एजेंट', received: 'प्राप्त एजेंट' }
         : { overview: 'Overview', income: 'Income', expenses: 'Expenses', udhari: 'Udhari', pnl: 'Profit / Loss', seats: 'Seat & Agent', pending: 'Pending Agent', received: 'Received Agent' };
@@ -4341,19 +4381,32 @@
           const dCnt = Number(t.sharing_seats || 0);
           const sdText = `(S:${sCnt}/D:${dCnt})`;
           const sdBadge = `<span class="seat-pop-sd-pill ${isDone ? '' : 'pend'}" title="Single &amp; Sharing Seats">${esc(sdText)}</span>`;
+          const sdWithDir = `<span class="seat-pop-sd-wrap">${dirBadge}${sdBadge}</span>`;
           const payTypeBadge = (isDone && t.payment_type) ? `<span class="badge badge-sky seat-pop-pay-mode">${esc(t.payment_type)}</span>` : '';
           const payAmtHtml = (isDone && Number(t.amount || 0) > 0) ? `<strong class="c-green seat-pop-pay-amt">${fmtINR(t.amount)}</strong>` : '';
           const payMetaBlock = isDone
             ? `<div class="seat-pop-pay-row"><span class="seat-pop-pay-left">${recDateInline}${payTypeBadge}</span>${payAmtHtml}</div><div class="seat-pop-divider"></div>`
             : `<div class="seat-pop-divider"></div>`;
+          const brd = String(t.boarding || '').trim() || '-';
+          const drp = String(t.dropping || '').trim() || '-';
+          const rawSeats = String(t.seat_numbers || '').trim();
+          const seatTokens = rawSeats && !rawSeats.toUpperCase().startsWith('LOCAL')
+            ? rawSeats.split(',').map(s => s.trim()).filter(Boolean)
+            : [];
+          const stationWiseHtml = !isDone
+            ? (seatTokens.length
+                ? `<div class="seat-pop-stations-list">${seatTokens.map(sn => `<span class="seat-pop-station-chip"><strong>${esc(sn)}:</strong> ${esc(brd)} → ${esc(drp)}</span>`).join('')}</div>`
+                : `<div class="seat-pop-stations-list"><span class="seat-pop-station-chip"><strong>Route:</strong> ${esc(brd)} → ${esc(drp)}</span></div>`)
+            : '';
           return `<div class="seat-pop-item">
             <div class="seat-pop-item-top">
-              <span class="seat-pop-top-left seat-pop-date">&#128197; <strong>${esc(fmtDMY(t.date))}</strong>${dirBadge}${agLabel}</span>
-              <span class="seat-pop-top-right">${sdBadge}<span class="badge ${isDone ? 'badge-done' : 'badge-pending'}">${Number(t.seats || 0)} SEAT${Number(t.seats || 0) > 1 ? 'S' : ''}</span></span>
+              <span class="seat-pop-top-left seat-pop-date">&#128197; <strong>${esc(fmtDMY(t.date))}</strong>${agLabel}</span>
+              <span class="seat-pop-top-right">${sdWithDir}<span class="badge ${isDone ? 'badge-done' : 'badge-pending'}">${Number(t.seats || 0)} SEAT${Number(t.seats || 0) > 1 ? 'S' : ''}</span></span>
             </div>
             <div class="seat-pop-divider"></div>
             ${payMetaBlock}
             <div class="seat-pop-seats-bold" style="margin-top:4px;">Seats: <strong>${esc(t.seat_numbers || '-')}</strong></div>
+            ${stationWiseHtml}
             ${(() => {
               const rawRemark = String(t.remark || '').trim();
               const rawNote = String(t.note || '').trim();
@@ -4403,7 +4456,7 @@
             <span class="p-banner-title">Potiyavala Travels — Financial Report</span>
           </div>
           <div class="p-banner-meta-right">
-            <div>Build: <strong style="color:#fde68a;">v14</strong> · Excel: <strong style="color:#fde68a;">${esc(DATA.excel_version || 'v83_30.12.2026.12.00AM')}</strong></div>
+            <div>Build: <strong style="color:#fde68a;">v15</strong> · Excel: <strong style="color:#fde68a;">${esc(DATA.excel_version || 'v83_30.12.2026.12.00AM')}</strong></div>
             <div>Printed: <strong>${esc(printDateStr)}</strong></div>
           </div>
         </div>
