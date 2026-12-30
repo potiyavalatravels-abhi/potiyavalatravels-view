@@ -2967,363 +2967,195 @@
       }
     }
 
-
-    /* === Index v9: Zero-Horizontal-Scroll Mobile/Android Card Layout (PC Unchanged) === */
-    body.android-layout .table-wrap,
-    body.android-layout .branch-table-wrap,
-    body.android-layout #drawerBody {
-      overflow-x: visible !important;
-      width: 100% !important;
-    }
-    body.android-layout .agent-meta {
-      flex-wrap: wrap !important;
-      gap: 6px !important;
-      width: 100%;
-    }
-    body.android-layout .agent-meta .amt-col {
-      min-width: 0 !important;
-      margin-left: auto;
-    }
-    /* Overview excel-tbl -> Compact 2-tier Cards */
-    body.android-layout .excel-tbl,
-    body.android-layout .excel-tbl tbody {
-      display: block !important;
-      width: 100% !important;
-    }
-    body.android-layout .excel-tbl thead {
-      display: none !important;
-    }
-    body.android-layout .excel-tbl tr {
-      display: grid !important;
-      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-      gap: 6px 8px !important;
-      align-items: center !important;
-      width: 100% !important;
-      margin-bottom: 10px !important;
-      padding: 10px 10px !important;
-      border-radius: 14px !important;
-      background: rgba(18, 33, 61, 0.72) !important;
-      border: 1px solid rgba(148, 163, 184, 0.25) !important;
-      box-sizing: border-box !important;
-    }
-    body.light-theme.android-layout .excel-tbl tr {
-      background: #ffffff !important;
-      border-color: #cbd5e1 !important;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06) !important;
-    }
-    body.android-layout .excel-tbl tr:has(td[colspan]) {
-      display: none !important;
-    }
-    body.android-layout .excel-tbl tr.total-sum-row {
-      background: linear-gradient(135deg, rgba(37, 34, 27, 0.98), rgba(48, 41, 24, 0.98)) !important;
-      border: 1.5px solid #a16207 !important;
-    }
-    body.android-layout .excel-tbl tr td {
-      display: flex !important;
-      flex-direction: column !important;
-      align-items: center !important;
-      justify-content: center !important;
-      text-align: center !important;
-      padding: 4px 2px !important;
-      border: none !important;
-      background: transparent !important;
-      box-shadow: none !important;
-      white-space: normal !important;
-      min-width: 0 !important;
-      font-size: 12.5px !important;
-    }
-    body.android-layout .excel-tbl tr td:nth-child(1) {
-      grid-column: 1 / 3 !important;
-      align-items: flex-start !important;
-      text-align: left !important;
-      font-size: 14px !important;
-      padding-bottom: 6px !important;
-      border-bottom: 1px dashed rgba(148, 163, 184, 0.25) !important;
-    }
-    body.android-layout .excel-tbl tr td:nth-child(2) {
-      grid-column: 3 / 4 !important;
-      align-items: flex-end !important;
-      text-align: right !important;
-      padding-bottom: 6px !important;
-      border-bottom: 1px dashed rgba(148, 163, 184, 0.25) !important;
-    }
-    body.android-layout .excel-tbl tr td:nth-child(3)::before,
-    body.android-layout .excel-tbl tr td:nth-child(4)::before,
-    body.android-layout .excel-tbl tr td:nth-child(5)::before {
-      display: block;
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 3px;
-      text-transform: uppercase;
-    }
-    body.android-layout .excel-tbl tr td:nth-child(3)::before { content: "RECEIVED"; }
-    body.android-layout .excel-tbl tr td:nth-child(4)::before { content: "PENDING"; }
-    body.android-layout .excel-tbl tr td:nth-child(5)::before { content: "AMOUNT"; }
-    body.android-layout .excel-tbl tr td:nth-child(3):empty::after,
-    body.android-layout .excel-tbl tr td:nth-child(4):empty::after,
-    body.android-layout .excel-tbl tr td:nth-child(5):empty::after {
-      content: "—";
-      color: var(--muted);
-      font-size: 11px;
-    }
-    body.android-layout .excel-tbl tr.total-sum-row td:first-child,
-    body.android-layout .excel-tbl tr.total-sum-row td:last-child {
-      border-left: none !important;
-      border-right: none !important;
-    }
-    body.android-layout .excel-tbl tr.total-sum-row .amt-tot-pill {
-      font-size: 11.5px !important;
-      padding: 4px 8px !important;
-      min-width: 0 !important;
-    }
-
-    /* All Other Tables (Income, Expenses, Udhari, Seat/Pending/Received Branch, Drawer) -> Stacked Key-Value Cards */
-    body.android-layout table:not(.excel-tbl):not(.p-table),
-    body.android-layout table:not(.excel-tbl):not(.p-table) tbody {
-      display: block !important;
-      width: 100% !important;
-    }
-    body.android-layout table:not(.excel-tbl):not(.p-table) thead {
-      display: none !important;
-    }
-    body.android-layout table:not(.excel-tbl):not(.p-table) tbody tr {
-      display: block !important;
-      width: 100% !important;
-      margin-bottom: 10px !important;
-      padding: 8px 11px !important;
-      border-radius: 13px !important;
-      border: 1px solid var(--border) !important;
-      background: rgba(18, 33, 61, 0.58) !important;
-      box-sizing: border-box !important;
-    }
-    body.light-theme.android-layout table:not(.excel-tbl):not(.p-table) tbody tr {
-      background: #f8fafc !important;
-      border-color: #cbd5e1 !important;
-    }
-    body.android-layout table:not(.excel-tbl):not(.p-table) tbody tr.row-done {
-      border-left: 3.5px solid var(--green) !important;
-      background: rgba(34, 197, 94, 0.06) !important;
-    }
-    body.android-layout table:not(.excel-tbl):not(.p-table) tbody tr.row-pending {
-      border-left: 3.5px solid var(--red) !important;
-      background: rgba(239, 68, 68, 0.07) !important;
-    }
-    body.android-layout table:not(.excel-tbl):not(.p-table) tbody tr td {
-      display: flex !important;
-      align-items: flex-start !important;
-      justify-content: space-between !important;
-      gap: 10px !important;
-      width: 100% !important;
-      padding: 5px 0 !important;
-      border: none !important;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14) !important;
-      background: transparent !important;
-      white-space: normal !important;
-      word-break: break-word !important;
-      text-align: right !important;
-      font-size: 12.5px !important;
-      box-sizing: border-box !important;
-    }
-    body.android-layout table:not(.excel-tbl):not(.p-table) tbody tr td:last-child {
-      border-bottom: none !important;
-    }
-    body.android-layout table:not(.excel-tbl):not(.p-table) tbody tr td::before {
-      content: attr(data-label);
-      flex: 0 0 auto;
-      max-width: 44%;
-      text-align: left;
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-    body.android-layout table:not(.excel-tbl):not(.p-table) tbody tr td[colspan] {
-      display: block !important;
-      text-align: center !important;
-    }
-    body.android-layout table:not(.excel-tbl):not(.p-table) tbody tr td[colspan]::before {
-      display: none !important;
-    }
-
+  
+    /* === Index v10: Tightened Row & Column Gaps for Clean Phone Screen Fit (Layout Unchanged) === */
     @media (max-width: 880px) {
-      body:not(.pc-layout) .table-wrap,
-      body:not(.pc-layout) .branch-table-wrap,
-      body:not(.pc-layout) #drawerBody {
-        overflow-x: visible !important;
-        width: 100% !important;
+      body:not(.pc-layout) .container {
+        padding: 6px !important;
+      }
+      body:not(.pc-layout) .header {
+        padding: 8px 10px !important;
+        gap: 6px !important;
+      }
+      body:not(.pc-layout) .tabs {
+        gap: 4px !important;
+        margin: 6px 0 !important;
+        padding-top: 8px !important;
+        padding-bottom: 8px !important;
+      }
+      body:not(.pc-layout) .tabs button {
+        padding: 6px 9px !important;
+        font-size: 11px !important;
+        gap: 5px !important;
+      }
+      body:not(.pc-layout) .filter-card {
+        gap: 6px !important;
+        padding: 8px !important;
+        margin-bottom: 6px !important;
+      }
+      body:not(.pc-layout) .range-banner {
+        gap: 4px !important;
+        padding: 7px 10px !important;
+        margin-bottom: 8px !important;
+      }
+      body:not(.pc-layout) .kpi-grid {
+        gap: 6px !important;
+      }
+      body:not(.pc-layout) .kpi {
+        padding: 9px 9px !important;
+      }
+      body:not(.pc-layout) .kpi.wide .seat-summary {
+        gap: 5px !important;
+      }
+      body:not(.pc-layout) .panel {
+        padding: 8px !important;
+        margin-top: 8px !important;
+      }
+      body:not(.pc-layout) .panel-head {
+        gap: 6px !important;
+        margin-bottom: 8px !important;
+      }
+      body:not(.pc-layout) .excel-summary-card {
+        padding: 8px !important;
+      }
+      body:not(.pc-layout) .tab-pill-banner {
+        gap: 6px !important;
+        margin-bottom: 8px !important;
+      }
+      body:not(.pc-layout) .tab-pill-card {
+        padding: 10px 8px !important;
+      }
+      body:not(.pc-layout) .tab-pill-card .sub-pills {
+        gap: 4px !important;
+        margin-top: 5px !important;
+      }
+      body:not(.pc-layout) .sub-pill {
+        padding: 3px 7px !important;
+        font-size: 10.5px !important;
+      }
+      body:not(.pc-layout) .ov-filter-bar {
+        gap: 6px !important;
+        padding: 7px 8px !important;
+        margin-bottom: 8px !important;
+      }
+      body:not(.pc-layout) .ov-dd-btn,
+      body:not(.pc-layout) .ov-clear-btn {
+        padding: 5px 8px !important;
+        font-size: 11px !important;
+      }
+      body:not(.pc-layout) table {
+        font-size: 11px !important;
+      }
+      body:not(.pc-layout) th,
+      body:not(.pc-layout) td {
+        padding: 6px 5px !important;
+      }
+      body:not(.pc-layout) .excel-tbl {
+        border-spacing: 0 3px !important;
+        font-size: 11px !important;
+      }
+      body:not(.pc-layout) .excel-tbl th,
+      body:not(.pc-layout) .excel-tbl td {
+        padding: 6px 4px !important;
+        font-size: 10.5px !important;
+        white-space: normal !important;
+        line-height: 1.2 !important;
+      }
+      body:not(.pc-layout) .excel-tbl tr.total-sum-row td {
+        padding: 8px 4px !important;
+        font-size: 11.5px !important;
+      }
+      body:not(.pc-layout) .excel-tbl tr.total-sum-row .ov-tot-pill,
+      body:not(.pc-layout) .excel-tbl tr.total-sum-row .ov-num-btn {
+        padding: 3px 8px !important;
+        min-width: 34px !important;
+        font-size: 11.5px !important;
+      }
+      body:not(.pc-layout) .ov-tot-pill,
+      body:not(.pc-layout) .ov-num-btn {
+        padding: 2px 7px !important;
+        min-width: 28px !important;
+        font-size: 11px !important;
+      }
+      body:not(.pc-layout) .agent-branch-list {
+        gap: 6px !important;
+      }
+      body:not(.pc-layout) .agent-node-head {
+        padding: 9px 10px !important;
+        gap: 6px !important;
       }
       body:not(.pc-layout) .agent-meta {
-        flex-wrap: wrap !important;
-        gap: 6px !important;
-        width: 100%;
+        gap: 4px !important;
+        font-size: 11px !important;
       }
       body:not(.pc-layout) .agent-meta .amt-col {
-        min-width: 0 !important;
-        margin-left: auto;
+        min-width: 72px !important;
       }
-      body:not(.pc-layout) .excel-tbl,
-      body:not(.pc-layout) .excel-tbl tbody {
-        display: block !important;
-        width: 100% !important;
+      body:not(.pc-layout) .pnl-grid {
+        gap: 8px !important;
       }
-      body:not(.pc-layout) .excel-tbl thead {
-        display: none !important;
+      body:not(.pc-layout) .pnl-card {
+        padding: 10px !important;
       }
-      body:not(.pc-layout) .excel-tbl tr {
-        display: grid !important;
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 6px 8px !important;
-        align-items: center !important;
-        width: 100% !important;
-        margin-bottom: 10px !important;
-        padding: 10px 10px !important;
-        border-radius: 14px !important;
-        background: rgba(18, 33, 61, 0.72) !important;
-        border: 1px solid rgba(148, 163, 184, 0.25) !important;
-        box-sizing: border-box !important;
+      body:not(.pc-layout) .pnl-row {
+        margin: 4px 0 !important;
+        font-size: 12px !important;
       }
-      body.light-theme:not(.pc-layout) .excel-tbl tr {
-        background: #ffffff !important;
-        border-color: #cbd5e1 !important;
-        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06) !important;
+      body:not(.pc-layout) .print-grid {
+        gap: 6px !important;
       }
-      body:not(.pc-layout) .excel-tbl tr:has(td[colspan]) {
-        display: none !important;
-      }
-      body:not(.pc-layout) .excel-tbl tr.total-sum-row {
-        background: linear-gradient(135deg, rgba(37, 34, 27, 0.98), rgba(48, 41, 24, 0.98)) !important;
-        border: 1.5px solid #a16207 !important;
-      }
-      body:not(.pc-layout) .excel-tbl tr td {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
-        justify-content: center !important;
-        text-align: center !important;
-        padding: 4px 2px !important;
-        border: none !important;
-        background: transparent !important;
-        box-shadow: none !important;
-        white-space: normal !important;
-        min-width: 0 !important;
-        font-size: 12.5px !important;
-      }
-      body:not(.pc-layout) .excel-tbl tr td:nth-child(1) {
-        grid-column: 1 / 3 !important;
-        align-items: flex-start !important;
-        text-align: left !important;
-        font-size: 14px !important;
-        padding-bottom: 6px !important;
-        border-bottom: 1px dashed rgba(148, 163, 184, 0.25) !important;
-      }
-      body:not(.pc-layout) .excel-tbl tr td:nth-child(2) {
-        grid-column: 3 / 4 !important;
-        align-items: flex-end !important;
-        text-align: right !important;
-        padding-bottom: 6px !important;
-        border-bottom: 1px dashed rgba(148, 163, 184, 0.25) !important;
-      }
-      body:not(.pc-layout) .excel-tbl tr td:nth-child(3)::before,
-      body:not(.pc-layout) .excel-tbl tr td:nth-child(4)::before,
-      body:not(.pc-layout) .excel-tbl tr td:nth-child(5)::before {
-        display: block;
-        font-size: 9px;
-        font-weight: 800;
-        letter-spacing: 0.04em;
-        color: var(--muted);
-        margin-bottom: 3px;
-        text-transform: uppercase;
-      }
-      body:not(.pc-layout) .excel-tbl tr td:nth-child(3)::before { content: "RECEIVED"; }
-      body:not(.pc-layout) .excel-tbl tr td:nth-child(4)::before { content: "PENDING"; }
-      body:not(.pc-layout) .excel-tbl tr td:nth-child(5)::before { content: "AMOUNT"; }
-      body:not(.pc-layout) .excel-tbl tr td:nth-child(3):empty::after,
-      body:not(.pc-layout) .excel-tbl tr td:nth-child(4):empty::after,
-      body:not(.pc-layout) .excel-tbl tr td:nth-child(5):empty::after {
-        content: "—";
-        color: var(--muted);
-        font-size: 11px;
-      }
-      body:not(.pc-layout) .excel-tbl tr.total-sum-row td:first-child,
-      body:not(.pc-layout) .excel-tbl tr.total-sum-row td:last-child {
-        border-left: none !important;
-        border-right: none !important;
-      }
-      body:not(.pc-layout) .excel-tbl tr.total-sum-row .amt-tot-pill {
-        font-size: 11.5px !important;
-        padding: 4px 8px !important;
-        min-width: 0 !important;
-      }
-      body:not(.pc-layout) table:not(.excel-tbl):not(.p-table),
-      body:not(.pc-layout) table:not(.excel-tbl):not(.p-table) tbody {
-        display: block !important;
-        width: 100% !important;
-      }
-      body:not(.pc-layout) table:not(.excel-tbl):not(.p-table) thead {
-        display: none !important;
-      }
-      body:not(.pc-layout) table:not(.excel-tbl):not(.p-table) tbody tr {
-        display: block !important;
-        width: 100% !important;
-        margin-bottom: 10px !important;
-        padding: 8px 11px !important;
-        border-radius: 13px !important;
-        border: 1px solid var(--border) !important;
-        background: rgba(18, 33, 61, 0.58) !important;
-        box-sizing: border-box !important;
-      }
-      body.light-theme:not(.pc-layout) table:not(.excel-tbl):not(.p-table) tbody tr {
-        background: #f8fafc !important;
-        border-color: #cbd5e1 !important;
-      }
-      body:not(.pc-layout) table:not(.excel-tbl):not(.p-table) tbody tr.row-done {
-        border-left: 3.5px solid var(--green) !important;
-        background: rgba(34, 197, 94, 0.06) !important;
-      }
-      body:not(.pc-layout) table:not(.excel-tbl):not(.p-table) tbody tr.row-pending {
-        border-left: 3.5px solid var(--red) !important;
-        background: rgba(239, 68, 68, 0.07) !important;
-      }
-      body:not(.pc-layout) table:not(.excel-tbl):not(.p-table) tbody tr td {
-        display: flex !important;
-        align-items: flex-start !important;
-        justify-content: space-between !important;
-        gap: 10px !important;
-        width: 100% !important;
-        padding: 5px 0 !important;
-        border: none !important;
-        border-bottom: 1px solid rgba(148, 163, 184, 0.14) !important;
-        background: transparent !important;
-        white-space: normal !important;
-        word-break: break-word !important;
-        text-align: right !important;
-        font-size: 12.5px !important;
-        box-sizing: border-box !important;
-      }
-      body:not(.pc-layout) table:not(.excel-tbl):not(.p-table) tbody tr td:last-child {
-        border-bottom: none !important;
-      }
-      body:not(.pc-layout) table:not(.excel-tbl):not(.p-table) tbody tr td::before {
-        content: attr(data-label);
-        flex: 0 0 auto;
-        max-width: 44%;
-        text-align: left;
-        font-size: 10.5px;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: var(--muted);
-      }
-      body:not(.pc-layout) table:not(.excel-tbl):not(.p-table) tbody tr td[colspan] {
-        display: block !important;
-        text-align: center !important;
-      }
-      body:not(.pc-layout) table:not(.excel-tbl):not(.p-table) tbody tr td[colspan]::before {
-        display: none !important;
-      }
+    }
+
+    /* Same tightened gaps when Android preview mode is manually selected on PC */
+    body.android-layout .container {
+      padding: 6px !important;
+    }
+    body.android-layout .kpi-grid {
+      gap: 6px !important;
+    }
+    body.android-layout .kpi {
+      padding: 9px 9px !important;
+    }
+    body.android-layout .panel {
+      padding: 8px !important;
+      margin-top: 8px !important;
+    }
+    body.android-layout .excel-summary-card {
+      padding: 8px !important;
+    }
+    body.android-layout .excel-tbl {
+      border-spacing: 0 3px !important;
+      font-size: 11px !important;
+    }
+    body.android-layout .excel-tbl th,
+    body.android-layout .excel-tbl td {
+      padding: 6px 4px !important;
+      font-size: 10.5px !important;
+      white-space: normal !important;
+      line-height: 1.2 !important;
+    }
+    body.android-layout .excel-tbl tr.total-sum-row td {
+      padding: 8px 4px !important;
+      font-size: 11.5px !important;
+    }
+    body.android-layout .excel-tbl tr.total-sum-row .ov-tot-pill,
+    body.android-layout .excel-tbl tr.total-sum-row .ov-num-btn {
+      padding: 3px 8px !important;
+      min-width: 34px !important;
+      font-size: 11.5px !important;
+    }
+    body.android-layout .ov-tot-pill,
+    body.android-layout .ov-num-btn {
+      padding: 2px 7px !important;
+      min-width: 28px !important;
+      font-size: 11px !important;
+    }
+    body.android-layout th,
+    body.android-layout td {
+      padding: 6px 5px !important;
+    }
+    body.android-layout table {
+      font-size: 11px !important;
     }
 
   </style>
@@ -3343,7 +3175,7 @@
       <div class="header-actions">
         <div class="meta-stack">
           <span class="status-chip" id="uiUpdated">Excel Updated: 30-Dec-2026 12:16 AM IST</span>
-          <span class="patch-note-chip" id="uiPatchNote">Index v9 Patched: 30-12-2026 · 02.41 PM IST</span>
+          <span class="patch-note-chip" id="uiPatchNote">Index v10 Patched: 30-12-2026 · 02.41 PM IST</span>
           <span style="font-size:8.5px;color:var(--muted);opacity:0.85;letter-spacing:0.01em;margin-top:-2px;">Filter Updated</span>
         </div>
         <div class="controls-row">
@@ -3685,7 +3517,7 @@
       const uChip = document.getElementById('uiUpdated');
       const pChip = document.getElementById('uiPatchNote');
       if (uChip) uChip.textContent = (isHi ? 'एक्सेल अपडेट: ' : 'Excel Updated: ') + (DATA.last_updated || '28-Dec-2026 09:24 PM IST');
-      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v9 पैच: ' : 'Index v6 Patched: ') + '30-12-2026 · 02.00 PM IST';
+      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v10 पैच: ' : 'Index v6 Patched: ') + '30-12-2026 · 02.00 PM IST';
       const labels = isHi
         ? { overview: 'ओवरव्यू', income: 'आय', expenses: 'खर्च', udhari: 'उधारी', pnl: 'लाभ / हानि', seats: 'सीट व एजेंट', pending: 'पेंडिंग एजेंट', received: 'प्राप्त एजेंट' }
         : { overview: 'Overview', income: 'Income', expenses: 'Expenses', udhari: 'Udhari', pnl: 'Profit / Loss', seats: 'Seat & Agent', pending: 'Pending Agent', received: 'Received Agent' };
@@ -4919,26 +4751,7 @@
         if (arrow) arrow.textContent = (i === colIdx) ? (dir === 'asc' ? '▲' : '▼') : '⇅';
       });
     }
-    
-    function applyMobileDataLabels() {
-      document.querySelectorAll('#mainView table:not(.excel-tbl), #drawerBody table:not(.excel-tbl)').forEach(tbl => {
-        const thead = tbl.tHead;
-        const tbody = tbl.tBodies[0];
-        if (!thead || !thead.rows.length || !tbody) return;
-        const labels = Array.from(thead.rows[0].cells).map(th => {
-          return (th.textContent || '').replace(/[⇅▲▼]/g, '').trim();
-        });
-        Array.from(tbody.rows).forEach(tr => {
-          if (tr.cells.length === 1 && tr.cells[0].hasAttribute('colspan')) return;
-          Array.from(tr.cells).forEach((td, i) => {
-            if (labels[i]) td.setAttribute('data-label', labels[i]);
-          });
-        });
-      });
-    }
-
     function enhanceTablesWithSort() {
-      applyMobileDataLabels();
       const containers = [document.getElementById('mainView'), document.getElementById('drawerBody')];
       containers.forEach(box => {
         if (!box) return;
