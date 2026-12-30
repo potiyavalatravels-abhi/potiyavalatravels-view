@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <title>Potiyavala Travels — Owner Dashboard (v6)</title>
+  <title>Potiyavala Travels — Owner Dashboard (v12)</title>
   <style>
     :root {
       --bg: #060c18;
@@ -3158,6 +3158,14 @@
       font-size: 11px !important;
     }
 
+  
+    @media print {
+      #printSheet .p-table { table-layout: auto !important; width: 100% !important; font-size: 9px !important; }
+      #printSheet .p-table th, #printSheet .p-table td { white-space: normal !important; word-break: break-word !important; padding: 5px 6px !important; }
+      #printSheet .p-box { break-inside: auto !important; page-break-inside: auto !important; }
+      #printSheet .p-banner { break-inside: avoid !important; page-break-inside: avoid !important; }
+    }
+
   </style>
 </head>
 <body class="locked">
@@ -3175,7 +3183,7 @@
       <div class="header-actions">
         <div class="meta-stack">
           <span class="status-chip" id="uiUpdated">Excel Updated: 30-Dec-2026 12:16 AM IST</span>
-          <span class="patch-note-chip" id="uiPatchNote">Index v11 Patched: 30-12-2026 · 03.22 PM IST</span>
+          <span class="patch-note-chip" id="uiPatchNote">Index v12 Patched: 30-12-2026 · 03.29 PM IST</span>
           <span style="font-size:8.5px;color:var(--muted);opacity:0.85;letter-spacing:0.01em;margin-top:-2px;">Filter Updated</span>
         </div>
         <div class="controls-row">
@@ -3517,7 +3525,7 @@
       const uChip = document.getElementById('uiUpdated');
       const pChip = document.getElementById('uiPatchNote');
       if (uChip) uChip.textContent = (isHi ? 'एक्सेल अपडेट: ' : 'Excel Updated: ') + (DATA.last_updated || '28-Dec-2026 09:24 PM IST');
-      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v10 पैच: ' : 'Index v6 Patched: ') + '30-12-2026 · 02.00 PM IST';
+      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v10 पैच: ' : 'Index v12 Patched: ') + '30-12-2026 · 02.00 PM IST';
       const labels = isHi
         ? { overview: 'ओवरव्यू', income: 'आय', expenses: 'खर्च', udhari: 'उधारी', pnl: 'लाभ / हानि', seats: 'सीट व एजेंट', pending: 'पेंडिंग एजेंट', received: 'प्राप्त एजेंट' }
         : { overview: 'Overview', income: 'Income', expenses: 'Expenses', udhari: 'Udhari', pnl: 'Profit / Loss', seats: 'Seat & Agent', pending: 'Pending Agent', received: 'Received Agent' };
@@ -3826,8 +3834,8 @@
       });
       const entries = Array.from(map.entries()).filter(([, amt]) => amt > 0).sort((a, b) => b[1] - a[1]);
       if (!entries.length) return '<span class="brand-sub">-</span>';
-      return `<div style="display:flex;flex-wrap:wrap;gap:6px;white-space:normal;max-width:520px;">` +
-        entries.map(([name, amt]) => `<span class="sub-pill" style="padding:3px 9px;font-size:11.5px;"><strong>${esc(name)}</strong>: <span class="c-green">${fmtINR(amt)}</span></span>`).join('') +
+      return `<div style="display:flex;flex-direction:column;gap:4px;white-space:normal;min-width:190px;max-width:340px;">` +
+        entries.map(([name, amt]) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 8px;border-radius:8px;background:rgba(15,23,42,0.45);border:1px solid var(--border);font-size:11.5px;"><strong>${esc(name)}</strong><span class="c-green" style="font-weight:800;">${fmtINR(amt)}</span></div>`).join('') +
         `</div>`;
     }
 
@@ -4395,7 +4403,7 @@
             <span class="p-banner-title">Potiyavala Travels — Financial Report</span>
           </div>
           <div class="p-banner-meta-right">
-            <div>Build: <strong style="color:#fde68a;">v6</strong> · Excel: <strong style="color:#fde68a;">${esc(DATA.excel_version || 'v83_30.12.2026.12.00AM')}</strong></div>
+            <div>Build: <strong style="color:#fde68a;">v12</strong> · Excel: <strong style="color:#fde68a;">${esc(DATA.excel_version || 'v83_30.12.2026.12.00AM')}</strong></div>
             <div>Printed: <strong>${esc(printDateStr)}</strong></div>
           </div>
         </div>
@@ -4415,8 +4423,18 @@
       const earnPdfSeatTot = f.earn.reduce((s, r) => s + getDateTotalSeats(r.date), 0);
       const earnBox = `<div class="p-box"><div class="p-title g">Earnings by Date &amp; Trip Direction</div>` +
         pSecBanner('g', 'TOTAL EARNINGS', fmtINR(earnSum), `Total Number of Trips = ${f.earn.length} · Total Seats = ${earnPdfSeatTot}`) +
-        `<table class="p-table"><thead><tr><th>Date</th><th>Trip</th><th>Income</th><th style="text-align:center;">Total Seat</th><th>Note</th></tr></thead><tbody>` +
-        f.earn.map(r => `<tr><td>${esc(fmtDMY(r.date))}</td><td>${esc(r.direction)}</td><td class="p-done">${fmtINR(r.income)}</td><td class="p-tot" style="text-align:center;">${getDateTotalSeats(r.date)}</td><td>${esc(r.note)}</td></tr>`).join('') + `</tbody></table></div>`;
+        `<table class="p-table"><thead><tr><th>Date</th><th>Trip</th><th>Agents Total</th><th>Income</th><th style="text-align:center;">Total Seat</th><th>Note</th></tr></thead><tbody>` +
+        f.earn.map(r => {
+          const agList = (DATA.tickets_all || []).filter(t => t.date === r.date && t.status === 'DONE');
+          const agMap = new Map();
+          agList.forEach(t => {
+            const nm = String(t.agent || '-').trim() || '-';
+            const a = Number(t.amount || 0);
+            if (a > 0 || nm !== 'BLOCKED SEAT') agMap.set(nm, (agMap.get(nm) || 0) + a);
+          });
+          const agTxt = Array.from(agMap.entries()).filter(([,a]) => a > 0).sort((a,b) => b[1]-a[1]).map(([n,a]) => n + ': ' + fmtINR(a)).join(' | ') || '-';
+          return `<tr><td>${esc(fmtDMY(r.date))}</td><td>${esc(r.direction)}</td><td>${esc(agTxt)}</td><td class="p-done">${fmtINR(r.income)}</td><td class="p-tot" style="text-align:center;">${getDateTotalSeats(r.date)}</td><td>${esc(r.note)}</td></tr>`;
+        }).join('') + `</tbody></table></div>`;
       const expBox = `<div class="p-box"><div class="p-title a">Expenses &amp; Udhari (Paid = Green, Unpaid = Red)</div>` +
         pSecBanner('r', 'TOTAL EXPENSES', fmtINR(expSum), `Paid: ${fmtINR(paidSum)} · Udhari: ${fmtINR(unpaidSum)}`) +
         `<table class="p-table"><thead><tr><th>Date</th><th>Return Date</th><th>Trip Direction</th><th>Category</th><th>Vendor</th><th>Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
