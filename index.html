@@ -4405,23 +4405,10 @@
           const drp = String(t.dropping || '').trim() || '-';
           const rawSeats = String(t.seat_numbers || '').trim() || '-';
           const routeGroupsMap = new Map();
-          const sameGroupPeers = list.filter(x =>
-            x.date === t.date &&
-            String(x.direction || '').trim() === String(t.direction || '').trim() &&
-            x.status === t.status &&
-            (agentName === '__ALL__' ? true : String(x.agent || '').trim() === String(t.agent || '').trim())
-          );
-          const groupSource = sameGroupPeers.length ? sameGroupPeers : [t];
-          groupSource.forEach(x => {
-            const b = String(x.boarding || '').trim() || '-';
-            const d = String(x.dropping || '').trim() || '-';
-            const key = `${b} → ${d}`;
-            const cur = routeGroupsMap.get(key) || { route: key, seats: [], cnt: 0 };
-            const sn = String(x.seat_numbers || '').trim();
-            if (sn && sn !== '-') cur.seats.push(sn);
-            cur.cnt += Number(x.seats || 0);
-            routeGroupsMap.set(key, cur);
-          });
+          const key = `${brd} → ${drp}`;
+          const cur = { route: key, seats: [], cnt: Number(t.seats || 0) };
+          if (rawSeats && rawSeats !== '-') cur.seats.push(rawSeats);
+          routeGroupsMap.set(key, cur);
           const routeGroups = Array.from(routeGroupsMap.values());
           const stationWiseHtml = !isDone
             ? `<div class="seat-pop-route-groups">${routeGroups.map(g => {
