@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <title>Potiyavala Travels — Owner Dashboard (Index v3)</title>
+  <title>Potiyavala Travels — Owner Dashboard (Index v4)</title>
   <style>
     :root {
       --bg: #060c18;
@@ -3771,6 +3771,222 @@ body.light-theme .pnl-pill-red {
       display: block;
     }
 
+  
+    /* === Index v4: Professional Expense & Udhari Cards, Same-Size Blue/Purple Header Dates, Color-Coded Categories & Dual-Tone Red Total === */
+    .exp-total-dualtone,
+    #kpiExpenses,
+    .tab-pill-card.pend .val.exp-total-dualtone {
+      background: linear-gradient(90deg, #f87171 0%, #dc2626 55%, #b91c1c 100%) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      font-weight: 900 !important;
+    }
+    body.light-theme .exp-total-dualtone,
+    body.light-theme #kpiExpenses {
+      background: linear-gradient(90deg, #ef4444 0%, #b91c1c 60%, #7f1d1d 100%) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+    }
+    .exp-paid-blue {
+      color: #38bdf8 !important;
+      font-weight: 900 !important;
+    }
+    body.light-theme .exp-paid-blue {
+      color: #0284c7 !important;
+    }
+    .exp-unpaid-red {
+      color: #f87171 !important;
+      font-weight: 900 !important;
+    }
+    body.light-theme .exp-unpaid-red {
+      color: #dc2626 !important;
+    }
+
+    /* Date-Group Header: Left Blue (N→V) & Right Purple (V→N) same size */
+    .v4-date-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+    }
+    .v4-date-pills-pair {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .v4-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .v4-date-pill.nv-blue {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1.5px solid rgba(56, 189, 248, 0.72);
+      color: #7dd3fc;
+    }
+    .v4-date-pill.vn-purple {
+      background: rgba(168, 85, 247, 0.18);
+      border: 1.5px solid rgba(192, 132, 252, 0.72);
+      color: #d8b4fe;
+    }
+    body.light-theme .v4-date-pill.nv-blue {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #0369a1;
+    }
+    body.light-theme .v4-date-pill.vn-purple {
+      background: #f3e8ff;
+      border-color: #7e22ce;
+      color: #6b21a8;
+    }
+    .v4-dir-tag {
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 1.5px 6px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.25);
+    }
+    body.light-theme .v4-dir-tag {
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Inside Expense / Udhari Dropdown: Clean 4-Row Card Layout (No Shift) */
+    .v4-exp-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 10px;
+    }
+    .v4-exp-card {
+      background: rgba(12, 24, 48, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 13px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, transform 0.12s ease;
+    }
+    .v4-exp-card:hover {
+      border-color: rgba(251, 191, 36, 0.55);
+      transform: translateY(-1px);
+    }
+    .v4-exp-card.is-paid {
+      border-left: 4px solid #38bdf8;
+    }
+    .v4-exp-card.is-unpaid {
+      border-left: 4px solid #ef4444;
+    }
+    body.light-theme .v4-exp-card {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    /* Row 1: Short Date (Left) | Paid/Unpaid Badge (Right) */
+    .v4-exp-r1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .v4-exp-shortdate {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+    /* Row 2: Category (Bold, Colored, Bigger) | Amount (Bold, Bigger, Blue=Paid / Red=Unpaid) */
+    .v4-exp-r2 {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 2px;
+    }
+    .v4-exp-cat {
+      font-size: 16.5px;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+    .v4-exp-amt {
+      font-size: 18px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+    /* Row 3: Vendor Details */
+    .v4-exp-r3 {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      line-height: 1.35;
+      padding-top: 3px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.22);
+    }
+    body.light-theme .v4-exp-r3 {
+      color: #334155;
+      border-top-color: #cbd5e1;
+    }
+    /* Row 4: Remark */
+    .v4-exp-r4 {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.36);
+      border-radius: 9px;
+      padding: 4px 9px;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+    body.light-theme .v4-exp-r4 {
+      color: #92400e;
+      background: #fef3c7;
+      border-color: #d97706;
+    }
+    .v4-badge-paid-blue {
+      background: rgba(56, 189, 248, 0.16) !important;
+      color: #7dd3fc !important;
+      border: 1px solid rgba(56, 189, 248, 0.55) !important;
+    }
+    body.light-theme .v4-badge-paid-blue {
+      background: #e0f2fe !important;
+      color: #0369a1 !important;
+      border-color: #0284c7 !important;
+    }
+    @media (max-width: 520px) {
+      .v4-date-pill {
+        font-size: 12px;
+        padding: 4px 9px;
+      }
+      .v4-exp-cat {
+        font-size: 15px;
+      }
+      .v4-exp-amt {
+        font-size: 16.5px;
+      }
+    }
+
   </style>
 </head>
 <body class="locked">
@@ -3788,7 +4004,7 @@ body.light-theme .pnl-pill-red {
       <div class="header-actions">
         <div class="meta-stack">
           <span class="status-chip" id="uiUpdated">Excel Updated: 30-Dec-2026 08:05 PM IST</span>
-          <span class="patch-note-chip" id="uiPatchNote">Index v3 Patched: 31-12-2026</span>
+          <span class="patch-note-chip" id="uiPatchNote">Index v4 Patched: 31-12-2026</span>
           <span style="font-size:8.5px;color:var(--muted);opacity:0.85;letter-spacing:0.01em;margin-top:-2px;">Filter Updated</span>
         </div>
         <div class="controls-row">
@@ -4163,7 +4379,7 @@ body.light-theme .pnl-pill-red {
       const uChip = document.getElementById('uiUpdated');
       const pChip = document.getElementById('uiPatchNote');
       if (uChip) uChip.textContent = (isHi ? 'एक्सेल अपडेट: ' : 'Excel Updated: ') + (DATA.last_updated || '28-Dec-2026 09:24 PM IST');
-      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v3 पैच: ' : 'Index v3 Patched: ') + (DATA.patch_updated || '30-12-2026 · 11.30 PM IST');
+      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v4 पैच: ' : 'Index v3 Patched: ') + (DATA.patch_updated || '30-12-2026 · 11.30 PM IST');
       const labels = isHi
         ? { overview: 'ओवरव्यू', income: 'आय', expenses: 'खर्च', udhari: 'उधारी', pnl: 'लाभ / हानि', seats: 'सीट व एजेंट', pending: 'पेंडिंग एजेंट', received: 'प्राप्त एजेंट' }
         : { overview: 'Overview', income: 'Income', expenses: 'Expenses', udhari: 'Udhari', pnl: 'Profit / Loss', seats: 'Seat & Agent', pending: 'Pending Agent', received: 'Received Agent' };
@@ -4265,6 +4481,38 @@ body.light-theme .pnl-pill-red {
       const node = btn.closest('.date-group-node');
       if (node) node.classList.toggle('open');
     }
+    const V4_CAT_COLORS = {
+      'fuel': '#f59e0b',
+      'driver': '#38bdf8',
+      'other': '#c084fc',
+      'parking': '#2dd4bf',
+      'uk union old': '#f472b6',
+      'urea': '#a3e635'
+    };
+    function v4CatColor(cat) {
+      const k = String(cat || '').trim().toLowerCase();
+      if (V4_CAT_COLORS[k]) return V4_CAT_COLORS[k];
+      const fallbacks = ['#fbbf24', '#38bdf8', '#c084fc', '#34d399', '#fb7185', '#a5b4fc', '#2dd4bf', '#fdba74'];
+      let h = 0;
+      for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % fallbacks.length;
+      return fallbacks[Math.abs(h)];
+    }
+    function v4ShortRange(d1, d2) {
+      const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+      const p1 = String(d1 || '').split('-');
+      const p2 = String(d2 || '').split('-');
+      if (p1.length === 3 && p2.length === 3) {
+        const m1 = months[parseInt(p1[1], 10) - 1] || p1[1];
+        const m2 = months[parseInt(p2[1], 10) - 1] || p2[1];
+        if (m1 === m2) return `${p1[2]} TO ${p2[2]} ${m1}`;
+        return `${p1[2]} ${m1} TO ${p2[2]} ${m2}`;
+      }
+      if (p1.length === 3) {
+        const m1 = months[parseInt(p1[1], 10) - 1] || p1[1];
+        return `${p1[2]} ${m1}`;
+      }
+      return d1 || '-';
+    }
     function buildDateWiseExpensesHtml(rows, isUdhariOnly) {
       if (!rows.length) {
         return `<p class="brand-sub">${isUdhariOnly ? 'No udhari entries match selected filters.' : 'No expenses match selected filters.'}</p>`;
@@ -4283,37 +4531,49 @@ body.light-theme .pnl-pill-red {
         const paidTot = list.filter(r => r.paid === 'Yes').reduce((s, r) => s + Number(r.amount || 0), 0);
         const unpTot = list.filter(r => r.paid !== 'Yes').reduce((s, r) => s + Number(r.amount || 0), 0);
         const retDate = list.find(r => r.return_date)?.return_date || '';
-        const retLabel = retDate ? `<span class="badge badge-sky" style="font-size:10px;">Ret: ${esc(fmtDMY(retDate))}</span>` : '';
+        const rightPill = retDate
+          ? `<span class="v4-date-pill vn-purple">&#128197; ${esc(fmtDMY(retDate))} <span class="v4-dir-tag">V→N</span></span>`
+          : '';
         const metaBadges = isUdhariOnly
-          ? `<span class="badge badge-pending">${list.length} UNPAID</span><strong class="c-red" style="font-size:14px;">${fmtINR(tot)}</strong>`
+          ? `<span class="badge badge-pending">${list.length} UNPAID</span><strong class="exp-unpaid-red" style="font-size:15px;">${fmtINR(tot)}</strong>`
           : `<span class="badge badge-sky">${list.length} ENTRIES</span>
-             ${paidTot > 0 ? `<span class="badge badge-done">PAID: ${fmtINR(paidTot)}</span>` : ''}
-             ${unpTot > 0 ? `<span class="badge badge-pending">UDHARI: ${fmtINR(unpTot)}</span>` : ''}
-             <strong style="font-size:14px;">${fmtINR(tot)}</strong>`;
-        const tableRows = list.map(r => `<tr class="${r.paid==='Yes'?'row-done':'row-pending'}" onclick="openDrawer('${r.paid==='Yes'?'paid':'udhari'}')">
-          <td>${renderDirBadges(r.direction)}</td>
-          <td><strong>${esc(r.category)}</strong></td>
-          <td>${esc(r.vendor)}</td>
-          <td class="num ${r.paid==='Yes'?'c-green':'c-red'}"><strong>${fmtINR(r.amount)}</strong></td>
-          <td><span class="badge ${r.paid==='Yes'?'badge-done':'badge-pending'}">${r.paid==='Yes'?'PAID':'UNPAID'}</span></td>
-          <td>${esc(r.remark || '-')}</td>
-        </tr>`).join('');
+             ${paidTot > 0 ? `<span class="badge v4-badge-paid-blue">PAID: ${fmtINR(paidTot)}</span>` : ''}
+             ${unpTot > 0 ? `<span class="badge badge-pending">UNPAID: ${fmtINR(unpTot)}</span>` : ''}
+             <strong class="exp-total-dualtone" style="font-size:15.5px;">${fmtINR(tot)}</strong>`;
+        const cardsHtml = list.map(r => {
+          const isPaid = r.paid === 'Yes';
+          const catCol = v4CatColor(r.category);
+          const shortDate = v4ShortRange(r.date, r.return_date || retDate);
+          const vendTxt = String(r.vendor || '').trim();
+          const rmTxt = String(r.remark || '').trim();
+          return `<div class="v4-exp-card ${isPaid ? 'is-paid' : 'is-unpaid'}" onclick="openDrawer('${isPaid ? 'paid' : 'udhari'}')">
+            <div class="v4-exp-r1">
+              <span class="v4-exp-shortdate">&#128197; ${esc(shortDate)}</span>
+              <span class="badge ${isPaid ? 'v4-badge-paid-blue' : 'badge-pending'}">${isPaid ? 'PAID' : 'UNPAID'}</span>
+            </div>
+            <div class="v4-exp-r2">
+              <span class="v4-exp-cat" style="color:${catCol};">${esc(r.category)}</span>
+              <span class="v4-exp-amt ${isPaid ? 'exp-paid-blue' : 'exp-unpaid-red'}">${fmtINR(r.amount)}</span>
+            </div>
+            ${vendTxt && vendTxt !== '-' ? `<div class="v4-exp-r3"><strong style="opacity:0.75;font-size:10.5px;text-transform:uppercase;margin-right:4px;">Vendor:</strong>${esc(vendTxt)}</div>` : ''}
+            ${rmTxt && rmTxt !== '-' && rmTxt.toUpperCase() !== 'X' ? `<div class="v4-exp-r4">Remark: ${esc(rmTxt)}</div>` : ''}
+          </div>`;
+        }).join('');
         return `<div class="date-group-node" style="border-left:5px solid ${tc.border};border-color:${tc.border}66;background:linear-gradient(180deg, ${tc.bg}, rgba(18,33,61,0.52));">
           <button type="button" class="date-group-head" onclick="toggleDateGroupNode(this)">
-            <span class="date-group-left">
-              <span class="date-group-chevron">&#9654;</span>
-              <span class="date-group-pill" style="background:${tc.bg};color:${tc.text};border:1.5px solid ${tc.border};">&#128197; ${esc(fmtDMY(d))}</span>
-              ${retLabel}
-            </span>
-            <span class="date-group-meta">${metaBadges}</span>
+            <div class="v4-date-header-row">
+              <span class="date-group-left">
+                <span class="date-group-chevron">&#9654;</span>
+                <span class="v4-date-pills-pair">
+                  <span class="v4-date-pill nv-blue">&#128197; ${esc(fmtDMY(d))} <span class="v4-dir-tag">N→V</span></span>
+                  ${rightPill}
+                </span>
+              </span>
+              <span class="date-group-meta">${metaBadges}</span>
+            </div>
           </button>
           <div class="date-group-body">
-            <div class="branch-table-wrap" style="margin-top:8px;">
-              <table>
-                <thead><tr><th>Direction</th><th>Category</th><th>Vendor</th><th class="num">Amount</th><th>Status</th><th>Remark</th></tr></thead>
-                <tbody>${tableRows}</tbody>
-              </table>
-            </div>
+            <div class="v4-exp-card-list">${cardsHtml}</div>
           </div>
         </div>`;
       }).join('') + `</div>`;
@@ -4875,7 +5135,7 @@ body.light-theme .pnl-pill-red {
         const expTot = expRows.reduce((s, r) => s + Number(r.amount || 0), 0);
         const expPaidTot = expRows.filter(r => r.paid === 'Yes').reduce((s, r) => s + Number(r.amount || 0), 0);
         const expUnpTot = expRows.filter(r => r.paid !== 'Yes').reduce((s, r) => s + Number(r.amount || 0), 0);
-        const banner = buildSummaryBanner('pend', 'TOTAL EXPENSES', fmtINR(expTot), 'c-red', `Paid: ${fmtINR(expPaidTot)} · Udhari: ${fmtINR(expUnpTot)}`);
+        const banner = buildSummaryBanner('pend', 'TOTAL EXPENSES', fmtINR(expTot), 'exp-total-dualtone', `Paid: ${fmtINR(expPaidTot)} · Udhari: ${fmtINR(expUnpTot)}`);
         el.innerHTML = banner + eFilterBar + `<div class="panel-head"><h3>All Expenses (Date-Wise · Tap date to open details)</h3><span class="badge badge-sky">${expRows.length} Entries</span></div>` +
           buildDateWiseExpensesHtml(expRows, false);
       } else if (currentTab === 'udhari') {
@@ -5015,7 +5275,7 @@ body.light-theme .pnl-pill-red {
       } else if (kind === 'expenses') {
         const p = f.expPaid.reduce((s,r)=>s+r.amount,0), u = f.expUnpaid.reduce((s,r)=>s+r.amount,0);
         titleEl.textContent = 'Expenses (Paid + Unpaid)';
-        statsEl.innerHTML = `<div class="d-card" style="grid-column:1 / -1;text-align:center;background:rgba(127,29,29,0.28);border-color:rgba(220,38,38,0.55);"><div class="lbl" style="color:#fca5a5;">All Total Expenses (Paid + Unpaid)</div><div class="val" style="color:#dc2626;font-size:24px;">${fmtINR(p+u)}</div></div><div class="d-card"><div class="lbl">Paid</div><div class="val c-green">${fmtINR(p)}</div></div><div class="d-card"><div class="lbl">Unpaid / Udhari</div><div class="val c-red">${fmtINR(u)}</div></div>`;
+        statsEl.innerHTML = `<div class="d-card" style="grid-column:1 / -1;text-align:center;background:rgba(127,29,29,0.28);border-color:rgba(220,38,38,0.55);"><div class="lbl" style="color:#fca5a5;">All Total Expenses (Paid + Unpaid)</div><div class="val exp-total-dualtone" style="font-size:24px;">${fmtINR(p+u)}</div></div><div class="d-card"><div class="lbl">Paid</div><div class="val exp-paid-blue">${fmtINR(p)}</div></div><div class="d-card"><div class="lbl">Unpaid / Udhari</div><div class="val c-red">${fmtINR(u)}</div></div>`;
         bodyEl.innerHTML = `<table><thead><tr><th>Date</th><th>Return Date</th><th>Trip Direction</th><th>Category</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>` +
           f.expAll.map(r => `<tr class="${r.paid==='Yes'?'row-done':'row-pending'}" onclick="openDrawer('${r.paid==='Yes'?'paid':'udhari'}')"><td>${esc(fmtDMY(r.date))}</td><td>${esc(fmtDMY(r.return_date) || '-')}</td><td>${renderDirBadges(r.direction)}</td><td>${esc(r.category)}<div class="brand-sub">${esc(r.remark)}</div></td><td class="num ${r.paid==='Yes'?'c-green':'c-red'}"><strong>${fmtINR(r.amount)}</strong></td><td><span class="badge ${r.paid==='Yes'?'badge-done':'badge-pending'}">${r.paid==='Yes'?'PAID':'UNPAID'}</span></td></tr>`).join('') + `</tbody></table>`;
       } else if (kind === 'paid') {
