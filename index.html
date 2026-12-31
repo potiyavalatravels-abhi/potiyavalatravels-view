@@ -4119,7 +4119,7 @@ body.light-theme .pnl-pill-red {
       <div class="header-actions">
         <div class="meta-stack">
           <span class="status-chip" id="uiUpdated">Excel Updated: 30-Dec-2026 08:05 PM IST</span>
-          <span class="patch-note-chip" id="uiPatchNote">Index v5 Patched: 31-12-2026</span>
+          <span class="patch-note-chip" id="uiPatchNote">Index Next Patched: 31-12-2026</span>
           <span style="font-size:8.5px;color:var(--muted);opacity:0.85;letter-spacing:0.01em;margin-top:-2px;">Filter Updated</span>
         </div>
         <div class="controls-row">
@@ -4664,10 +4664,15 @@ body.light-theme .pnl-pill-red {
         const unpTot = list.filter(r => r.paid !== 'Yes').reduce((s, r) => s + Number(r.amount || 0), 0);
         const retDate = list.find(r => r.return_date)?.return_date || '';
         const tripDirsRaw = list.find(r => r.direction)?.direction || 'N → V | V → N';
-        const returnGroupHtml = retDate
-          ? `<span class="v5-return-pair" title="Return Date &amp; Direction">
-               <span class="v5-box-date">&#128197; ${esc(fmtDMY(retDate))}</span>
-               <span class="v5-box-dir-purple">V → N</span>
+        const payDatesList = Array.from(new Set(
+          (DATA.tickets_all || [])
+            .filter(t => t.date === d && t.status === 'DONE' && t.payment_date)
+            .map(t => String(t.payment_date).trim())
+        )).sort();
+        const payDateSummary = payDatesList.length ? payDatesList.map(fmtDMY).join(', ') : '';
+        const returnGroupHtml = payDateSummary
+          ? `<span class="v5-return-pair" title="Payment Date">
+               <span class="v5-box-date">&#128179; Pay: ${esc(payDateSummary)}</span>
              </span>`
           : '';
         const metaBadges = isUdhariOnly
@@ -4683,14 +4688,14 @@ body.light-theme .pnl-pill-red {
           const vendTxt = String(r.vendor || '').trim();
           const rmTxt = String(r.remark || '').trim();
           const rDir = r.direction || tripDirsRaw;
+          const cardPayDate = isPaid ? (payDateSummary || (r.return_date ? fmtDMY(r.return_date) : '')) : '';
           return `<div class="v4-exp-card ${isPaid ? 'is-paid' : 'is-unpaid'}" onclick="openDrawer('${isPaid ? 'paid' : 'udhari'}')">
             <div class="v4-exp-r1">
               <span class="v4-exp-shortdate">&#128197; ${esc(shortDate)}</span>
               <span class="badge ${isPaid ? 'v4-badge-paid-blue' : 'badge-pending'}">${isPaid ? 'PAID' : 'UNPAID'}</span>
             </div>
             <div class="v5-exp-dir-row">
-              <span class="v5-exp-dir-pills">${v5RenderTripDirs(rDir)}</span>
-              ${r.return_date ? `<span class="v5-box-date" style="padding:2px 8px;font-size:11.5px;">&#8617; ${esc(fmtDMY(r.return_date))}</span>` : ''}
+              ${cardPayDate ? `<span class="v5-box-date" style="padding:2px 8px;font-size:11.5px;">&#128179; Pay: ${esc(cardPayDate)}</span>` : '<span></span>'}
             </div>
             <div class="v4-exp-r2">
               <span class="v4-exp-cat" style="color:${catCol};">${esc(r.category)}</span>
@@ -4706,9 +4711,7 @@ body.light-theme .pnl-pill-red {
               <span class="v5-hdr-left">
                 <span class="date-group-chevron">&#9654;</span>
                 <span class="v5-box-date">&#128197; ${esc(fmtDMY(d))}</span>
-                <span class="v5-box-dir-blue">N → V</span>
                 ${returnGroupHtml}
-                <span class="v5-trip-pair" title="Trip Direction">${v5RenderTripDirs(tripDirsRaw)}</span>
               </span>
               <span class="v5-hdr-right">${metaBadges}</span>
             </div>
