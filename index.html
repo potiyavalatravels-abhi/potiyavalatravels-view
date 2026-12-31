@@ -3488,6 +3488,64 @@
       margin: 3px 0 !important;
       padding: 4px 8px !important;
     }
+
+/* Index v1: Designer Green & Red pills for 2-Day P/L Inline Header */
+.pnl-inline-head {
+  display: grid !important;
+  grid-template-columns: auto 1fr auto !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+.pnl-head-center {
+  justify-self: center;
+  text-align: center;
+}
+.pnl-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: end;
+}
+.pnl-pill-green {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(74, 222, 128, 0.65);
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.18);
+  white-space: nowrap;
+}
+.pnl-pill-red {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(248, 113, 113, 0.65);
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.18);
+  white-space: nowrap;
+}
+body.light-theme .pnl-pill-green {
+  color: #15803d;
+  background: #dcfce7;
+  border-color: #16a34a;
+  box-shadow: none;
+}
+body.light-theme .pnl-pill-red {
+  color: #b91c1c;
+  background: #fee2e2;
+  border-color: #dc2626;
+  box-shadow: none;
+}
 </style>
 </head>
 <body class="locked">
@@ -3505,7 +3563,7 @@
       <div class="header-actions">
         <div class="meta-stack">
           <span class="status-chip" id="uiUpdated">Excel Updated: 30-Dec-2026 08:05 PM IST</span>
-          <span class="patch-note-chip" id="uiPatchNote">Index v28 Patched: 30-12-2026 · 11.52 PM IST</span>
+          <span class="patch-note-chip" id="uiPatchNote">Index v1 Patched: 30-12-2026 · 11.52 PM IST</span>
           <span style="font-size:8.5px;color:var(--muted);opacity:0.85;letter-spacing:0.01em;margin-top:-2px;">Filter Updated</span>
         </div>
         <div class="controls-row">
@@ -4687,10 +4745,18 @@
         const e2 = getDayEarningsAmount(d2);
         const s1 = getDaySeatsCount(d1);
         const s2 = getDaySeatsCount(d2);
+        const totalSeats2Day = s1 + s2;
+        const totalEarn2Day = e1 + e2;
         box.innerHTML = `
           <div class="pnl-inline-head">
             <span class="c-green">2-Day Earnings &amp; Seats</span>
-            <button type="button" class="pnl-inline-close" onclick="togglePnlDetail(${JSON.stringify(boxId)}, 'earn', ${JSON.stringify(d1)}, ${JSON.stringify(d2)})">✕</button>
+            <span class="pnl-head-center">
+              <span class="pnl-pill-green">TOTAL SEATS - ${totalSeats2Day}</span>
+            </span>
+            <span class="pnl-head-right">
+              <span class="pnl-pill-green">${fmtINR(totalEarn2Day)}</span>
+              <button type="button" class="pnl-inline-close" onclick="togglePnlDetail(${JSON.stringify(boxId)}, 'earn', ${JSON.stringify(d1)}, ${JSON.stringify(d2)})">✕</button>
+            </span>
           </div>
           <div class="pnl-day-grid">
             <div class="pnl-day-box">
@@ -4710,7 +4776,6 @@
           </div>`;
       } else {
         const exps = (DATA.expenses_all || []).filter(r => r.date === d1 || r.date === d2 || r.return_date === d1 || r.return_date === d2);
-        // Deduplicate by matching date/category/vendor/amount if both date and return_date matched
         const seen = new Set();
         const uniqueExps = exps.filter(r => {
           const k = `${r.date}|${r.category}|${r.vendor}|${r.amount}|${r.paid}`;
@@ -4718,6 +4783,11 @@
           seen.add(k);
           return true;
         });
+        const unpaidCount = uniqueExps.filter(r => r.paid !== 'Yes').length;
+        const totalExp2Day = uniqueExps.reduce((s, r) => s + Number(r.amount || 0), 0);
+        const unpaidPillHtml = unpaidCount > 0
+          ? `<span class="pnl-pill-red">UNPAID - ${unpaidCount}</span>`
+          : '';
         const itemsHtml = uniqueExps.length
           ? uniqueExps.map(r => {
               const rm = String(r.remark || '').trim();
@@ -4735,7 +4805,11 @@
         box.innerHTML = `
           <div class="pnl-inline-head">
             <span class="c-red">Expenses (${esc(fmtDMY(d1))} &amp; ${esc(fmtDMY(d2))})</span>
-            <button type="button" class="pnl-inline-close" onclick="togglePnlDetail(${JSON.stringify(boxId)}, 'exp', ${JSON.stringify(d1)}, ${JSON.stringify(d2)})">✕</button>
+            <span class="pnl-head-center">${unpaidPillHtml}</span>
+            <span class="pnl-head-right">
+              <span class="pnl-pill-red">${fmtINR(totalExp2Day)}</span>
+              <button type="button" class="pnl-inline-close" onclick="togglePnlDetail(${JSON.stringify(boxId)}, 'exp', ${JSON.stringify(d1)}, ${JSON.stringify(d2)})">✕</button>
+            </span>
           </div>
           <div>${itemsHtml}</div>`;
       }
