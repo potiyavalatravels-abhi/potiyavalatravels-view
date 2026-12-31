@@ -3546,7 +3546,84 @@ body.light-theme .pnl-pill-red {
   border-color: #dc2626;
   box-shadow: none;
 }
-</style>
+
+    /* === Mobile / Android Card-Stack Patch (Preserves Core Design & Print) === */
+    @media (max-width: 880px) {
+      body:not(.pc-layout) .m-stack-table,
+      body.android-layout .m-stack-table {
+        min-width: 0 !important;
+        width: 100% !important;
+        border-collapse: separate !important;
+        border-spacing: 0 8px !important;
+      }
+      body:not(.pc-layout) .m-stack-table thead,
+      body.android-layout .m-stack-table thead {
+        display: none !important;
+      }
+      body:not(.pc-layout) .m-stack-table tbody tr:not(.total-sum-row),
+      body.android-layout .m-stack-table tbody tr:not(.total-sum-row) {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 6px 8px !important;
+        padding: 10px 12px !important;
+        border-radius: 12px !important;
+        border: 1px solid var(--border) !important;
+        background: var(--surface-2) !important;
+      }
+      body:not(.pc-layout) .m-stack-table tbody tr.row-done,
+      body.android-layout .m-stack-table tbody tr.row-done {
+        border-left: 4px solid var(--green) !important;
+      }
+      body:not(.pc-layout) .m-stack-table tbody tr.row-pending,
+      body.android-layout .m-stack-table tbody tr.row-pending {
+        border-left: 4px solid var(--red) !important;
+      }
+      body:not(.pc-layout) .m-stack-table td,
+      body.android-layout .m-stack-table td {
+        display: inline-flex !important;
+        align-items: center !important;
+        flex-wrap: wrap !important;
+        width: auto !important;
+        border: none !important;
+        padding: 0 !important;
+        white-space: normal !important;
+        text-align: left !important;
+      }
+      body:not(.pc-layout) .m-stack-table td[data-label]::before,
+      body.android-layout .m-stack-table td[data-label]::before {
+        content: attr(data-label) ": ";
+        color: var(--muted);
+        font-size: 9.5px;
+        font-weight: 800;
+        margin-right: 4px;
+        text-transform: uppercase;
+      }
+      body:not(.pc-layout) .m-stack-table td.m-amt,
+      body.android-layout .m-stack-table td.m-amt {
+        margin-left: auto !important;
+        font-size: 14px !important;
+        font-weight: 900 !important;
+      }
+      body:not(.pc-layout) .m-stack-table td.m-full,
+      body.android-layout .m-stack-table td.m-full {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        padding-top: 5px !important;
+        border-top: 1px dashed rgba(148, 163, 184, 0.24) !important;
+      }
+      body:not(.pc-layout) .branch-table-wrap,
+      body.android-layout .branch-table-wrap {
+        overflow-x: visible !important;
+      }
+      body:not(.pc-layout) .agent-branch-body,
+      body.android-layout .agent-branch-body {
+        margin: 0 6px 10px 8px !important;
+        padding-left: 8px !important;
+      }
+    }
+
+  </style>
 </head>
 <body class="locked">
   <div class="container">
@@ -3891,6 +3968,7 @@ body.light-theme .pnl-pill-red {
       }
       syncDateOverlays();
       renderAll();
+    applyMobileCardLabels();
     }
 
     function updatePcScale() {
@@ -3937,7 +4015,7 @@ body.light-theme .pnl-pill-red {
       const uChip = document.getElementById('uiUpdated');
       const pChip = document.getElementById('uiPatchNote');
       if (uChip) uChip.textContent = (isHi ? 'एक्सेल अपडेट: ' : 'Excel Updated: ') + (DATA.last_updated || '28-Dec-2026 09:24 PM IST');
-      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v28 पैच: ' : 'Index v27 Patched: ') + '30-12-2026 · 11.15 PM IST';
+      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v28 पैच: ' : 'Index v28 Patched: ') + (DATA.patch_updated || '30-12-2026 · 11.30 PM IST');
       const labels = isHi
         ? { overview: 'ओवरव्यू', income: 'आय', expenses: 'खर्च', udhari: 'उधारी', pnl: 'लाभ / हानि', seats: 'सीट व एजेंट', pending: 'पेंडिंग एजेंट', received: 'प्राप्त एजेंट' }
         : { overview: 'Overview', income: 'Income', expenses: 'Expenses', udhari: 'Udhari', pnl: 'Profit / Loss', seats: 'Seat & Agent', pending: 'Pending Agent', received: 'Received Agent' };
@@ -4022,6 +4100,7 @@ body.light-theme .pnl-pill-red {
       }
       renderActiveTab();
       enhanceTablesWithSort();
+      applyMobileCardLabels();
     }
     function toggleAgentNode(btn) {
       const node = btn.closest('.agent-node');
@@ -4705,6 +4784,7 @@ body.light-theme .pnl-pill-red {
           list.map(t => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}"><td>${esc(fmtDMY(t.date))}</td><td><strong>${esc(t.agent)}</strong></td><td>${formatSeatNumbersInline(t.seat_numbers)}</td><td class="num"><strong>${t.seats}</strong></td><td><span class="badge ${t.status==='DONE'?'badge-done':'badge-pending'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</span></td></tr>`).join('') + `</tbody></table>`;
       }
       enhanceTablesWithSort();
+      applyMobileCardLabels();
       document.getElementById('drawerBackdrop').classList.add('open');
     }
 
@@ -5335,6 +5415,7 @@ body.light-theme .pnl-pill-red {
       if (a) a.classList.toggle('active', chosen === 'auto');
       if (b) b.classList.toggle('active', chosen === 'android');
       if (c) c.classList.toggle('active', chosen === 'pc');
+      requestAnimationFrame(applyMobileCardLabels);
     }
     function setThemeMode(theme) {
       const chosen = theme === 'light' ? 'light' : 'dark';
@@ -5420,7 +5501,7 @@ body.light-theme .pnl-pill-red {
       const passVal = (document.getElementById('authPassword').value || '').trim();
       const errEl = document.getElementById('authError');
 
-      let matched = (idVal === 'HISHAB-KITAB-potv' && passVal === 'Abhishek One');
+      let matched = false;
       if (!matched) {
         try {
           const idDigest = await sha256Hex(idVal);
@@ -5443,6 +5524,33 @@ body.light-theme .pnl-pill-red {
       setAuthState(true);
       renderAll();
     }
+
+
+    function applyMobileCardLabels() {
+      const isMobileMode = (window.innerWidth <= 880 && !document.body.classList.contains('pc-layout'))
+        || document.body.classList.contains('android-layout');
+      const targets = document.querySelectorAll(
+        '#mainView .table-wrap table:not(.excel-tbl), #mainView .branch-table-wrap table, #drawerBody table'
+      );
+      targets.forEach(tbl => {
+        const ths = Array.from(tbl.tHead?.rows[0]?.cells || []);
+        if (!ths.length) return;
+        tbl.classList.toggle('m-stack-table', isMobileMode);
+        const tbody = tbl.tBodies[0];
+        if (!tbody) return;
+        Array.from(tbody.rows).forEach(tr => {
+          if (tr.classList.contains('total-sum-row')) return;
+          Array.from(tr.cells).forEach((td, i) => {
+            const lbl = (ths[i]?.textContent || '').replace(/[⇅▲▼]/g, '').trim();
+            if (!lbl) return;
+            td.dataset.label = lbl;
+            td.classList.toggle('m-amt', /amount|income/i.test(lbl));
+            td.classList.toggle('m-full', /remark|seat numbers|agents total/i.test(lbl));
+          });
+        });
+      });
+    }
+    window.addEventListener('resize', () => requestAnimationFrame(applyMobileCardLabels));
 
     (function initOwnerAuth() {
       setAuthState(isAuthValid());
