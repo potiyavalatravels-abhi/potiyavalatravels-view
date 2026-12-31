@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <title>Potiyavala Travels — Owner Dashboard (Index v5)</title>
+  <title>Potiyavala Travels — Owner Dashboard (Index v4)</title>
   <style>
     :root {
       --bg: #060c18;
@@ -3987,208 +3987,6 @@ body.light-theme .pnl-pill-red {
       }
     }
 
-
-    /* === Index v5: Seat & Agent Slide Table + Pending/Received Sticky Shrinking Agent Column === */
-    .v5-slide-wrap {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      position: relative;
-    }
-    .v5-slide-tbl {
-      width: 100%;
-      min-width: 820px;
-      border-collapse: separate;
-      border-spacing: 0;
-      font-size: 12.5px;
-    }
-    .v5-slide-tbl th,
-    .v5-slide-tbl td {
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
-      border-right: 1px solid rgba(148, 163, 184, 0.14);
-      white-space: nowrap;
-      vertical-align: middle;
-      text-align: left;
-    }
-    .v5-slide-tbl th:last-child,
-    .v5-slide-tbl td:last-child { border-right: none; }
-    .v5-slide-tbl thead th {
-      position: sticky;
-      top: 0;
-      z-index: 4;
-      background: #12213d;
-      color: #e2e8f0;
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    body.light-theme .v5-slide-tbl thead th {
-      background: #e2e8f0;
-      color: #0f172a;
-    }
-    .v5-slide-tbl tbody tr.row-done td { background: rgba(34, 197, 94, 0.05); }
-    .v5-slide-tbl tbody tr.row-pending td { background: rgba(239, 68, 68, 0.07); }
-    .v5-slide-tbl tbody tr:hover td { background: rgba(245, 158, 11, 0.08); }
-    .v5-slide-tbl td.num,
-    .v5-slide-tbl th.num { text-align: right; font-variant-numeric: tabular-nums; }
-
-    /* Sticky Agent Column (shrinks smoothly when scrolled) */
-    .v5-sticky-agent {
-      position: sticky;
-      left: 0;
-      z-index: 3;
-      min-width: 138px;
-      max-width: 156px;
-      background: #0d1a33 !important;
-      border-right: 2px solid rgba(251, 191, 36, 0.45) !important;
-      box-shadow: 4px 0 12px rgba(0, 0, 0, 0.35);
-      transition: min-width 0.16s ease, max-width 0.16s ease, padding 0.16s ease, font-size 0.16s ease;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .v5-slide-wrap.is-scrolled .v5-sticky-agent {
-      min-width: 82px;
-      max-width: 96px;
-      padding: 8px 6px;
-      font-size: 11px;
-      letter-spacing: -0.01em;
-    }
-    .v5-slide-tbl thead th.v5-sticky-agent {
-      z-index: 6;
-      background: #162a4f !important;
-    }
-    body.light-theme .v5-sticky-agent {
-      background: #f8fafc !important;
-      box-shadow: 4px 0 10px rgba(15, 23, 42, 0.12);
-    }
-    body.light-theme .v5-slide-tbl thead th.v5-sticky-agent {
-      background: #cbd5e1 !important;
-    }
-    .v5-agent-pending {
-      color: #f87171 !important;
-      -webkit-text-fill-color: #f87171 !important;
-      font-weight: 900 !important;
-    }
-    body.light-theme .v5-agent-pending {
-      color: #b91c1c !important;
-      -webkit-text-fill-color: #b91c1c !important;
-    }
-    .v5-agent-done {
-      color: #4ade80 !important;
-      -webkit-text-fill-color: #4ade80 !important;
-      font-weight: 800 !important;
-    }
-    body.light-theme .v5-agent-done {
-      color: #15803d !important;
-      -webkit-text-fill-color: #15803d !important;
-    }
-    .v5-slide-hint {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11px;
-      color: var(--muted);
-      margin: 0 0 8px;
-      font-weight: 700;
-    }
-    .v5-slide-hint span.pill {
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.42);
-      color: #fde68a;
-      font-size: 10px;
-      white-space: nowrap;
-    }
-    body.light-theme .v5-slide-hint span.pill {
-      background: #fef3c7;
-      color: #92400e;
-      border-color: #d97706;
-    }
-
-    /* Pending / Received Sticky Shrinking Agent Header Row */
-    .v5-pr-wrap {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-    }
-    .v5-pr-tbl {
-      width: 100%;
-      min-width: 780px;
-      border-collapse: separate;
-      border-spacing: 0;
-      font-size: 12.5px;
-    }
-    .v5-pr-tbl th,
-    .v5-pr-tbl td {
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border);
-      border-right: 1px solid rgba(148, 163, 184, 0.14);
-      white-space: nowrap;
-      vertical-align: middle;
-      text-align: left;
-    }
-    .v5-pr-tbl thead th {
-      position: sticky;
-      top: 0;
-      z-index: 4;
-      background: #12213d;
-      color: #e2e8f0;
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-    body.light-theme .v5-pr-tbl thead th {
-      background: #e2e8f0;
-      color: #0f172a;
-    }
-    .v5-pr-group-row td {
-      background: rgba(15, 29, 56, 0.92) !important;
-      border-top: 1.5px solid rgba(251, 191, 36, 0.28);
-    }
-    body.light-theme .v5-pr-group-row td {
-      background: #f1f5f9 !important;
-    }
-    .v5-pr-agent-cell {
-      position: sticky;
-      left: 0;
-      z-index: 5;
-      min-width: 165px;
-      max-width: 195px;
-      background: #0d1a33 !important;
-      border-right: 2px solid rgba(251, 191, 36, 0.55) !important;
-      box-shadow: 4px 0 12px rgba(0, 0, 0, 0.35);
-      transition: min-width 0.16s ease, max-width 0.16s ease, padding 0.16s ease, font-size 0.16s ease;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .v5-pr-wrap.is-scrolled .v5-pr-agent-cell {
-      min-width: 86px;
-      max-width: 102px;
-      padding: 8px 6px;
-      font-size: 11px;
-    }
-    body.light-theme .v5-pr-agent-cell {
-      background: #e2e8f0 !important;
-      box-shadow: 4px 0 10px rgba(15, 23, 42, 0.12);
-    }
-    .v5-pr-summary-strip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding-left: 8px;
-      flex-wrap: nowrap;
-    }
-
   </style>
 </head>
 <body class="locked">
@@ -4206,7 +4004,7 @@ body.light-theme .pnl-pill-red {
       <div class="header-actions">
         <div class="meta-stack">
           <span class="status-chip" id="uiUpdated">Excel Updated: 30-Dec-2026 08:05 PM IST</span>
-          <span class="patch-note-chip" id="uiPatchNote">Index v5 Patched: 31-12-2026</span>
+          <span class="patch-note-chip" id="uiPatchNote">Index v4 Patched: 31-12-2026</span>
           <span style="font-size:8.5px;color:var(--muted);opacity:0.85;letter-spacing:0.01em;margin-top:-2px;">Filter Updated</span>
         </div>
         <div class="controls-row">
@@ -4581,7 +4379,7 @@ body.light-theme .pnl-pill-red {
       const uChip = document.getElementById('uiUpdated');
       const pChip = document.getElementById('uiPatchNote');
       if (uChip) uChip.textContent = (isHi ? 'एक्सेल अपडेट: ' : 'Excel Updated: ') + (DATA.last_updated || '28-Dec-2026 09:24 PM IST');
-      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v5 पैच: ' : 'Index v3 Patched: ') + (DATA.patch_updated || '30-12-2026 · 11.30 PM IST');
+      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v4 पैच: ' : 'Index v3 Patched: ') + (DATA.patch_updated || '30-12-2026 · 11.30 PM IST');
       const labels = isHi
         ? { overview: 'ओवरव्यू', income: 'आय', expenses: 'खर्च', udhari: 'उधारी', pnl: 'लाभ / हानि', seats: 'सीट व एजेंट', pending: 'पेंडिंग एजेंट', received: 'प्राप्त एजेंट' }
         : { overview: 'Overview', income: 'Income', expenses: 'Expenses', udhari: 'Udhari', pnl: 'Profit / Loss', seats: 'Seat & Agent', pending: 'Pending Agent', received: 'Received Agent' };
@@ -4665,7 +4463,6 @@ body.light-theme .pnl-pill-red {
         verBadge.innerHTML = `<span class="version-prefix">VERSION</span><span>${esc(verVal)}</span>`;
       }
       renderActiveTab();
-      bindSlideScrollShrink();
       enhanceTablesWithSort();
       applyMobileCardLabels();
     }
@@ -4782,17 +4579,6 @@ body.light-theme .pnl-pill-red {
       }).join('') + `</div>`;
     }
 
-    function bindSlideScrollShrink() {
-      document.querySelectorAll('.v5-slide-wrap, .v5-pr-wrap').forEach(wrap => {
-        if (wrap.dataset.v5Bound) return;
-        wrap.dataset.v5Bound = '1';
-        const onScroll = () => {
-          wrap.classList.toggle('is-scrolled', wrap.scrollLeft > 18);
-        };
-        wrap.addEventListener('scroll', onScroll, { passive: true });
-      });
-    }
-
     function buildDateWiseSeatsHtml(tickets) {
       if (!tickets.length) {
         return `<p class="brand-sub">No agent tickets in selected date range.</p>`;
@@ -4804,31 +4590,24 @@ body.light-theme .pnl-pill-red {
         map.get(d).push(t);
       });
       const dates = Array.from(map.keys()).sort();
-      return `<div class="v5-slide-hint"><span>&#8596; Slide horizontally to view all columns · Agent name auto-freezes &amp; shrinks</span><span class="pill">PENDING AGENT = RED</span></div>` +
-        `<div class="date-group-list">` + dates.map((d, idx) => {
+      return `<div class="date-group-list">` + dates.map((d, idx) => {
         const list = map.get(d).slice().sort((a, b) => String(a.agent || '').localeCompare(String(b.agent || '')));
         const tc = V3_DATE_PALETTE[idx % V3_DATE_PALETTE.length];
         const dTotal = list.reduce((s, t) => s + Number(t.seats || 0), 0);
         const dDone = list.filter(t => t.status === 'DONE').reduce((s, t) => s + Number(t.seats || 0), 0);
         const dPend = list.filter(t => t.status === 'PENDING').reduce((s, t) => s + Number(t.seats || 0), 0);
         const dAmt = list.reduce((s, t) => s + Number(t.amount || 0), 0);
-        const tableRows = list.map(t => {
-          const isDone = t.status === 'DONE';
-          const agentCls = isDone ? 'v5-agent-done' : 'v5-agent-pending';
-          return `<tr class="${isDone ? 'row-done' : 'row-pending'}">
-            <td class="v5-sticky-agent ${agentCls}"><strong>${esc(t.agent)}</strong></td>
-            <td><span class="badge ${dirBadgeCls(t.direction)}">${esc(t.direction || '-')}</span></td>
-            <td>${esc(parseBoardingDropping(t))}</td>
-            <td>${formatSeatNumbersInline(t.seat_numbers || '-')}</td>
-            <td class="num"><strong>${t.seats}</strong></td>
-            <td class="num ${isDone ? 'c-green' : 'c-red'}"><strong>${fmtINR(t.amount || 0)}</strong></td>
-            <td><span class="badge ${isDone ? 'badge-done' : 'badge-pending'}">${isDone ? 'RECEIVED' : 'PENDING'}</span></td>
-            <td>${isDone && t.payment_date ? `<strong class="c-sky">${esc(fmtDMY(t.payment_date))}</strong>` : '-'}</td>
-            <td>${isDone && t.payment_type ? `<span class="badge badge-sky">${esc(t.payment_type)}</span>` : '-'}</td>
-            <td>${esc(t.remark || '-')}</td>
-          </tr>`;
-        }).join('');
-        return `<div class="date-group-node open" style="border-left:5px solid ${tc.border};border-color:${tc.border}66;background:linear-gradient(180deg, ${tc.bg}, rgba(18,33,61,0.52));">
+        const tableRows = list.map(t => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}">
+          <td><strong>${esc(t.agent)}</strong></td>
+          <td><span class="badge ${dirBadgeCls(t.direction)}">${esc(t.direction || '-')}</span></td>
+          <td>${formatSeatNumbersInline(t.seat_numbers || '-')}</td>
+          <td class="num"><strong>${t.seats}</strong></td>
+          <td class="num ${t.status==='DONE'?'c-green':'c-red'}"><strong>${fmtINR(t.amount || 0)}</strong></td>
+          <td><span class="badge ${t.status==='DONE'?'badge-done':'badge-pending'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</span></td>
+          <td>${t.status==='DONE' && t.payment_date ? `<strong class="c-sky">${esc(fmtDMY(t.payment_date))}</strong>` : '-'}</td>
+          <td>${esc(t.remark || '-')}</td>
+        </tr>`).join('');
+        return `<div class="date-group-node" style="border-left:5px solid ${tc.border};border-color:${tc.border}66;background:linear-gradient(180deg, ${tc.bg}, rgba(18,33,61,0.52));">
           <button type="button" class="date-group-head" onclick="toggleDateGroupNode(this)">
             <span class="date-group-left">
               <span class="date-group-chevron">&#9654;</span>
@@ -4842,20 +4621,9 @@ body.light-theme .pnl-pill-red {
             </span>
           </button>
           <div class="date-group-body">
-            <div class="v5-slide-wrap" style="margin-top:8px;">
-              <table class="v5-slide-tbl">
-                <thead><tr>
-                  <th class="v5-sticky-agent">Agent</th>
-                  <th>Direction</th>
-                  <th>Boarding → Dropping</th>
-                  <th>Seat Numbers</th>
-                  <th class="num">Seats</th>
-                  <th class="num">Amount</th>
-                  <th>Status</th>
-                  <th>Payment Date</th>
-                  <th>Mode</th>
-                  <th>Remark</th>
-                </tr></thead>
+            <div class="branch-table-wrap" style="margin-top:8px;">
+              <table>
+                <thead><tr><th>Agent</th><th>Direction</th><th>Seat Numbers</th><th class="num">Seats</th><th class="num">Amount</th><th>Status</th><th>Payment Date</th><th>Remark</th></tr></thead>
                 <tbody>${tableRows}</tbody>
               </table>
             </div>
@@ -4911,6 +4679,7 @@ body.light-theme .pnl-pill-red {
       </div>`;
     }
     function buildAgentBranchHtml(tickets, mode) {
+      // mode: 'all' | 'pending' | 'received'
       const filtered = mode === 'pending'
         ? tickets.filter(t => t.status === 'PENDING')
         : mode === 'received'
@@ -4924,7 +4693,17 @@ body.light-theme .pnl-pill-red {
 
       let bannerHtml = '';
       let headingHtml = '';
-      if (mode === 'pending') {
+      if (mode === 'all') {
+        bannerHtml = `<div class="tab-pill-banner">
+          <div class="tab-pill-card total">
+            <div class="lbl">TOTAL</div>
+            <div class="val c-purple">${totalSeats}</div>
+            ${formatSubPills(`Total Amount: ${fmtINR(totalAmt)} · Received: ${doneSeats} · Pending: ${pendSeats}`, 'sub-pill')}
+            <div><span class="date-range-pill">&#128197; Selected Date Range: ${esc(rangeLabelText())}</span></div>
+          </div>
+        </div>`;
+        headingHtml = `<div class="panel-head"><h3>Seat &amp; Agent (A–Z · Tap agent for branch details)</h3><span class="badge badge-sky">${new Set(filtered.map(t=>t.agent)).size} Agents</span></div>`;
+      } else if (mode === 'pending') {
         bannerHtml = `<div class="tab-pill-banner">
           <div class="tab-pill-card pend">
             <div class="lbl">PENDING</div>
@@ -4933,7 +4712,7 @@ body.light-theme .pnl-pill-red {
             <div><span class="date-range-pill">&#128197; Selected Date Range: ${esc(rangeLabelText())}</span></div>
           </div>
         </div>`;
-        headingHtml = `<div class="panel-head"><h3 class="c-red">Pending Agent (A–Z · Slide for details, Agent auto-freezes)</h3><span class="badge badge-pending">${new Set(filtered.map(t=>t.agent)).size} Agents</span></div>`;
+        headingHtml = `<div class="panel-head"><h3 class="c-red">Pending Agent (A–Z · Unpaid details for follow-up)</h3><span class="badge badge-pending">${new Set(filtered.map(t=>t.agent)).size} Agents</span></div>`;
       } else {
         bannerHtml = `<div class="tab-pill-banner">
           <div class="tab-pill-card done">
@@ -4943,11 +4722,13 @@ body.light-theme .pnl-pill-red {
             <div><span class="date-range-pill">&#128197; Selected Date Range: ${esc(rangeLabelText())}</span></div>
           </div>
         </div>`;
-        headingHtml = `<div class="panel-head"><h3 class="c-green">Received Agent (A–Z · Slide for details, Agent auto-freezes)</h3><span class="badge badge-done">${new Set(filtered.map(t=>t.agent)).size} Agents</span></div>`;
+        headingHtml = `<div class="panel-head"><h3 class="c-green">Received Agent (A–Z · Paid ticket details)</h3><span class="badge badge-done">${new Set(filtered.map(t=>t.agent)).size} Agents</span></div>`;
       }
 
       if (!filtered.length) {
-        const msg = mode === 'pending' ? 'No pending agent tickets in selected date range.' : 'No received agent tickets in selected date range.';
+        const msg = mode === 'pending' ? 'No pending agent tickets in selected date range.' :
+                    mode === 'received' ? 'No received agent tickets in selected date range.' :
+                    'No agent tickets in selected date range.';
         return bannerHtml + headingHtml + `<p class="brand-sub">${msg}</p>`;
       }
 
@@ -4958,65 +4739,102 @@ body.light-theme .pnl-pill-red {
       });
       const sortedAgents = Array.from(map.keys()).sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
 
-      const isPend = mode === 'pending';
-      const theadHtml = isPend
-        ? `<thead><tr>
-            <th class="v5-pr-agent-cell">Agent</th>
-            <th>Date</th>
-            <th>Trip</th>
-            <th>Boarding → Dropping</th>
-            <th>Seat Numbers</th>
-            <th>Single / Sharing</th>
-            <th class="num">Seats</th>
-            <th class="num">Amount</th>
-            <th>Status</th>
-            <th>Remark</th>
-          </tr></thead>`
-        : `<thead><tr>
-            <th class="v5-pr-agent-cell">Agent</th>
-            <th>Date</th>
-            <th>Trip</th>
-            <th>Boarding → Dropping</th>
-            <th>Seat Numbers</th>
-            <th>Single / Sharing</th>
-            <th class="num">Seats</th>
-            <th class="num">Amount</th>
-            <th>Status</th>
-            <th>Received Date</th>
-            <th>Mode</th>
-            <th>Remark</th>
-          </tr></thead>`;
-
-      const bodyRows = sortedAgents.map(agentName => {
+      const listHtml = sortedAgents.map(agentName => {
         const rows = map.get(agentName).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
         const aTotal = rows.reduce((s, t) => s + Number(t.seats || 0), 0);
+        const aDone = rows.filter(t => t.status === 'DONE').reduce((s, t) => s + Number(t.seats || 0), 0);
+        const aPend = rows.filter(t => t.status === 'PENDING').reduce((s, t) => s + Number(t.seats || 0), 0);
         const aAmt = rows.reduce((s, t) => s + Number(t.amount || 0), 0);
-        const agentColorCls = isPend ? 'v5-agent-pending' : 'v5-agent-done';
-        return rows.map((t, rIdx) => {
-          const baseCells = `
-            <td class="v5-pr-agent-cell ${agentColorCls}"><strong>${esc(agentName)}</strong>${rIdx === 0 ? ` <span class="badge ${isPend ? 'badge-pending' : 'badge-done'}" style="margin-left:4px;padding:2px 6px;font-size:9.5px;">${aTotal}S</span>` : ''}</td>
+        const nodeCls = mode === 'pending' ? 'pend-node' : mode === 'received' ? 'done-node' : (aPend === 0 ? 'done-node' : 'pend-node');
+
+        const recSlot = aDone
+          ? `<span class="badge badge-done slot-rec">REC: ${aDone}</span>`
+          : `<span class="badge badge-done slot-rec slot-empty">REC: 0</span>`;
+        const pendSlot = aPend
+          ? `<span class="badge badge-pending slot-pend">PEND: ${aPend}</span>`
+          : `<span class="badge badge-pending slot-pend slot-empty">PEND: 0</span>`;
+
+        const metaHtml = mode === 'all'
+          ? `<span class="badge badge-sky">${aTotal} SEATS</span>
+             ${recSlot}
+             ${pendSlot}
+             <strong class="amt-col">${fmtINR(aAmt)}</strong>`
+          : mode === 'pending'
+            ? `<span class="badge badge-pending">${aTotal} SEATS PEND</span>
+               <strong class="c-red amt-col">${fmtINR(aAmt)}</strong>`
+            : `<span class="badge badge-done">${aTotal} SEATS REC</span>
+               <strong class="c-green amt-col">${fmtINR(aAmt)}</strong>`;
+
+        let theadHtml = '';
+        let rowsHtml = '';
+        let noteHtml = '';
+
+        if (mode === 'all') {
+          noteHtml = `${rows.length} date-wise booking${rows.length>1?'s':''} (Date, Route, Seats, Amount, Status, Payment Date &amp; Payment Mode)`;
+          theadHtml = `<thead><tr><th>Date</th><th>Route (From → To)</th><th class="num">Seats</th><th class="num">Amount</th><th>Status</th><th>Payment Date</th><th>Payment Mode</th><th>Remark</th></tr></thead>`;
+          rowsHtml = rows.map(t => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}">
+            <td>${esc(fmtDMY(t.date))}</td>
+            <td><span class="badge ${dirBadgeCls(t.direction)}">${esc(t.direction || '-')}</span></td>
+            <td class="num"><strong>${t.seats}</strong></td>
+            <td class="num ${t.status==='DONE'?'c-green':'c-red'}"><strong>${fmtINR(t.amount || 0)}</strong></td>
+            <td><span class="badge ${t.status==='DONE'?'badge-done':'badge-pending'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</span></td>
+            <td>${t.status==='DONE' && t.payment_date ? `<strong class="c-sky">${esc(fmtDMY(t.payment_date))}</strong>` : '-'}</td>
+            <td>${t.status==='DONE' && t.payment_type ? `<span class="badge badge-sky">${esc(t.payment_type)}</span>` : '-'}</td>
+            <td>${esc(t.remark || '-')}</td>
+          </tr>`).join('');
+        } else if (mode === 'received') {
+          noteHtml = `${rows.length} date-wise booking${rows.length>1?'s':''} (Date, Trip, Boarding → Dropping, Seat No., Single/Sharing, Seats, Amount, Status, Received Date &amp; Payment Mode)`;
+          theadHtml = `<thead><tr><th>Date</th><th>Trip</th><th>Boarding → Dropping</th><th>Seat Numbers</th><th>Single / Sharing</th><th class="num">Seats</th><th class="num">Amount</th><th>Status</th><th>Received Date</th><th>Payment Mode</th><th>Remark</th></tr></thead>`;
+          rowsHtml = rows.map(t => `<tr class="row-done">
             <td>${esc(fmtDMY(t.date))}</td>
             <td><span class="badge ${dirBadgeCls(t.direction)}">${esc(t.direction || '-')}</span></td>
             <td>${esc(parseBoardingDropping(t))}</td>
             <td>${formatSeatNumbersInline(t.seat_numbers || '-')}</td>
             <td>${esc(parseSingleSharing(t))}</td>
             <td class="num"><strong>${t.seats}</strong></td>
-            <td class="num ${isPend ? 'c-red' : 'c-green'}"><strong>${fmtINR(t.amount || 0)}</strong></td>
-            <td><span class="badge ${isPend ? 'badge-pending' : 'badge-done'}">${isPend ? 'PENDING' : 'RECEIVED'}</span></td>`;
-          if (isPend) {
-            return `<tr class="row-pending">${baseCells}<td>${esc(t.remark || '-')}</td></tr>`;
-          }
-          return `<tr class="row-done">${baseCells}
+            <td class="num c-green"><strong>${fmtINR(t.amount || 0)}</strong></td>
+            <td><span class="badge badge-done">RECEIVED</span></td>
             <td><strong class="c-sky">${esc(t.payment_date && t.payment_date !== '-' ? fmtDMY(t.payment_date) : '-')}</strong></td>
             <td>${t.payment_type ? `<span class="badge badge-sky">${esc(t.payment_type)}</span>` : '-'}</td>
             <td>${esc(t.remark || '-')}</td>
-          </tr>`;
-        }).join('');
+          </tr>`).join('');
+        } else {
+          noteHtml = `${rows.length} date-wise booking${rows.length>1?'s':''} (Date, Trip, Boarding → Dropping, Seat No., Single/Sharing, Seats, Amount &amp; Status)`;
+          theadHtml = `<thead><tr><th>Date</th><th>Trip</th><th>Boarding → Dropping</th><th>Seat Numbers</th><th>Single / Sharing</th><th class="num">Seats</th><th class="num">Amount</th><th>Status</th><th>Remark</th></tr></thead>`;
+          rowsHtml = rows.map(t => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}">
+            <td>${esc(fmtDMY(t.date))}</td>
+            <td><span class="badge ${dirBadgeCls(t.direction)}">${esc(t.direction || '-')}</span></td>
+            <td>${esc(parseBoardingDropping(t))}</td>
+            <td>${formatSeatNumbersInline(t.seat_numbers || '-')}</td>
+            <td>${esc(parseSingleSharing(t))}</td>
+            <td class="num"><strong>${t.seats}</strong></td>
+            <td class="num ${t.status==='DONE'?'c-green':'c-red'}"><strong>${fmtINR(t.amount || 0)}</strong></td>
+            <td><span class="badge ${t.status==='DONE'?'badge-done':'badge-pending'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</span></td>
+            <td>${esc(t.remark || '-')}</td>
+          </tr>`).join('');
+        }
+
+        return `<div class="agent-node ${nodeCls}">
+          <button type="button" class="agent-node-head" onclick="toggleAgentNode(this)">
+            <span class="agent-name-wrap">
+              <span class="agent-chevron">&#9654;</span>
+              <span>${esc(agentName)}</span>
+            </span>
+            <span class="agent-meta">${metaHtml}</span>
+          </button>
+          <div class="agent-branch-body">
+            <div class="branch-item-note">${noteHtml}</div>
+            <div class="branch-table-wrap">
+              <table>
+                ${theadHtml}
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>`;
       }).join('');
 
-      return bannerHtml + headingHtml +
-        `<div class="v5-slide-hint"><span>&#8596; Slide horizontally · Agent column stays frozen &amp; shrinks automatically</span><span class="pill">${isPend ? 'UNPAID FOLLOW-UP' : 'PAID SETTLED · ' + fmtINR(totalAmt)}</span></div>` +
-        `<div class="v5-pr-wrap"><table class="v5-pr-tbl">${theadHtml}<tbody>${bodyRows}</tbody></table></div>`;
+      return bannerHtml + headingHtml + `<div class="agent-branch-list">${listHtml}</div>`;
     }
 
     function getDateTotalSeats(dateStr) {
@@ -5508,7 +5326,6 @@ body.light-theme .pnl-pill-red {
         bodyEl.innerHTML = `<table><thead><tr><th>Date</th><th>Agent</th><th>Seats</th><th class="num">Count</th><th>Status</th></tr></thead><tbody>` +
           list.map(t => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}"><td>${esc(fmtDMY(t.date))}</td><td><strong>${esc(t.agent)}</strong></td><td>${formatSeatNumbersInline(t.seat_numbers)}</td><td class="num"><strong>${t.seats}</strong></td><td><span class="badge ${t.status==='DONE'?'badge-done':'badge-pending'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</span></td></tr>`).join('') + `</tbody></table>`;
       }
-      bindSlideScrollShrink();
       enhanceTablesWithSort();
       applyMobileCardLabels();
       document.getElementById('drawerBackdrop').classList.add('open');
