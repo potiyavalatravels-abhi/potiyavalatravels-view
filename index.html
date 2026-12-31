@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <title>Potiyavala Travels — Owner Dashboard (Index v4)</title>
+  <title>Potiyavala Travels — Owner Dashboard (Index v6)</title>
   <style>
     :root {
       --bg: #060c18;
@@ -3987,6 +3987,76 @@ body.light-theme .pnl-pill-red {
       }
     }
 
+  
+    /* === Index v6: Separate Date & Direction pills in Udhari / Expenses dropdowns === */
+    .v6-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1.5px solid rgba(251, 191, 36, 0.72);
+      color: #fde68a;
+    }
+    body.light-theme .v6-date-pill {
+      background: #fef3c7;
+      border-color: #d97706;
+      color: #92400e;
+    }
+    .v6-dir-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .v6-dir-pill.nv {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1.5px solid rgba(56, 189, 248, 0.72);
+      color: #7dd3fc;
+    }
+    .v6-dir-pill.vn {
+      background: rgba(168, 85, 247, 0.18);
+      border: 1.5px solid rgba(192, 132, 252, 0.72);
+      color: #d8b4fe;
+    }
+    .v6-dir-pill.both {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1.5px solid rgba(52, 211, 153, 0.72);
+      color: #6ee7b7;
+    }
+    body.light-theme .v6-dir-pill.nv {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #0369a1;
+    }
+    body.light-theme .v6-dir-pill.vn {
+      background: #f3e8ff;
+      border-color: #7e22ce;
+      color: #6b21a8;
+    }
+    body.light-theme .v6-dir-pill.both {
+      background: #d1fae5;
+      border-color: #059669;
+      color: #065f46;
+    }
+    .v6-card-meta-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
   </style>
 </head>
 <body class="locked">
@@ -4004,7 +4074,7 @@ body.light-theme .pnl-pill-red {
       <div class="header-actions">
         <div class="meta-stack">
           <span class="status-chip" id="uiUpdated">Excel Updated: 30-Dec-2026 08:05 PM IST</span>
-          <span class="patch-note-chip" id="uiPatchNote">Index v4 Patched: 31-12-2026</span>
+          <span class="patch-note-chip" id="uiPatchNote">Index v6 Patched: 31-12-2026</span>
           <span style="font-size:8.5px;color:var(--muted);opacity:0.85;letter-spacing:0.01em;margin-top:-2px;">Filter Updated</span>
         </div>
         <div class="controls-row">
@@ -4379,7 +4449,7 @@ body.light-theme .pnl-pill-red {
       const uChip = document.getElementById('uiUpdated');
       const pChip = document.getElementById('uiPatchNote');
       if (uChip) uChip.textContent = (isHi ? 'एक्सेल अपडेट: ' : 'Excel Updated: ') + (DATA.last_updated || '28-Dec-2026 09:24 PM IST');
-      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v4 पैच: ' : 'Index v3 Patched: ') + (DATA.patch_updated || '30-12-2026 · 11.30 PM IST');
+      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v6 पैच: ' : 'Index v6 Patched: ') + (DATA.patch_updated || '30-12-2026 · 11.30 PM IST');
       const labels = isHi
         ? { overview: 'ओवरव्यू', income: 'आय', expenses: 'खर्च', udhari: 'उधारी', pnl: 'लाभ / हानि', seats: 'सीट व एजेंट', pending: 'पेंडिंग एजेंट', received: 'प्राप्त एजेंट' }
         : { overview: 'Overview', income: 'Income', expenses: 'Expenses', udhari: 'Udhari', pnl: 'Profit / Loss', seats: 'Seat & Agent', pending: 'Pending Agent', received: 'Received Agent' };
@@ -4524,16 +4594,24 @@ body.light-theme .pnl-pill-red {
         map.get(d).push(r);
       });
       const dates = Array.from(map.keys()).sort();
+      function v6DirPillHtml(dirRaw) {
+        const s = String(dirRaw || '').trim();
+        if (!s || s === '-') return '';
+        if (s.includes('|') || s.includes('/')) {
+          return `<span class="v6-dir-pill both">&#128652; ${esc(s)}</span>`;
+        }
+        const norm = s.toUpperCase().replace(/\s+/g, '');
+        const cls = (norm.startsWith('V') && norm.includes('N')) ? 'vn' : 'nv';
+        return `<span class="v6-dir-pill ${cls}">&#128652; ${esc(s)}</span>`;
+      }
       return `<div class="date-group-list">` + dates.map((d, idx) => {
         const list = map.get(d);
         const tc = V3_DATE_PALETTE[idx % V3_DATE_PALETTE.length];
         const tot = list.reduce((s, r) => s + Number(r.amount || 0), 0);
         const paidTot = list.filter(r => r.paid === 'Yes').reduce((s, r) => s + Number(r.amount || 0), 0);
         const unpTot = list.filter(r => r.paid !== 'Yes').reduce((s, r) => s + Number(r.amount || 0), 0);
-        const retDate = list.find(r => r.return_date)?.return_date || '';
-        const rightPill = retDate
-          ? `<span class="v4-date-pill vn-purple">&#128197; ${esc(fmtDMY(retDate))} <span class="v4-dir-tag">V→N</span></span>`
-          : '';
+        const dirsSet = Array.from(new Set(list.map(r => String(r.direction || '').trim()).filter(Boolean)));
+        const headerDirHtml = dirsSet.map(v6DirPillHtml).join(' ');
         const metaBadges = isUdhariOnly
           ? `<span class="badge badge-pending">${list.length} UNPAID</span><strong class="exp-unpaid-red" style="font-size:15px;">${fmtINR(tot)}</strong>`
           : `<span class="badge badge-sky">${list.length} ENTRIES</span>
@@ -4543,12 +4621,16 @@ body.light-theme .pnl-pill-red {
         const cardsHtml = list.map(r => {
           const isPaid = r.paid === 'Yes';
           const catCol = v4CatColor(r.category);
-          const shortDate = v4ShortRange(r.date, r.return_date || retDate);
+          const shortDate = v4ShortRange(r.date, r.return_date || '');
           const vendTxt = String(r.vendor || '').trim();
           const rmTxt = String(r.remark || '').trim();
+          const cardDirHtml = v6DirPillHtml(r.direction);
           return `<div class="v4-exp-card ${isPaid ? 'is-paid' : 'is-unpaid'}" onclick="openDrawer('${isPaid ? 'paid' : 'udhari'}')">
             <div class="v4-exp-r1">
-              <span class="v4-exp-shortdate">&#128197; ${esc(shortDate)}</span>
+              <span class="v6-card-meta-pills">
+                <span class="v4-exp-shortdate">&#128197; ${esc(shortDate)}</span>
+                ${cardDirHtml}
+              </span>
               <span class="badge ${isPaid ? 'v4-badge-paid-blue' : 'badge-pending'}">${isPaid ? 'PAID' : 'UNPAID'}</span>
             </div>
             <div class="v4-exp-r2">
@@ -4565,8 +4647,8 @@ body.light-theme .pnl-pill-red {
               <span class="date-group-left">
                 <span class="date-group-chevron">&#9654;</span>
                 <span class="v4-date-pills-pair">
-                  <span class="v4-date-pill nv-blue">&#128197; ${esc(fmtDMY(d))} <span class="v4-dir-tag">N→V</span></span>
-                  ${rightPill}
+                  <span class="v6-date-pill">&#128197; ${esc(fmtDMY(d))}</span>
+                  ${headerDirHtml}
                 </span>
               </span>
               <span class="date-group-meta">${metaBadges}</span>
