@@ -4088,19 +4088,17 @@ body.light-theme .pnl-pill-red {
       flex-wrap: wrap;
     }
     .v5-exp-dir-row {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      padding: 2px 0;
+      padding: 1px 0;
       margin-top: 0;
       border-radius: 0;
-      background: transparent;
-      border: none;
-    }
-    body.light-theme .v5-exp-dir-row {
-      background: transparent;
-      border: none;
+      background: none !important;
+      border: none !important;
+      box-shadow: none !important;
+      outline: none !important;
     }
     .v5-exp-dir-pills {
       display: inline-flex;
@@ -4109,39 +4107,28 @@ body.light-theme .pnl-pill-red {
       flex-wrap: wrap;
     }
     .v6-pay-lbl {
-      grid-column: 1;
-      justify-self: start;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
-      color: #ffffff !important;
-      white-space: nowrap;
-      letter-spacing: 0.01em;
-    }
-    .v6-pay-val {
-      grid-column: 3;
-      justify-self: end;
-      font-size: 13px;
-      font-weight: 800;
-      color: #ffffff !important;
-      font-variant-numeric: tabular-nums;
+      color: var(--muted) !important;
       white-space: nowrap;
       letter-spacing: 0.02em;
     }
-    .v6-udhari-dash {
-      grid-column: 2;
-      justify-self: center;
-      color: #ffffff !important;
+    .v6-pay-val {
+      font-size: 12.5px;
       font-weight: 800;
-      font-size: 13px;
-      padding: 0 6px;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-    }
-    body.light-theme .v6-pay-lbl,
-    body.light-theme .v6-pay-val,
-    body.light-theme .v6-udhari-dash {
       color: var(--text) !important;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+      min-width: 78px;
+      text-align: right;
+    }
+    .v6-udhari-dash {
+      color: var(--muted) !important;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 0 4px;
+      line-height: 1;
     }
 
   </style>
@@ -4706,6 +4693,10 @@ body.light-theme .pnl-pill-red {
         const unpTot = list.filter(r => r.paid !== 'Yes').reduce((s, r) => s + Number(r.amount || 0), 0);
         const retDate = list.find(r => r.return_date)?.return_date || '';
         const tripDirsRaw = list.find(r => r.direction)?.direction || 'N → V | V → N';
+        const onwardGroupHtml = `<span class="v5-trip-pair" title="Onward Trip Route">
+               <span class="v5-box-dir-blue">N → V</span>
+               <span class="v5-box-dir-blue">N-V</span>
+             </span>`;
         const returnGroupHtml = retDate
           ? `<span class="v5-return-pair" title="Return Date &amp; Trip Route">
                <span class="v5-box-date">&#128197; ${esc(fmtDMY(retDate))}</span>
@@ -4726,21 +4717,28 @@ body.light-theme .pnl-pill-red {
           const vendTxt = String(r.vendor || '').trim();
           const rmTxt = String(r.remark || '').trim();
           const payDoneDate = r.payment_date ? fmtDMY(r.payment_date) : '';
-          const row2Html = `<div class="v5-exp-dir-row">
+          const payRowHtml = payDoneDate
+            ? `<div class="v5-exp-dir-row">
                  <span class="v6-pay-lbl">Payment Date</span>
                  <span class="v6-udhari-dash">-</span>
-                 <span class="v6-pay-val">${esc(payDoneDate || '16-12-2026')}</span>
-               </div>`;
+                 <span class="v6-pay-val">${esc(payDoneDate)}</span>
+               </div>`
+            : (isUdhariOnly || !isPaid)
+              ? `<div class="v5-exp-dir-row">
+                   <span class="v6-pay-lbl">Payment Date</span>
+                   <span class="v6-pay-val"></span>
+                 </div>`
+              : '';
           return `<div class="v4-exp-card ${isPaid ? 'is-paid' : 'is-unpaid'}" onclick="openDrawer('${isPaid ? 'paid' : 'udhari'}')">
             <div class="v4-exp-r1">
               <span class="v4-exp-shortdate">&#128197; ${esc(shortDate)}</span>
               <span class="badge ${isPaid ? 'v4-badge-paid-blue' : 'badge-pending'}">${isPaid ? 'PAID' : 'UNPAID'}</span>
             </div>
-            ${row2Html}
             <div class="v4-exp-r2">
               <span class="v4-exp-cat" style="color:${catCol};">${esc(r.category)}</span>
               <span class="v4-exp-amt ${isPaid ? 'exp-paid-blue' : 'exp-unpaid-red'}">${fmtINR(r.amount)}</span>
             </div>
+            ${payRowHtml}
             ${vendTxt && vendTxt !== '-' ? `<div class="v4-exp-r3"><strong style="opacity:0.75;font-size:10.5px;text-transform:uppercase;margin-right:4px;">Vendor:</strong>${esc(vendTxt)}</div>` : ''}
             ${rmTxt && rmTxt !== '-' && rmTxt.toUpperCase() !== 'X' ? `<div class="v4-exp-r4">Remark: ${esc(rmTxt)}</div>` : ''}
           </div>`;
@@ -4751,6 +4749,7 @@ body.light-theme .pnl-pill-red {
               <span class="v5-hdr-left">
                 <span class="date-group-chevron">&#9654;</span>
                 <span class="v5-box-date">&#128197; ${esc(fmtDMY(d))}</span>
+                ${onwardGroupHtml}
                 ${returnGroupHtml}
               </span>
               <span class="v5-hdr-right">${metaBadges}</span>
