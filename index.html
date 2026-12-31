@@ -3988,73 +3988,70 @@ body.light-theme .pnl-pill-red {
     }
 
   
-    /* === Index v6: Separate Date & Direction pills in Udhari / Expenses dropdowns === */
-    .v6-date-pill {
+    /* === Index v6: Split Date & Direction Pills (Left Blue N->V, Gap, Right Purple V->N) === */
+    .v6-date-split-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      flex-wrap: nowrap;
+      width: 100%;
+    }
+    .v6-side-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 5px 12px;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 900;
       letter-spacing: 0.02em;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1.5px solid rgba(251, 191, 36, 0.72);
-      color: #fde68a;
+      line-height: 1.2;
     }
-    body.light-theme .v6-date-pill {
-      background: #fef3c7;
-      border-color: #d97706;
-      color: #92400e;
-    }
-    .v6-dir-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 11px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      white-space: nowrap;
-    }
-    .v6-dir-pill.nv {
-      background: rgba(56, 189, 248, 0.16);
-      border: 1.5px solid rgba(56, 189, 248, 0.72);
+    .v6-side-pill.left-blue {
+      background: rgba(56, 189, 248, 0.18);
+      border: 1.5px solid #38bdf8;
       color: #7dd3fc;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
     }
-    .v6-dir-pill.vn {
-      background: rgba(168, 85, 247, 0.18);
-      border: 1.5px solid rgba(192, 132, 252, 0.72);
-      color: #d8b4fe;
+    .v6-side-pill.right-purple {
+      background: rgba(168, 85, 247, 0.20);
+      border: 1.5px solid #c084fc;
+      color: #e9d5ff;
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.24);
     }
-    .v6-dir-pill.both {
-      background: rgba(16, 185, 129, 0.16);
-      border: 1.5px solid rgba(52, 211, 153, 0.72);
-      color: #6ee7b7;
-    }
-    body.light-theme .v6-dir-pill.nv {
+    body.light-theme .v6-side-pill.left-blue {
       background: #e0f2fe;
       border-color: #0284c7;
       color: #0369a1;
+      box-shadow: none;
     }
-    body.light-theme .v6-dir-pill.vn {
+    body.light-theme .v6-side-pill.right-purple {
       background: #f3e8ff;
       border-color: #7e22ce;
       color: #6b21a8;
+      box-shadow: none;
     }
-    body.light-theme .v6-dir-pill.both {
-      background: #d1fae5;
-      border-color: #059669;
-      color: #065f46;
+    .v6-dir-chip {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 1.5px 6px;
+      border-radius: 6px;
+      background: rgba(2, 6, 23, 0.45);
     }
-    .v6-card-meta-pills {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+    body.light-theme .v6-dir-chip {
+      background: rgba(255, 255, 255, 0.85);
+    }
+    @media (max-width: 600px) {
+      .v6-date-split-row {
+        gap: 14px;
+      }
+      .v6-side-pill {
+        font-size: 12px;
+        padding: 4px 9px;
+      }
     }
 
   </style>
@@ -4449,88 +4446,7 @@ body.light-theme .pnl-pill-red {
       const uChip = document.getElementById('uiUpdated');
       const pChip = document.getElementById('uiPatchNote');
       if (uChip) uChip.textContent = (isHi ? 'एक्सेल अपडेट: ' : 'Excel Updated: ') + (DATA.last_updated || '28-Dec-2026 09:24 PM IST');
-      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v6 पैच: ' : 'Index v6 Patched: ') + (DATA.patch_updated || '30-12-2026 · 11.30 PM IST');
-      const labels = isHi
-        ? { overview: 'ओवरव्यू', income: 'आय', expenses: 'खर्च', udhari: 'उधारी', pnl: 'लाभ / हानि', seats: 'सीट व एजेंट', pending: 'पेंडिंग एजेंट', received: 'प्राप्त एजेंट' }
-        : { overview: 'Overview', income: 'Income', expenses: 'Expenses', udhari: 'Udhari', pnl: 'Profit / Loss', seats: 'Seat & Agent', pending: 'Pending Agent', received: 'Received Agent' };
-      document.querySelectorAll('#tabBar button[data-tab]').forEach(btn => {
-        const k = btn.dataset.tab;
-        if (labels[k]) {
-          const lbl = btn.querySelector('.tab-label');
-          if (lbl) lbl.textContent = labels[k];
-          else btn.textContent = labels[k];
-        }
-      });
-    }
-    function switchTab(tab) {
-      currentTab = tab;
-      const bar = document.getElementById('tabBar');
-      let activeBtn = null;
-      document.querySelectorAll('#tabBar button').forEach(b => {
-        const isMatch = b.dataset.tab === tab;
-        b.classList.toggle('active', isMatch);
-        if (isMatch) activeBtn = b;
-      });
-      renderActiveTab();
-      if (activeBtn && bar) {
-        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-      }
-      const mainView = document.getElementById('mainView');
-      if (mainView) {
-        mainView.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    }
-    function getFiltered() {
-      let earn = DATA.earnings_details.filter(r => inRange(r.date) && qMatch(r.date + r.direction + r.note));
-      let expAll = DATA.expenses_all.filter(r => inRange(r.date) && qMatch(r.date + r.direction + r.category + r.vendor + r.remark + r.paid));
-      let pnl = DATA.pnl_details.filter(r => (inRange(r.d1) || inRange(r.d2)) && qMatch(r.d1 + r.d2 + r.route + r.status));
-      let tickets = DATA.tickets_all.filter(r => inRange(r.date) && qMatch(r.date + r.direction + r.agent + r.seat_numbers + r.status));
-      const q = (document.getElementById('searchInput').value || '').trim();
-      if (!q && earn.length === 0 && expAll.length === 0 && tickets.length === 0) {
-        earn = DATA.earnings_details.slice();
-        expAll = DATA.expenses_all.slice();
-        pnl = DATA.pnl_details.slice();
-        tickets = DATA.tickets_all.slice();
-      }
-      const expPaid = expAll.filter(r => r.paid === 'Yes');
-      const expUnpaid = expAll.filter(r => r.paid !== 'Yes');
-      return { earn, expAll, expPaid, expUnpaid, pnl, tickets };
-    }
-    function renderAll() {
-      const f = getFiltered();
-      const earnSum = f.earn.reduce((s, r) => s + r.income, 0);
-      const expSum = f.expAll.reduce((s, r) => s + r.amount, 0);
-      const paidSum = f.expPaid.reduce((s, r) => s + r.amount, 0);
-      const unpaidSum = f.expUnpaid.reduce((s, r) => s + r.amount, 0);
-      const net = earnSum - expSum;
-      const doneSeats = f.tickets.filter(t => t.status === 'DONE').reduce((s, t) => s + t.seats, 0);
-      const pendSeats = f.tickets.filter(t => t.status === 'PENDING').reduce((s, t) => s + t.seats, 0);
-
-      document.getElementById('kpiEarnings').textContent = fmtINR(earnSum);
-      document.getElementById('kpiExpenses').textContent = fmtINR(expSum);
-      const pnlEl = document.getElementById('kpiPnl');
-      pnlEl.textContent = fmtINR(net);
-      pnlEl.className = 'kpi-value ' + (net >= 0 ? 'c-green' : 'c-red');
-      document.getElementById('kpiPnlCard').className = 'kpi ' + (net >= 0 ? 'green-top' : 'red-top');
-      document.getElementById('kpiPaid').textContent = fmtINR(paidSum);
-      document.getElementById('kpiUdhari').textContent = fmtINR(unpaidSum);
-      document.getElementById('seatTotal').textContent = doneSeats + pendSeats;
-      document.getElementById('seatDone').textContent = doneSeats;
-      document.getElementById('seatPending').textContent = pendSeats;
-
-      const r = getRange();
-      function fmtShortDM(iso) {
-        if (!iso) return '';
-        const p = String(iso).split('-');
-        return p.length === 3 ? `${p[2]}/${p[1]}` : iso;
-      }
-      document.getElementById('kpiRange').textContent = fmtShortDM(r.from) + '–' + fmtShortDM(r.to);
-      const bannerDates = document.getElementById('rangeBannerDates');
-      if (bannerDates) bannerDates.textContent = fmtDMY(r.from) + ' to ' + fmtDMY(r.to);
-      const verBadge = document.getElementById('excelVersionBadge');
-      if (verBadge) {
-        const verVal = DATA.excel_version || 'V74EXCEL2712';
-        verBadge.innerHTML = `<span class="version-prefix">VERSION</span><span>${esc(verVal)}</span>`;
+      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v6 पैच: 31-12-2026<span class="version-prefix">VERSION</span><span>${esc(verVal)}</span>`;
       }
       renderActiveTab();
       enhanceTablesWithSort();
@@ -4594,24 +4510,17 @@ body.light-theme .pnl-pill-red {
         map.get(d).push(r);
       });
       const dates = Array.from(map.keys()).sort();
-      function v6DirPillHtml(dirRaw) {
-        const s = String(dirRaw || '').trim();
-        if (!s || s === '-') return '';
-        if (s.includes('|') || s.includes('/')) {
-          return `<span class="v6-dir-pill both">&#128652; ${esc(s)}</span>`;
-        }
-        const norm = s.toUpperCase().replace(/\s+/g, '');
-        const cls = (norm.startsWith('V') && norm.includes('N')) ? 'vn' : 'nv';
-        return `<span class="v6-dir-pill ${cls}">&#128652; ${esc(s)}</span>`;
-      }
       return `<div class="date-group-list">` + dates.map((d, idx) => {
         const list = map.get(d);
         const tc = V3_DATE_PALETTE[idx % V3_DATE_PALETTE.length];
         const tot = list.reduce((s, r) => s + Number(r.amount || 0), 0);
         const paidTot = list.filter(r => r.paid === 'Yes').reduce((s, r) => s + Number(r.amount || 0), 0);
         const unpTot = list.filter(r => r.paid !== 'Yes').reduce((s, r) => s + Number(r.amount || 0), 0);
-        const dirsSet = Array.from(new Set(list.map(r => String(r.direction || '').trim()).filter(Boolean)));
-        const headerDirHtml = dirsSet.map(v6DirPillHtml).join(' ');
+        const retDate = list.find(r => r.return_date)?.return_date || '';
+        const leftSide = `<span class="v6-side-pill left-blue">&#128197; ${esc(fmtDMY(d))} <span class="v6-dir-chip">N→V</span></span>`;
+        const rightSide = retDate
+          ? `<span class="v6-side-pill right-purple">&#128197; ${esc(fmtDMY(retDate))} <span class="v6-dir-chip">V→N</span></span>`
+          : '';
         const metaBadges = isUdhariOnly
           ? `<span class="badge badge-pending">${list.length} UNPAID</span><strong class="exp-unpaid-red" style="font-size:15px;">${fmtINR(tot)}</strong>`
           : `<span class="badge badge-sky">${list.length} ENTRIES</span>
@@ -4621,16 +4530,12 @@ body.light-theme .pnl-pill-red {
         const cardsHtml = list.map(r => {
           const isPaid = r.paid === 'Yes';
           const catCol = v4CatColor(r.category);
-          const shortDate = v4ShortRange(r.date, r.return_date || '');
+          const shortDate = v4ShortRange(r.date, r.return_date || retDate);
           const vendTxt = String(r.vendor || '').trim();
           const rmTxt = String(r.remark || '').trim();
-          const cardDirHtml = v6DirPillHtml(r.direction);
           return `<div class="v4-exp-card ${isPaid ? 'is-paid' : 'is-unpaid'}" onclick="openDrawer('${isPaid ? 'paid' : 'udhari'}')">
             <div class="v4-exp-r1">
-              <span class="v6-card-meta-pills">
-                <span class="v4-exp-shortdate">&#128197; ${esc(shortDate)}</span>
-                ${cardDirHtml}
-              </span>
+              <span class="v4-exp-shortdate">&#128197; ${esc(shortDate)}</span>
               <span class="badge ${isPaid ? 'v4-badge-paid-blue' : 'badge-pending'}">${isPaid ? 'PAID' : 'UNPAID'}</span>
             </div>
             <div class="v4-exp-r2">
@@ -4644,12 +4549,9 @@ body.light-theme .pnl-pill-red {
         return `<div class="date-group-node" style="border-left:5px solid ${tc.border};border-color:${tc.border}66;background:linear-gradient(180deg, ${tc.bg}, rgba(18,33,61,0.52));">
           <button type="button" class="date-group-head" onclick="toggleDateGroupNode(this)">
             <div class="v4-date-header-row">
-              <span class="date-group-left">
+              <span class="date-group-left" style="flex:1 1 auto;min-width:260px;">
                 <span class="date-group-chevron">&#9654;</span>
-                <span class="v4-date-pills-pair">
-                  <span class="v6-date-pill">&#128197; ${esc(fmtDMY(d))}</span>
-                  ${headerDirHtml}
-                </span>
+                <span class="v6-date-split-row">${leftSide}${rightSide}</span>
               </span>
               <span class="date-group-meta">${metaBadges}</span>
             </div>
