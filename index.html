@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <title>Potiyavala Travels — Owner Dashboard (v28)</title>
+  <title>Potiyavala Travels — Owner Dashboard (Index v3)</title>
   <style>
     :root {
       --bg: #060c18;
@@ -3623,6 +3623,154 @@ body.light-theme .pnl-pill-red {
       }
     }
 
+
+    /* === Index v3: PC Android Mode Card-Stack (works outside 880px media query) === */
+    body.android-layout .m-stack-table {
+      min-width: 0 !important;
+      width: 100% !important;
+      border-collapse: separate !important;
+      border-spacing: 0 8px !important;
+    }
+    body.android-layout .m-stack-table thead {
+      display: none !important;
+    }
+    body.android-layout .m-stack-table tbody tr:not(.total-sum-row) {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      gap: 6px 8px !important;
+      padding: 10px 12px !important;
+      border-radius: 12px !important;
+      border: 1px solid var(--border) !important;
+      background: var(--surface-2) !important;
+    }
+    body.android-layout .m-stack-table tbody tr.row-done {
+      border-left: 4px solid var(--green) !important;
+    }
+    body.android-layout .m-stack-table tbody tr.row-pending {
+      border-left: 4px solid var(--red) !important;
+    }
+    body.android-layout .m-stack-table td {
+      display: inline-flex !important;
+      align-items: center !important;
+      flex-wrap: wrap !important;
+      width: auto !important;
+      border: none !important;
+      padding: 0 !important;
+      white-space: normal !important;
+      text-align: left !important;
+    }
+    body.android-layout .m-stack-table td[data-label]::before {
+      content: attr(data-label) ": ";
+      color: var(--muted);
+      font-size: 9.5px;
+      font-weight: 800;
+      margin-right: 4px;
+      text-transform: uppercase;
+    }
+    body.android-layout .m-stack-table td.m-amt {
+      margin-left: auto !important;
+      font-size: 14px !important;
+      font-weight: 900 !important;
+    }
+    body.android-layout .m-stack-table td.m-full {
+      flex: 1 1 100% !important;
+      width: 100% !important;
+      padding-top: 5px !important;
+      border-top: 1px dashed rgba(148, 163, 184, 0.24) !important;
+    }
+
+    /* === Index v3: Date-Wise Colorful Expandable Dropdowns (Profit/Loss Palette) === */
+    .date-group-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .date-group-node {
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      overflow: hidden;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .date-group-node.open {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    .date-group-head {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .date-group-head:hover {
+      background: rgba(255, 255, 255, 0.05);
+      transform: none;
+    }
+    .date-group-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .date-group-chevron {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 11px;
+      font-weight: 900;
+      transition: transform 0.18s ease;
+    }
+    .date-group-node.open .date-group-chevron {
+      transform: rotate(90deg);
+    }
+    /* Big, bold, clearly highlighted main Date badge */
+    .date-group-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+    body.light-theme .date-group-node {
+      background: #ffffff !important;
+    }
+    body.light-theme .date-group-pill {
+      box-shadow: none;
+    }
+    .date-group-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+    }
+    .date-group-body {
+      display: none;
+      padding: 0 12px 12px 12px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.28);
+    }
+    .date-group-node.open .date-group-body {
+      display: block;
+    }
+
   </style>
 </head>
 <body class="locked">
@@ -3640,7 +3788,7 @@ body.light-theme .pnl-pill-red {
       <div class="header-actions">
         <div class="meta-stack">
           <span class="status-chip" id="uiUpdated">Excel Updated: 30-Dec-2026 08:05 PM IST</span>
-          <span class="patch-note-chip" id="uiPatchNote">Index v1 Patched: 30-12-2026 · 11.52 PM IST</span>
+          <span class="patch-note-chip" id="uiPatchNote">Index v3 Patched: 31-12-2026</span>
           <span style="font-size:8.5px;color:var(--muted);opacity:0.85;letter-spacing:0.01em;margin-top:-2px;">Filter Updated</span>
         </div>
         <div class="controls-row">
@@ -4015,7 +4163,7 @@ body.light-theme .pnl-pill-red {
       const uChip = document.getElementById('uiUpdated');
       const pChip = document.getElementById('uiPatchNote');
       if (uChip) uChip.textContent = (isHi ? 'एक्सेल अपडेट: ' : 'Excel Updated: ') + (DATA.last_updated || '28-Dec-2026 09:24 PM IST');
-      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v28 पैच: ' : 'Index v28 Patched: ') + (DATA.patch_updated || '30-12-2026 · 11.30 PM IST');
+      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v3 पैच: ' : 'Index v3 Patched: ') + (DATA.patch_updated || '30-12-2026 · 11.30 PM IST');
       const labels = isHi
         ? { overview: 'ओवरव्यू', income: 'आय', expenses: 'खर्च', udhari: 'उधारी', pnl: 'लाभ / हानि', seats: 'सीट व एजेंट', pending: 'पेंडिंग एजेंट', received: 'प्राप्त एजेंट' }
         : { overview: 'Overview', income: 'Income', expenses: 'Expenses', udhari: 'Udhari', pnl: 'Profit / Loss', seats: 'Seat & Agent', pending: 'Pending Agent', received: 'Received Agent' };
@@ -4102,6 +4250,128 @@ body.light-theme .pnl-pill-red {
       enhanceTablesWithSort();
       applyMobileCardLabels();
     }
+
+    const V3_DATE_PALETTE = [
+      { border: '#38bdf8', bg: 'rgba(56,189,248,0.16)', text: '#7dd3fc' },
+      { border: '#a855f7', bg: 'rgba(168,85,247,0.16)', text: '#d8b4fe' },
+      { border: '#f59e0b', bg: 'rgba(245,158,11,0.16)', text: '#fde68a' },
+      { border: '#10b981', bg: 'rgba(16,185,129,0.16)', text: '#6ee7b7' },
+      { border: '#ec4899', bg: 'rgba(236,72,153,0.16)', text: '#f9a8d4' },
+      { border: '#6366f1', bg: 'rgba(99,102,241,0.16)', text: '#a5b4fc' },
+      { border: '#14b8a6', bg: 'rgba(20,184,166,0.16)', text: '#5eead4' },
+      { border: '#f97316', bg: 'rgba(249,115,22,0.16)', text: '#fdba74' }
+    ];
+    function toggleDateGroupNode(btn) {
+      const node = btn.closest('.date-group-node');
+      if (node) node.classList.toggle('open');
+    }
+    function buildDateWiseExpensesHtml(rows, isUdhariOnly) {
+      if (!rows.length) {
+        return `<p class="brand-sub">${isUdhariOnly ? 'No udhari entries match selected filters.' : 'No expenses match selected filters.'}</p>`;
+      }
+      const map = new Map();
+      rows.forEach(r => {
+        const d = r.date || 'Unknown';
+        if (!map.has(d)) map.set(d, []);
+        map.get(d).push(r);
+      });
+      const dates = Array.from(map.keys()).sort();
+      return `<div class="date-group-list">` + dates.map((d, idx) => {
+        const list = map.get(d);
+        const tc = V3_DATE_PALETTE[idx % V3_DATE_PALETTE.length];
+        const tot = list.reduce((s, r) => s + Number(r.amount || 0), 0);
+        const paidTot = list.filter(r => r.paid === 'Yes').reduce((s, r) => s + Number(r.amount || 0), 0);
+        const unpTot = list.filter(r => r.paid !== 'Yes').reduce((s, r) => s + Number(r.amount || 0), 0);
+        const retDate = list.find(r => r.return_date)?.return_date || '';
+        const retLabel = retDate ? `<span class="badge badge-sky" style="font-size:10px;">Ret: ${esc(fmtDMY(retDate))}</span>` : '';
+        const metaBadges = isUdhariOnly
+          ? `<span class="badge badge-pending">${list.length} UNPAID</span><strong class="c-red" style="font-size:14px;">${fmtINR(tot)}</strong>`
+          : `<span class="badge badge-sky">${list.length} ENTRIES</span>
+             ${paidTot > 0 ? `<span class="badge badge-done">PAID: ${fmtINR(paidTot)}</span>` : ''}
+             ${unpTot > 0 ? `<span class="badge badge-pending">UDHARI: ${fmtINR(unpTot)}</span>` : ''}
+             <strong style="font-size:14px;">${fmtINR(tot)}</strong>`;
+        const tableRows = list.map(r => `<tr class="${r.paid==='Yes'?'row-done':'row-pending'}" onclick="openDrawer('${r.paid==='Yes'?'paid':'udhari'}')">
+          <td>${renderDirBadges(r.direction)}</td>
+          <td><strong>${esc(r.category)}</strong></td>
+          <td>${esc(r.vendor)}</td>
+          <td class="num ${r.paid==='Yes'?'c-green':'c-red'}"><strong>${fmtINR(r.amount)}</strong></td>
+          <td><span class="badge ${r.paid==='Yes'?'badge-done':'badge-pending'}">${r.paid==='Yes'?'PAID':'UNPAID'}</span></td>
+          <td>${esc(r.remark || '-')}</td>
+        </tr>`).join('');
+        return `<div class="date-group-node" style="border-left:5px solid ${tc.border};border-color:${tc.border}66;background:linear-gradient(180deg, ${tc.bg}, rgba(18,33,61,0.52));">
+          <button type="button" class="date-group-head" onclick="toggleDateGroupNode(this)">
+            <span class="date-group-left">
+              <span class="date-group-chevron">&#9654;</span>
+              <span class="date-group-pill" style="background:${tc.bg};color:${tc.text};border:1.5px solid ${tc.border};">&#128197; ${esc(fmtDMY(d))}</span>
+              ${retLabel}
+            </span>
+            <span class="date-group-meta">${metaBadges}</span>
+          </button>
+          <div class="date-group-body">
+            <div class="branch-table-wrap" style="margin-top:8px;">
+              <table>
+                <thead><tr><th>Direction</th><th>Category</th><th>Vendor</th><th class="num">Amount</th><th>Status</th><th>Remark</th></tr></thead>
+                <tbody>${tableRows}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>`;
+      }).join('') + `</div>`;
+    }
+
+    function buildDateWiseSeatsHtml(tickets) {
+      if (!tickets.length) {
+        return `<p class="brand-sub">No agent tickets in selected date range.</p>`;
+      }
+      const map = new Map();
+      tickets.forEach(t => {
+        const d = t.date || 'Unknown';
+        if (!map.has(d)) map.set(d, []);
+        map.get(d).push(t);
+      });
+      const dates = Array.from(map.keys()).sort();
+      return `<div class="date-group-list">` + dates.map((d, idx) => {
+        const list = map.get(d).slice().sort((a, b) => String(a.agent || '').localeCompare(String(b.agent || '')));
+        const tc = V3_DATE_PALETTE[idx % V3_DATE_PALETTE.length];
+        const dTotal = list.reduce((s, t) => s + Number(t.seats || 0), 0);
+        const dDone = list.filter(t => t.status === 'DONE').reduce((s, t) => s + Number(t.seats || 0), 0);
+        const dPend = list.filter(t => t.status === 'PENDING').reduce((s, t) => s + Number(t.seats || 0), 0);
+        const dAmt = list.reduce((s, t) => s + Number(t.amount || 0), 0);
+        const tableRows = list.map(t => `<tr class="${t.status==='DONE'?'row-done':'row-pending'}">
+          <td><strong>${esc(t.agent)}</strong></td>
+          <td><span class="badge ${dirBadgeCls(t.direction)}">${esc(t.direction || '-')}</span></td>
+          <td>${formatSeatNumbersInline(t.seat_numbers || '-')}</td>
+          <td class="num"><strong>${t.seats}</strong></td>
+          <td class="num ${t.status==='DONE'?'c-green':'c-red'}"><strong>${fmtINR(t.amount || 0)}</strong></td>
+          <td><span class="badge ${t.status==='DONE'?'badge-done':'badge-pending'}">${t.status==='DONE'?'RECEIVED':'PENDING'}</span></td>
+          <td>${t.status==='DONE' && t.payment_date ? `<strong class="c-sky">${esc(fmtDMY(t.payment_date))}</strong>` : '-'}</td>
+          <td>${esc(t.remark || '-')}</td>
+        </tr>`).join('');
+        return `<div class="date-group-node" style="border-left:5px solid ${tc.border};border-color:${tc.border}66;background:linear-gradient(180deg, ${tc.bg}, rgba(18,33,61,0.52));">
+          <button type="button" class="date-group-head" onclick="toggleDateGroupNode(this)">
+            <span class="date-group-left">
+              <span class="date-group-chevron">&#9654;</span>
+              <span class="date-group-pill" style="background:${tc.bg};color:${tc.text};border:1.5px solid ${tc.border};">&#128197; ${esc(fmtDMY(d))}</span>
+            </span>
+            <span class="date-group-meta">
+              <span class="badge badge-sky">${dTotal} SEATS</span>
+              ${dDone > 0 ? `<span class="badge badge-done">REC: ${dDone}</span>` : ''}
+              ${dPend > 0 ? `<span class="badge badge-pending">PEND: ${dPend}</span>` : ''}
+              <strong style="font-size:14px;">${fmtINR(dAmt)}</strong>
+            </span>
+          </button>
+          <div class="date-group-body">
+            <div class="branch-table-wrap" style="margin-top:8px;">
+              <table>
+                <thead><tr><th>Agent</th><th>Direction</th><th>Seat Numbers</th><th class="num">Seats</th><th class="num">Amount</th><th>Status</th><th>Payment Date</th><th>Remark</th></tr></thead>
+                <tbody>${tableRows}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>`;
+      }).join('') + `</div>`;
+    }
+
     function toggleAgentNode(btn) {
       const node = btn.closest('.agent-node');
       if (node) node.classList.toggle('open');
@@ -4606,10 +4876,8 @@ body.light-theme .pnl-pill-red {
         const expPaidTot = expRows.filter(r => r.paid === 'Yes').reduce((s, r) => s + Number(r.amount || 0), 0);
         const expUnpTot = expRows.filter(r => r.paid !== 'Yes').reduce((s, r) => s + Number(r.amount || 0), 0);
         const banner = buildSummaryBanner('pend', 'TOTAL EXPENSES', fmtINR(expTot), 'c-red', `Paid: ${fmtINR(expPaidTot)} · Udhari: ${fmtINR(expUnpTot)}`);
-        el.innerHTML = banner + eFilterBar + `<div class="panel-head"><h3>All Expenses (Paid = Green · Unpaid/Udhari = Red)</h3><span class="badge badge-sky">${expRows.length} Entries</span></div>
-          <div class="table-wrap"><table><thead><tr><th>Date</th><th>Return Date</th><th>Trip Direction</th><th>Category</th><th>Vendor</th><th class="num">Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
-          (expRows.map(r => `<tr class="${r.paid==='Yes'?'row-done':'row-pending'}" onclick="openDrawer('${r.paid==='Yes'?'paid':'udhari'}')"><td>${esc(fmtDMY(r.date))}</td><td>${esc(fmtDMY(r.return_date) || '-')}</td><td>${renderDirBadges(r.direction)}</td><td><strong>${esc(r.category)}</strong></td><td>${esc(r.vendor)}</td><td class="num ${r.paid==='Yes'?'c-green':'c-red'}"><strong>${fmtINR(r.amount)}</strong></td><td><span class="badge ${r.paid==='Yes'?'badge-done':'badge-pending'}">${r.paid==='Yes'?'PAID':'UNPAID'}</span></td><td>${esc(r.remark)}</td></tr>`).join('') || `<tr><td colspan="8">No expenses match selected filters.</td></tr>`) +
-          `</tbody></table></div>`;
+        el.innerHTML = banner + eFilterBar + `<div class="panel-head"><h3>All Expenses (Date-Wise · Tap date to open details)</h3><span class="badge badge-sky">${expRows.length} Entries</span></div>` +
+          buildDateWiseExpensesHtml(expRows, false);
       } else if (currentTab === 'udhari') {
         const uDates = Array.from(new Set(f.expUnpaid.map(r => r.date).filter(Boolean))).sort();
         const uCats = Array.from(new Set(f.expUnpaid.map(r => String(r.category || '-').trim()))).sort((a, b) => a.localeCompare(b));
@@ -4623,10 +4891,8 @@ body.light-theme .pnl-pill-red {
         );
         const udhTotal = udhRows.reduce((s, r) => s + Number(r.amount || 0), 0);
         const banner = buildSummaryBanner('pend', 'TOTAL UDHARI / UNPAID', fmtINR(udhTotal), 'c-red', `${udhRows.length} Unpaid Entries`);
-        el.innerHTML = banner + uFilterBar + `<div class="panel-head"><h3 class="c-red">Udhari / Unpaid Expenses Details</h3><span class="badge badge-pending">${udhRows.length} Entries · ${fmtINR(udhTotal)}</span></div>
-          <div class="table-wrap"><table><thead><tr><th>Date</th><th>Direction</th><th>Category</th><th>Vendor</th><th class="num">Amount</th><th>Status</th><th>Remark</th></tr></thead><tbody>` +
-          (udhRows.map(r => `<tr class="row-pending" onclick="openDrawer('udhari')"><td>${esc(fmtDMY(r.date))}</td><td><span class="badge ${dirBadgeCls(r.direction)}">${esc(r.direction || '-')}</span></td><td><strong>${esc(r.category)}</strong></td><td>${esc(r.vendor)}</td><td class="num c-red"><strong>${fmtINR(r.amount)}</strong></td><td><span class="badge badge-pending">UNPAID</span></td><td>${esc(r.remark)}</td></tr>`).join('') || `<tr><td colspan="7">No udhari entries match selected filters.</td></tr>`) +
-          `</tbody></table></div>`;
+        el.innerHTML = banner + uFilterBar + `<div class="panel-head"><h3 class="c-red">Udhari / Unpaid Expenses (Date-Wise · Tap date to open)</h3><span class="badge badge-pending">${udhRows.length} Entries · ${fmtINR(udhTotal)}</span></div>` +
+          buildDateWiseExpensesHtml(udhRows, true);
       } else if (currentTab === 'pnl') {
         const pTrips = f.pnl.map(r => `${r.d1}|${r.d2}`);
         const pFilterBar = buildTabFilterBar('pnl', [
@@ -4713,7 +4979,24 @@ body.light-theme .pnl-pill-red {
                      (mode !== 'received' || applyTfMatch(currentTab, 'pmode', String(t.payment_type || '').trim()));
           return ok;
         });
-        el.innerHTML = filterBar + buildAgentBranchHtml(filteredTickets, mode);
+        if (currentTab === 'seats') {
+          const sTotal = filteredTickets.reduce((s, t) => s + Number(t.seats || 0), 0);
+          const sAmt = filteredTickets.reduce((s, t) => s + Number(t.amount || 0), 0);
+          const sDone = filteredTickets.filter(t => t.status === 'DONE').reduce((s, t) => s + Number(t.seats || 0), 0);
+          const sPend = filteredTickets.filter(t => t.status === 'PENDING').reduce((s, t) => s + Number(t.seats || 0), 0);
+          const sBanner = `<div class="tab-pill-banner">
+            <div class="tab-pill-card total">
+              <div class="lbl">TOTAL</div>
+              <div class="val c-purple">${sTotal}</div>
+              ${formatSubPills(`Total Amount: ${fmtINR(sAmt)} · Received: ${sDone} · Pending: ${sPend}`, 'sub-pill')}
+              <div><span class="date-range-pill">&#128197; Selected Date Range: ${esc(rangeLabelText())}</span></div>
+            </div>
+          </div>`;
+          el.innerHTML = filterBar + sBanner + `<div class="panel-head"><h3>Seat &amp; Agent (Date-Wise · Tap date to open details)</h3><span class="badge badge-sky">${new Set(filteredTickets.map(t=>t.date)).size} Dates</span></div>` +
+            buildDateWiseSeatsHtml(filteredTickets);
+        } else {
+          el.innerHTML = filterBar + buildAgentBranchHtml(filteredTickets, mode);
+        }
       }
     }
     function openDrawer(kind, filterKey) {
@@ -5550,7 +5833,11 @@ body.light-theme .pnl-pill-red {
         });
       });
     }
-    window.addEventListener('resize', () => requestAnimationFrame(applyMobileCardLabels));
+    let _mResizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(_mResizeTimer);
+      _mResizeTimer = setTimeout(() => requestAnimationFrame(applyMobileCardLabels), 180);
+    });
 
     (function initOwnerAuth() {
       setAuthState(isAuthValid());
