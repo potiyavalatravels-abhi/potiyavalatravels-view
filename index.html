@@ -4201,7 +4201,7 @@ body.light-theme .pnl-pill-red {
       </div>
       <div class="field">
         <label for="globalTo">To Date</label>
-        <div class="date-picker-wrap"><input type="date" id="globalTo" value="2026-12-29" onchange="syncDatesAndRender('global')" /><span class="date-display-overlay" id="globalToDisplay">29-12-2026</span></div>
+        <div class="date-picker-wrap"><input type="date" id="globalTo" value="2026-12-30" onchange="syncDatesAndRender('global')" /><span class="date-display-overlay" id="globalToDisplay">30-12-2026</span></div>
       </div>
       <div class="field">
         <label for="searchInput">Quick Search</label>
@@ -4289,7 +4289,7 @@ body.light-theme .pnl-pill-red {
         </div>
         <div class="field">
           <label for="toDate">To Date</label>
-          <div class="date-picker-wrap"><input type="date" id="toDate" value="2026-12-29" onchange="syncDatesAndRender('print')" /><span class="date-display-overlay" id="toDateDisplay">29-12-2026</span></div>
+          <div class="date-picker-wrap"><input type="date" id="toDate" value="2026-12-30" onchange="syncDatesAndRender('print')" /><span class="date-display-overlay" id="toDateDisplay">30-12-2026</span></div>
         </div>
         <div class="field">
           <label for="reportSectionSelect">Report Sections (Select 1, 2 or All)</label>
@@ -4497,11 +4497,7 @@ body.light-theme .pnl-pill-red {
       document.documentElement.style.setProperty('--pc-bottom-fix', '0px');
     }
     window.addEventListener('resize', updatePcScale);
-    const _origSetLayoutMode = setLayoutMode;
-    setLayoutMode = function(mode) {
-      _origSetLayoutMode(mode);
-      requestAnimationFrame(updatePcScale);
-    };
+
     requestAnimationFrame(updatePcScale);
     function syncDateOverlays() {
       const pairs = [
@@ -4536,7 +4532,7 @@ body.light-theme .pnl-pill-red {
       const uChip = document.getElementById('uiUpdated');
       const pChip = document.getElementById('uiPatchNote');
       if (uChip) uChip.textContent = (isHi ? 'एक्सेल अपडेट: ' : 'Excel Updated: ') + (DATA.last_updated || '28-Dec-2026 09:24 PM IST');
-      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v4 पैच: ' : 'Index v3 Patched: ') + (DATA.patch_updated || '30-12-2026 · 11.30 PM IST');
+      if (pChip) pChip.textContent = (isHi ? 'इंडेक्स v5 पैच: ' : 'Index v5 Patched: ') + (DATA.patch_updated || '30-12-2026 · 11.30 PM IST');
       const labels = isHi
         ? { overview: 'ओवरव्यू', income: 'आय', expenses: 'खर्च', udhari: 'उधारी', pnl: 'लाभ / हानि', seats: 'सीट व एजेंट', pending: 'पेंडिंग एजेंट', received: 'प्राप्त एजेंट' }
         : { overview: 'Overview', income: 'Income', expenses: 'Expenses', udhari: 'Udhari', pnl: 'Profit / Loss', seats: 'Seat & Agent', pending: 'Pending Agent', received: 'Received Agent' };
@@ -6173,6 +6169,12 @@ body.light-theme .pnl-pill-red {
       try { saved = localStorage.getItem('pt_layout_mode') || 'auto'; } catch (e) {}
       setLayoutMode(saved);
     })();
+
+    const _origSetLayoutMode = setLayoutMode;
+    setLayoutMode = function(mode) {
+      _origSetLayoutMode(mode);
+      requestAnimationFrame(updatePcScale);
+    };
       const AUTH_SESSION_KEY = 'pt_owner_logged_in_v1';
     const EXPECTED_ID_HASH = 'b4cf5decba5dd5bbaf6846a53630ecbb76bb001d69aca984a790e52065250b8f';
     const EXPECTED_PASS_HASH = 'a406c22ecb4c7d69f4a3b16d92449fed95ce350e91b14337abe5df748f619bf7';
